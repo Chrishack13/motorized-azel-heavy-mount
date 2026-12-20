@@ -15,8 +15,8 @@
 | **Adapter B (`02_base_adapter_heavy_pier`)** | Heavy steel pier / surveyor tripod | `3/8"-16`, `5/8"-11`, `4× M10` @ `Ø148 mm` (rated for `1.0 m` dish) |
 | **Adapter C (`03_mast_clamp_50mm_collar`)** | Split mast collar | Clamps `Ø48–50 mm` heavy steel mast |
 | **Main Bearings (×4)** | Tapered roller bearing `30205` | `25 × 52 × 16.25 mm` (`C = 13 mm`), O-arrangement back-to-back |
-| **Azimuth Main Shaft** | Seamless steel tube + preload bolt | `Ø25 × 3 mm`, `L = 104 mm`, `M12 × 135` Grade 8.8 |
-| **Elevation Main Shaft** | Seamless steel tube + preload rod | `Ø25 × 3 mm`, `L = 230 mm` at `Z_el = 276 mm`, `M12 × 255` Grade 8.8 across twin cheeks (`X = ±68 mm`) |
+| **Azimuth Main Shaft** | Seamless steel tube + preload bolt | `Ø25 × 3 mm`, `L = 112 mm` (`v2.0`, `Z=15..127` recessed), `M12 × 135` Grade 8.8 |
+| **Elevation Main Shaft** | Seamless steel tube + preload rod | `Ø25 × 3 mm`, `L = 230 mm` at `Z_el = 286 mm` (`v2.0`), `M12 × 255` Grade 8.8 across twin cheeks (`X = ±68 mm`) |
 | **Intermediate Shafts (×2)** | Hardened steel rod + `608-2RS` (×2/axis) | `Ø8 × 72 mm`, bearings `8 × 22 × 7 mm` |
 | **Total Reduction (Both Axes)** | Dual-stage synchronous belt | **`66.0:1` exact** (`6.0:1 × 11.0:1`) |
 

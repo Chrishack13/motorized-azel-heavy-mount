@@ -27,6 +27,7 @@ Every mechanical, thermal, and structural choice in this repository solves a rea
 
 | Engineering Choice | Typical Hobbyist Failure | This Mount's Solution (`motorized-azel-heavy-mount`) |
 | :--- | :--- | :--- |
+| **`v2.0` 3D Boolean Collision Audit** | Untested `v1` renders can hide subtle clashes | **`32/32 = 0.00 mm³` EXACT (`trimesh` + `manifold3d`)** across all belt corridors, `360°` Az sweep & 16 `Az×El` poses |
 | **Power Transmission** | Printed PETG gears (`0.5–1.5°` backlash, stripped teeth in wind), chains (polygon vibration), or plastic worms (stick-slip & wear) | **Exact `66.0:1` Dual-Stage Zero-Backlash Belt Drive** (`16T→96T` GT2 `6 mm` + `16T→176T` HTD-3M `15 mm`) — `< 0.03°` backlash, **`~78 N·m/deg`** stiffness, shared spare parts across both axes |
 | **Main Pivot Bearings** | `608` skate bearings or printed BB races (creep, radial play, chatter in telescope eyepieces) | **`4× 30205` Tapered Roller Bearings (`25×52×16.25 mm`)** in **back-to-back O-arrangement** on `Ø25×3 mm` steel tube with **`M12` Grade 8.8 preload** — zero axial/radial play |
 | **Base Mounting & `1.0 m` Dish Wind Load** | Bolting a `1.0 m` dish (~8–10 kg + counterweights) directly onto a lightweight camera/Meade tripod | **Universal `Ø162 mm` (`6× M8`) bottom flange** with **3 bolt-on adapters**: Adapter A (`Meade v2.1`, **`≤ 5 kg`**), Adapter B (**Heavy Steel Pier / Surveyor**, **`1.0 m` dish rated**), Adapter C (**`Ø48–50 mm` steel mast clamp**) |
@@ -146,7 +147,19 @@ Every file in [`stl/printed_parts/`](stl/printed_parts) is oriented **flat on `Z
 
 ---
 
+## `v2.0` Zero-Collision Audit (`32/32 PASS`) & Anisotropic PETG Structural FoS
+
+After a full line-by-line mechanical audit, **`v2.0` fixed 12 real-world fitment/preload/clearance issues** (including `+5.0 mm` turret-over-pod clearance `Z=108..128`, `1.0 mm`/end recessed steel tubes for direct `30205` preload, sliding vertical-`M6` `05_az_drive_pod` tensioner, open `11_el_yoke_rear_drive_brace` belt corridors, `14 mm` solid El cradle deck, `-135°` outboard CW arms with `Ø36 mm` thrust sleeves, flat zero-support `02_base_adapter_heavy_pier`, `AS5600` encoder tab clearance, and real `0.96"` OLED + `40 mm` fan cutouts).
+
+![v2.0 3D Volumetric Collision Audit & Structural FoS](media/diagrams/structural_collision_verification.png)
+
+> *Transparency note:* Volumetric interference uses exact `trimesh 5.1.1` + `manifold3d` boolean intersection (`32/32 = 0.00 mm³`). Structural safety factors are conservative closed-form anisotropic PETG bounds (`45 MPa` XY / `28 MPa` Z interlayer / `18 MPa` shear) — CalculiX `ccx`/`gmsh` FEA can be run once installed on the host.
+
+---
+
 ## Documentation, Firmware & Build Manuals
+
+- **[`docs/PARTS_AND_SHOPPING_GUIDE.md`](docs/PARTS_AND_SHOPPING_GUIDE.md)** — **Ελληνικός & Αγγλικός Οδηγός Αγορών ανά Κατάστημα!** Τι εκτυπώνεις vs τι αγοράζεις (ρουλεμανάδικο, σιδεράδικο, βιδάδικο DIN, ιμάντες/τροχαλίες, ηλεκτρονικά, Decathlon) & **ακριβώς πώς να το ζητήσεις στον πάγκο!**
 
 - **[`docs/ENGINEERING_ANALYSIS.md`](docs/ENGINEERING_ANALYSIS.md)** — Full belt kinematics, wind torque, deflection, `30205` `L10` life, counterweight math & thermal analysis
 - **[`docs/BOM.md`](docs/BOM.md)** — Complete itemized Bill of Materials (`~€175–245` Option A est.) with EU/Greece sourcing hints & exact bolt/nut/washer counts

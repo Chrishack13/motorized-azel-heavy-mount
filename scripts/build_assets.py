@@ -297,7 +297,7 @@ def build_showcase_stls():
             q = (p[0] + dx, p[1] + dy, p[2] + dz)
             return _rot_z(q, az)
         return fn
-    def make_el_fn(az, el, local_dx=0.0, local_dy=0.0, local_dz=0.0, turret_dz=0.0, el_z=276.0):
+    def make_el_fn(az, el, local_dx=0.0, local_dy=0.0, local_dz=0.0, turret_dz=0.0, el_z=286.0):
         def fn(p):
             q = _rot_x((p[0] + local_dx, p[1] + local_dy, p[2] + local_dz), el)
             q = (q[0], q[1], q[2] + el_z + turret_dz)

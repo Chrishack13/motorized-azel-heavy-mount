@@ -160,7 +160,7 @@ module inter_pulley_96t_gt2() {
     ft = gt2_flange_t;         // 1.6 mm
     bt = gt2_pulley_belt_h;    // 8.0 mm
     fl_d = gt2_flange_od_large;// 65.0 mm
-    hub_h = 16.0;              // extended clamping boss
+    hub_h = 16.5;              // extended clamping boss with twin M3 captive nut traps
 
     difference() {
         union() {
@@ -170,21 +170,28 @@ module inter_pulley_96t_gt2() {
                     gt2_2d(gt2_large_t);
             translate([0, 0, ft + bt])
                 cylinder(h = ft, d = fl_d, $fn = 96);
-            // Clamping collar hub extending slightly upward
-            cylinder(h = hub_h, d = 24.0, $fn = 48);
+            // Enlarged Ø28 mm clamping collar hub (holds twin captive M3 hex nuts!)
+            cylinder(h = hub_h, d = 28.0, $fn = 56);
         }
         // Ø8.15 mm shaft bore (snug PETG fit for Ø8 steel rod)
         translate([0, 0, -1])
             cylinder(h = hub_h + 2, d = 8.15, $fn = 36);
-        // D-flat keyway/grub screw boss hole on upper collar
-        translate([0, 0, hub_h - 3.0])
-            rotate([0, 90, 0])
-                cylinder(h = 16.0, d = 3.2, $fn = 24);
+        // Twin radial M3 set-screw bores (180° apart) + internal captive M3 hex nut pockets!
+        for (a = [0, 180]) {
+            rotate([0, 0, a]) {
+                translate([0, 0, hub_h - 3.2])
+                    rotate([0, 90, 0])
+                        cylinder(h = 16.0, d = 3.2, $fn = 24);
+                // Captive M3 hex nut trap (5.7 mm AF, 2.8 mm thick, drop-in from top!)
+                translate([8.2, 0, hub_h - 3.2])
+                    cube([2.8, 5.7, 10.0], center = true);
+            }
+        }
         // 4x lightening holes + M3 torque coupling holes
-        bolt_circle_pts(20.0, [45, 135, 225, 315])
+        bolt_circle_pts(22.0, [45, 135, 225, 315])
             translate([0, 0, -1])
-                cylinder(h = ft * 2 + bt + 2, d = 10.5, $fn = 28);
-        bolt_circle_pts(15.0, [0, 120, 240])
+                cylinder(h = ft * 2 + bt + 2, d = 9.0, $fn = 28);
+        bolt_circle_pts(16.5, [0, 120, 240])
             translate([0, 0, -1])
                 cylinder(h = hub_h + 2, d = 3.3, $fn = 20);
     }

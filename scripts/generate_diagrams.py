@@ -493,7 +493,7 @@ def build_drivetrain_blueprint() -> None:
     draw_tapered_bearing(yz(21), yz(38), "lower")
     draw_tapered_bearing(yz(62), yz(79), "upper")
 
-    # Steel Main Tube Ø25x3 mm (L=104 mm, Z=14..118 mm)
+    # Steel Main Tube Ø25x3 mm (v2.0 L=112 mm, Z=15..127 mm, recessed for M12 preload!)
     r_od = 26
     r_id = 18
     d.rectangle([cx - r_od, yz(118), cx - r_id, yz(14)], fill=STEEL, outline=TEXT, width=1)
@@ -544,9 +544,9 @@ def build_drivetrain_blueprint() -> None:
     d.text((672, 160), "RED = Axial Preload", fill=RED, font=mono(11, True))
     d.text((672, 179), "Loop (O-Arrangement)", fill=RED, font=mono(11, False))
     d.text((672, 198), "Zero Axial Play!", fill=GREEN, font=mono(11, True))
-    draw_dim_line(d, (cx - 196, yz(118)), (cx - 196, yz(14)), "L=104", TEXT, offset=0, text_offset=-26, bg_fill=PANEL)
+    draw_dim_line(d, (cx - 196, yz(118)), (cx - 196, yz(14)), "L=112", TEXT, offset=0, text_offset=-26, bg_fill=PANEL)
     d.text((666, 566), "Z=0 Datum  |  Center Pocket Ø22.4 x 3.5 mm (for M12 Nut)", fill=PURPLE, font=mono(11, False))
-    d.text((666, 586), "El Axis mirror @ Z_el=276 mm: Ø25x3 L=230 mm + M12x255 Gr 8.8", fill=MUTED, font=mono(11, False))
+    d.text((666, 586), "El Axis mirror @ Z_el=286 mm: Ø25x3 L=230 mm + M12x255 Gr 8.8 | CW -135°", fill=MUTED, font=mono(11, False))
 
     # Panel C (Bottom-Center): Bearing & Shaft Geometry Cards
     draw_panel(d, 650, 626, 540, 322, "C. UNIVERSAL FLANGE ADAPTERS & SHAFT HARDWARE", PURPLE)
@@ -658,7 +658,7 @@ def build_drivetrain_blueprint() -> None:
 
     draw_footer(
         d,
-        "motorized-azel-heavy-mount  |  Universal Flange Z=0: Ø162x14 mm, 6x M8 BCD Ø136  |  Twin Cheeks X=±68 mm, Z_el=276 mm",
+        "motorized-azel-heavy-mount v2.0  |  Universal Flange Z=0: Ø162x14 mm, 6x M8 BCD Ø136  |  Turret Z=108..128 | Z_el=286 mm",
         "Diagram 1/4 — Mechanical Blueprint",
     )
 

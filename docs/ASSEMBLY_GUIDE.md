@@ -53,7 +53,7 @@ Refer to Panel B of [drivetrain_66to1_mechanical_blueprint.png](../media/diagram
 1. Press the **two `30205` outer cups** squarely into `04_az_base_housing` against the internal shoulder in **O-arrangement (back-to-back)**:
    - Lower bearing cup's **thin edge** faces **UP** (wide/thick back faces down toward the shoulder/flange? Wait — verify visually: in O-arrangement back-to-back, the **large inner cone faces** point **OUTWARD** away from each other, and the **outer cup thick backs** face **INWARD** toward the center shoulder!).
    - Double-check: as you tighten the `M12` bolt, the two cones are pulled **TOWARD** each other, squeezing the rollers firmly against the slanted cups. If backward, they would fall apart — immediately obvious before tightening!
-2. Insert the **`Ø25 × 3 × 104 mm`** steel tube through both inner cones.
+2. Insert the **`Ø25 × 3 × 112 mm`** steel tube (`v2.0` recessed `1.0 mm` at each end inside the clamped stack) through both inner cones.
 3. Slide `06_bull_pulley_176t_htd3m` and `08_az_turret_deck` onto the upper stack, and bolt the bull pulley to the turret deck with **`6× M6 × 30–35 mm` on `Ø68 mm` BCD** (+ Nylocs & washers).
 4. Drop the **`M12 × 135` Grade 8.8** bolt down the center with heavy washers at top and bottom, seating the **M12 Nyloc nut** in the bottom `Ø22.4 × 3.5 mm` relief pocket.
 5. **Preload Tuning Procedure (Critical!):**
@@ -71,7 +71,7 @@ Refer to Panel B of [drivetrain_66to1_mechanical_blueprint.png](../media/diagram
 4. Slip the **`240-2GT-6`** closed belt over `16T → 96T` (`C1 = 58.4 mm`) **while the motor bolts are loose** in the tension slots.
 5. Slip the **`600-3M-15`** closed belt over `16T → 176T` (`C2 = 134.1 mm`) **while the pod mounting bolts are loose**.
 
-### Step 4 — Twin Yoke Cheeks & Elevation Axis (`Z_el = 276 mm`)
+### Step 4 — Twin Yoke Cheeks & Elevation Axis (`Z_el = 286 mm`, `v2.0`)
 1. Bolt `09_el_yoke_cheek_left` and `10_el_yoke_cheek_right` onto `08_az_turret_deck` at **`X = ±68 mm`**, plus `11_el_yoke_rear_drive_brace` across the rear.
    - Check with a carpenter's/machinist square that both cheeks are **`90.0° ± 0.2°`** perpendicular to the deck and parallel to each other.
 2. Press the remaining **`2× 30205`** bearings into the cheeks in **O-arrangement**, insert the **`Ø25 × 3 × 230 mm`** steel tube, mount the second **`06_bull_pulley_176t_htd3m`**, bolt **`12_el_saddle_cradle`** via **`6× M6 @ Ø68 mm` BCD**, and preload with the **`M12 × 255 mm` Grade 8.8** rod + heavy washers + Nyloc nut using the exact same smooth-drag procedure!

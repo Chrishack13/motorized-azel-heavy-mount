@@ -168,14 +168,14 @@ module az_hardware_steel_world() {
             translate([0, 0, shaft_az_z0 - 1])
                 cylinder(h = shaft_az_len + 2, d = shaft_main_id, $fn = 48);
         }
-    // Central M12x135 preload bolt & heavy top washer
+    // Central M12x135 preload bolt & heavy top washer (turret top at Z=128)
     color(c_steel) {
-        translate([0, 0, turret_z1])
-            cylinder(h = 4.0, d = 34.0, $fn = 40);
-        translate([0, 0, turret_z1 + 4.0])
+        translate([0, 0, turret_z1 - 5.0])
+            cylinder(h = 4.0, d = 38.0, $fn = 40);
+        translate([0, 0, turret_z1 - 1.0])
             cylinder(h = 8.0, r = 9.5, $fn = 6);
-        translate([0, 0, -2.0])
-            cylinder(h = 122.0, d = 12.0, $fn = 24);
+        translate([0, 0, 2.0])
+            cylinder(h = 128.0, d = 12.0, $fn = 24);
     }
 
     // 2x 30205 tapered roller bearings in O-arrangement (Z=14..30.25 and Z=56..72.25)
@@ -188,13 +188,13 @@ module az_hardware_steel_world() {
         translate([0, 0, univ_flange_h])
             hex_bolt(8, 28);
 
-    // Az Intermediate Shaft Ø8x72 mm steel rod (Z = 33..105)
+    // Az Intermediate Shaft Ø8x72 mm steel rod (Z = 32..104)
     color(c_chrome)
         translate([az_inter_x, az_inter_y, az_inter_z0])
             cylinder(h = shaft_inter_len, d = shaft_inter_d, $fn = 32);
     // 2x 608-2RS bearings on Az intermediate shaft
-    translate([az_inter_x, az_inter_y, 35.0]) bearing_608();
-    translate([az_inter_x, az_inter_y, 96.0]) bearing_608();
+    translate([az_inter_x, az_inter_y, 34.0]) bearing_608();
+    translate([az_inter_x, az_inter_y, 95.5]) bearing_608();
 
     // 16T GT2 aluminum pinion on Az NEMA 17 shaft (Z = 62 center)
     color(c_alu)
@@ -211,8 +211,8 @@ module az_hardware_steel_world() {
         translate([az_inter_x, az_inter_y, az_htd_belt_z])
             pinion_16t_htd3m(centered = true);
 
-    // Stage 2 M6 jackscrew tensioner bolt
-    translate([0, -98, 31])
+    // Stage 2 M6 jackscrew tensioner bolt (pushes pod rearward at Z=23)
+    translate([0, -90, 23])
         rotate([-90, 0, 0])
             hex_bolt(6, 20);
 }
@@ -255,8 +255,8 @@ module el_drive_hardware_steel_turret() {
             rotate([0, 90, 0])
                 cylinder(h = shaft_inter_len, d = shaft_inter_d, $fn = 32);
 
-    // 2x 608-2RS bearings
-    translate([-22, el_inter_y, el_inter_z])
+    // 2x 608-2RS bearings (aligned with v2.0 bosses at X=-24 and X=+42)
+    translate([-24, el_inter_y, el_inter_z])
         rotate([0, 90, 0]) bearing_608();
     translate([42, el_inter_y, el_inter_z])
         rotate([0, 90, 0]) bearing_608();
@@ -334,14 +334,16 @@ module el_shaft_steel_local() {
 }
 
 module el_counterweights_local() {
+    tip_y = cw_arm_r * cos(cw_arm_angle_deg); // -79.2 mm
+    tip_z = cw_arm_r * sin(cw_arm_angle_deg); // -79.2 mm
     for (sx = [-1, 1]) {
         translate([sx * cw_hub_x, 0, 0]) {
             color(c_petg_dark)
                 scale([sx, 1, 1])
                     p15_counterweight_arm_hub_local();
-            // 1.25 kg cast-iron barbell plate (Ø125 mm x 18 mm)
+            // 1.25 kg cast-iron barbell plate (Ø125 mm x 18 mm) on -135° arm tip
             color(c_cast_iron)
-                translate([sx * 22.0, 0, -cw_arm_r])
+                translate([sx * 11.0, tip_y, tip_z])
                     rotate([0, sx * 90, 0])
                         difference() {
                             union() {
@@ -350,10 +352,10 @@ module el_counterweights_local() {
                             }
                             translate([0, 0, -3]) cylinder(h = cw_plate_t + 6, d = 29.0, $fn = 40);
                         }
-            // Retaining washer/bolt
+            // M12 retaining washer/bolt
             color(c_chrome)
-                translate([sx * 41.0, 0, -cw_arm_r])
-                    rotate([0, sx * 90, 0]) cylinder(h = 5.0, d = 38.0, $fn = 36);
+                translate([sx * 31.0, tip_y, tip_z])
+                    rotate([0, sx * 90, 0]) cylinder(h = 6.0, d = 38.0, $fn = 36);
         }
     }
 }

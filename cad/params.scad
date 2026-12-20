@@ -78,21 +78,21 @@ b608_od             = 22.0;
 b608_bore           = 22.2;
 b608_w              = 7.0;
 
-// --- Steel Shafts ---
+// --- Steel Shafts (recessed 1.0 mm inside clamped stacks so M12 preloads 30205!) ---
 shaft_main_od       = 25.0;
 shaft_main_id       = 19.0;                // Ø25x3 mm steel tube
-shaft_az_len        = 104.0;               // Z = 14..118
-shaft_az_z0         = 14.0;
-shaft_el_len        = 230.0;               // X = -115..+115
+shaft_az_len        = 112.0;               // Z = 15..127 (clamped stack Z = 14..128)
+shaft_az_z0         = 15.0;
+shaft_el_len        = 230.0;               // X = -115..+115 (clamped stack X = ±116)
 shaft_inter_d       = 8.0;
 shaft_inter_len     = 72.0;
 
-// --- Azimuth Bearing Housing Positions ---
+// --- Azimuth Bearing Housing Positions (O-arrangement preload!) ---
 az_cup_low_z0       = 14.0;                // Z = 14.00..30.25
 az_cup_low_z1       = az_cup_low_z0 + b30205_t;   // 30.25
-az_cup_high_z0      = 56.0;                // 25.75 mm solid shoulder between cups
-az_cup_high_z1      = az_cup_high_z0 + b30205_t;  // 72.25
-az_housing_top_z    = 72.5;
+az_cup_high_z0      = 59.75;               // 29.50 mm solid shoulder; cone meets bull Z=76.00!
+az_cup_high_z1      = az_cup_high_z0 + b30205_t;  // 76.00 (1.0 mm proud of housing top 75.0)
+az_housing_top_z    = 75.0;                // 1.0 mm clear of Az Bull Pulley bottom (Z=76.0)
 
 // --- Dual-Stage Zero-Backlash Belt Drive (66.0:1 EXACT on both axes) ---
 // Stage 1: GT2 2 mm pitch, 16T -> 96T (6.0:1), 240-2GT-6 belt, C1 = 58.4 mm
@@ -139,51 +139,55 @@ nema_shaft_d        = 5.0;
 nema_shaft_len      = 22.0;
 
 // --- Azimuth Drive Coordinates ---
-az_bull_z0          = 76.0;                // Z = 76..98
+az_bull_z0          = 76.0;                // Z = 76..98 (seats directly on upper 30205 cone!)
 az_bull_z1          = az_bull_z0 + htd_bull_h;        // 98.0
 az_htd_belt_z       = 87.0;
 az_gt2_belt_z       = 62.0;
 az_inter_x          = 0.0;
 az_inter_y          = -c2_dist;            // -134.1
-az_inter_z0         = 33.0;                // Ø8x72 rod Z=33..105 (inside pod Z=14..104)
+az_inter_z0         = 32.0;                // Ø8x72 rod Z=32..104 (inside pod Z=14..103)
 az_motor_x          = c1_dist;             // 58.4
 az_motor_y          = -c2_dist;            // -134.1
 az_motor_z0         = 14.0;                // motor body Z=14..54, shaft up to 76
-az_pod_top_z        = 104.0;               // MUST stay <= 104 for counterweight clearance
+az_pod_top_z        = 103.0;               // 5.0 mm below turret_z0=108.0 & 8.5 mm below CW!
 
-// --- Elevation Turret & Drive Coordinates ---
+// --- Elevation Turret & Drive Coordinates (v2.0 zero-collision stack) ---
 turret_w            = 184.0;
-turret_d            = 164.0;
+turret_d            = 178.0;               // Y = -134..+44 (100% solid under cheeks & brace!)
 turret_h            = 20.0;
-turret_z0           = 98.0;                // Z = 98..118
-turret_z1           = turret_z0 + turret_h;           // 118.0
-turret_y_center     = -32.0;               // Y = -114..+50 (Wait: let's extend to -126..+38 -> center -44!)
-turret_cy           = -36.0;               // X=-92..+92, Y=-118..+46 (covers cheeks & rear brace cleanly)
+turret_z0           = 108.0;               // 5.0 mm clear above az_pod_top_z=103.0 across 360°!
+turret_z1           = turret_z0 + turret_h;           // 128.0
+turret_collar_h     = 10.0;                // Ø88 mm integral riser collar Z=98..108
+turret_collar_d     = 88.0;
+turret_cy           = -45.0;               // X=-92..+92, Y=-134..+44
 
-el_z                = 276.0;               // Elevation pivot world Z
+el_z                = 286.0;               // Elevation pivot world Z (+10 mm vs v1)
 yoke_x_center       = 68.0;                // Twin cheeks centered at X = ±68
 yoke_thick          = 24.0;                // X = ±56..±80 (inner clear = 112 mm)
-yoke_z0             = 118.0;
-yoke_z1             = 304.0;               // 186 mm tall (<= 190 mm)
+yoke_z0             = 128.0;
+yoke_z1             = 314.0;               // 186 mm tall (<= 190 mm)
 yoke_y_min          = -132.0;
-yoke_y_max          = 46.0;                // 178 mm deep (<= 190 mm)
+yoke_y_max          = 42.0;                // 174 mm deep (<= 190 mm, rests 100% on turret!)
 
 el_inter_y          = -114.0;
-el_inter_z          = 205.5;               // hypot(114, 276-205.5) = 134.04 mm!
+el_inter_z          = 215.5;               // hypot(114, 286-215.5) = 134.04 mm!
 el_motor_y          = -114.0;
-el_motor_z          = el_inter_z - c1_dist;           // 147.1
+el_motor_z          = el_inter_z - c1_dist;           // 157.1 (NEMA bottom=136.1 > 128.0!)
 el_gt2_x            = 32.0;                // 16T & 96T GT2 belt plane X=+32
 el_htd_x            = 0.0;                 // 16T & 176T HTD-3M belt plane X=0
 
-// --- Elevation Saddle & Payload Deck (local origin at 0, 0, Z_el=276) ---
+// --- Elevation Saddle & Payload Deck (local origin at 0, 0, Z_el=286) ---
 deck_w              = 120.0;
 deck_d              = 110.0;
 deck_grid           = 80.0;                // 80 x 80 mm M6 grid
-deck_top_z_local    = 94.0;                // Z = 370.0 at El = 0 deg
+deck_t              = 14.0;                // Solid 14 mm PETG deck (Z_local = 90..104)
+deck_top_z_local    = 104.0;               // 3.0 mm air gap above 176T flange R=87.0!
 
-// --- Counterweights ---
-cw_hub_x            = 100.0;               // clamps onto Ø25 shaft at X = ±100
-cw_arm_r            = 105.0;               // plate center radius from El axis
+// --- Counterweights (angled -135° rearward-downward, outboard of turret ±92) ---
+cw_hub_x            = 106.0;               // 20 mm arm -> X=±96..±116 (4 mm clear of deck!)
+cw_arm_w            = 20.0;
+cw_arm_r            = 112.0;               // plate center radius from El axis
+cw_arm_angle_deg    = -135.0;              // rear & down opposite dish CG (effective @ El=0!)
 cw_plate_d          = 125.0;               // 1.25 kg plate OD
 cw_plate_t          = 18.0;
 
