@@ -46,9 +46,13 @@ meade_m5_holes = [
     // Y = +36
     [-20,  36], [0,   36],  [20,  36]
 ];
-// Offset of Meade tripod reference Y-fork origin (0,0,0)_ref in mount world frame
+// Offset of Meade tripod reference Y-fork origin (0,0,0)_ref in mount world frame (Legacy v2.1)
 meade_ref_origin_y  = 8.0;
 meade_ref_origin_z  = -48.0;  // Z_ref=34 top of v2.1 adapter sits at Z=-14
+
+// v3.0 Direct-Hub Triple-Lock (Y-fork removed, concentric at X=0, Y=0, NO 01 adapter!)
+// Top of v3.0 Ø162 mm universal deck (Z_v3=+26.0) mates directly with 04_az_base_housing (Z=0.0).
+meade_v3_hub_rim_z  = -26.0;
 
 // --- Heavy Pier Adapter ---
 pier_flange_h       = 16.0;

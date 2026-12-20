@@ -435,7 +435,7 @@ def build_banner():
 
     panels = [
         ("hero_dish_1m_pier_iso.png", "1.0 m Offset Dish + Heavy Steel Pier"),
-        ("hero_meade70_tripod_iso.png", "Meade Infinity 70 + v2.1 Adapter"),
+        ("hero_meade70_tripod_iso.png", "Meade Infinity 70 + v3.0 Direct-Hub"),
         ("hero_exploded_assembly.png", "Exploded Dual-Stage 66:1 Assembly"),
     ]
     pw, ph = 740, 555

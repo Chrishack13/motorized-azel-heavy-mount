@@ -11,6 +11,7 @@ use <belt_pulleys.scad>
 use <printed_parts.scad>
 use <../../meade-infinity70-modular-mount/cad/meade_infinity70_tripod_showcase.scad>
 use <../../meade-infinity70-modular-mount/cad/meade_infinity70_adapter_v2.scad>
+use <../../meade-infinity70-modular-mount/cad/meade_infinity70_direct_hub_v3.scad>
 
 // --- CLI Dispatch & Pose ---
 export_part = "scene_dish_pier";
@@ -71,22 +72,30 @@ module hex_bolt(d = 8, len = 25) {
 }
 
 // ============================================================================
-// Base Options: 1) Meade Infinity 70 Tripod, 2) Heavy Steel Pier
+// Base Options: 1) Meade Infinity 70 v3.0 Direct-Hub (No Y-Fork!), 2) Heavy Pier
 // ============================================================================
 module base_meade_tripod_alu_world() {
-    translate([0, meade_ref_origin_y, meade_ref_origin_z])
-        tripod_aluminum_assembly();
+    translate([0, 0, meade_v3_hub_rim_z])
+        v3_tripod_alu();
 }
 
 module base_meade_tripod_black_world() {
-    translate([0, meade_ref_origin_y, meade_ref_origin_z])
-        tripod_black_assembly();
+    translate([0, 0, meade_v3_hub_rim_z])
+        v3_tripod_black();
 }
 
 module base_meade_v2_adapter_world() {
-    translate([0, meade_ref_origin_y, meade_ref_origin_z]) {
-        color(c_petg_blue) full_adapter_upright();
-        hardware_bolts_assembly(dual = true);
+    // v3.0 Direct-Hub Triple-Lock Universal Base bolted directly under 04_az_base_housing (Z=0)!
+    translate([0, 0, meade_v3_hub_rim_z])
+        color(c_petg_blue) universal_base_upright(with_bridge = false);
+}
+
+module base_adapter_meade_sub_world() {
+    // v3.0 bottom clamp plug + M10 tie-rod + star knob + drop-in Az centering ring
+    translate([0, 0, meade_v3_hub_rim_z]) {
+        v3_bottom_hardware_world();
+        translate([0, 0, 24.5])
+            color(c_petg_teal) az_centering_ring_local();
     }
 }
 
@@ -591,7 +600,7 @@ module scene_meade70_tripod(az = demo_az, el = demo_el) {
     base_meade_tripod_alu_world();
     base_meade_tripod_black_world();
     base_meade_v2_adapter_world();
-    color(c_petg_dark) p01_base_adapter_meade_assembled();
+    base_adapter_meade_sub_world();
     mount_core(az, el, payload = "telescope", k = 0.0);
 }
 
@@ -629,14 +638,15 @@ module scene_detail_el_yoke() {
 }
 
 module scene_detail_base_adapter() {
-    translate([0, meade_ref_origin_y, meade_ref_origin_z]) {
-        color(c_cast_iron) yfork_black_assembly();
-        yfork_silver_rod();
-        color(c_petg_blue) full_adapter_upright();
-        hardware_bolts_assembly(dual = true);
+    translate([0, 0, meade_v3_hub_rim_z]) {
+        color(c_cast_iron) cast_hub_real_v3();
+        m6_thumbscrew_real_v3();
+        color(c_petg_blue) universal_base_upright(with_bridge = false);
+        v3_bottom_hardware_world();
+        translate([0, 0, 24.5])
+            color(c_petg_teal) az_centering_ring_local();
     }
-    color(c_petg_orange) p01_base_adapter_meade_assembled();
-    color(c_petg_blue) p04_az_base_housing_assembled();
+    color(c_petg_orange) p04_az_base_housing_assembled();
     bolt_circle_pts(univ_bolt_r, univ_bolt_angles)
         translate([0, 0, univ_flange_h])
             hex_bolt(8, 28);
@@ -649,7 +659,7 @@ module scene_detail_base_adapter() {
 if (export_part == "base_meade_tripod_alu")             base_meade_tripod_alu_world();
 else if (export_part == "base_meade_tripod_black")      base_meade_tripod_black_world();
 else if (export_part == "base_meade_v2_adapter")        base_meade_v2_adapter_world();
-else if (export_part == "base_adapter_meade_sub")       p01_base_adapter_meade_assembled();
+else if (export_part == "base_adapter_meade_sub")       base_adapter_meade_sub_world();
 else if (export_part == "base_heavy_pier_steel")        base_heavy_pier_steel_world();
 else if (export_part == "base_adapter_pier_sub")        p02_base_adapter_pier_assembled();
 else if (export_part == "az_housing_petg")              p04_az_base_housing_assembled();

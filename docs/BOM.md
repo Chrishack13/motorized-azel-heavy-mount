@@ -47,7 +47,8 @@
 | **4** | **`M10 × 35–45 mm`** | Hex, A2-70 (optional for Adapter B) | Heavy pier / surveyor flange (`Ø148 mm` BCD) | `€3` |
 | **12** | **`M6 × 30–35 mm`** | SHCS (DIN 912), A2-70 (+ 12 Nyloc + 24 washers) | **`6× M6 @ Ø68 mm` BCD × 2 axes** (Bull pulley torque bolts!) | `€5` |
 | **8–12** | **`M6 × 35–45 mm`** | SHCS, A2-70 (+ Nyloc + washers) | Yoke cheeks → Turret deck, rear brace, counterweight hubs, saddle | `€5` |
-| **16** | **`M5 × 20–30 mm`** | SHCS, A2-70 (+ Nyloc + washers) | Meade v2.1 Adapter A grid (`12× M5`) + Mast collar clamp bolts | `€4` |
+| **16** | **`M5 × 20–30 mm`** | SHCS, A2-70 (+ Nyloc + washers) | Legacy Meade `v2.1` Adapter A grid (`12× M5`, skip for `v3.0 Direct-Hub`!) + Mast collar clamp bolts | `€4` |
+| — | **`M10 × 100 mm`** | Hex `DIN 933`, **Grade 8.8** (+ `DIN 125` + `DIN 9021` + `DIN 934`) | *Meade `v3.0 Direct-Hub` central Triple-Lock tie-rod (only if using Meade tripod!)* | `€2–3` |
 | **8** | **`M4 × 16–20 mm`** | SHCS, A2-70 (+ washers) | Drive pod belt-tension slots, electronics box mounting | `€2` |
 | **8** | **`M3 × 8–10 mm`** | SHCS (DIN 912), A2-70 | NEMA 17 `17HS4401` faceplate mounting (`4×` per motor) | `€1` |
 | **12** | **`M3 × 10–16 mm`** | SHCS + nuts or **M3×5×4 brass heat-set inserts** | Lid `17`, limit switches, AS5600 mounts, OLED, PCB standoffs | `€3` |

@@ -4,14 +4,14 @@
 [![OpenSCAD](https://img.shields.io/badge/CAD-OpenSCAD%20Parametric-f97316?style=for-the-badge)](cad/mount_showcase.scad)
 [![3D Printable](https://img.shields.io/badge/3D%20Print-18%20Ender%203%20V2%20PETG%20STLs-22c55e?style=for-the-badge)](stl/printed_parts)
 [![Firmware](https://img.shields.io/badge/Firmware-ESP32--S3%20%7C%20TMC2209%20%7C%20AS5600-a855f7?style=for-the-badge)](firmware)
-[![Upstream Tripod](https://img.shields.io/badge/Meade%20Tripod-v2.1%20Compatible-0ea5e9?style=for-the-badge)](https://github.com/Chrishack13/meade-infinity70-modular-mount)
+[![Upstream Tripod](https://img.shields.io/badge/Meade%20Tripod-v3.0%20Direct--Hub-0ea5e9?style=for-the-badge)](https://github.com/Chrishack13/meade-infinity70-modular-mount)
 [![License: MIT](https://img.shields.io/badge/License-MIT-94a3b8?style=for-the-badge)](LICENSE)
 
 ![Heavy-Duty Motorized Az/El Mount Showcase Banner](media/renders/showcase_banner.png)
 
-> **Launch the interactive 3D kinematics simulator:** **[chrishack13.github.io/motorized-azel-heavy-mount](https://chrishack13.github.io/motorized-azel-heavy-mount/)** — orbit the full assembly in Three.js, switch live between **Heavy Steel Pier (`1.0 m` dish)** and **Meade Infinity 70 Tripod (`v2.1` adapter)**, swap payloads (**`1.0 m` offset parabolic dish** vs **Meade 70 mm refractor** vs **bare saddle**), drag the **Exploded Assembly slider (`0–100%`)**, simulate wind torque up to `50 km/h`, and replay a live `85°` **METEOR-M2-4** orbital pass!
+> **Launch the interactive 3D kinematics simulator:** **[chrishack13.github.io/motorized-azel-heavy-mount](https://chrishack13.github.io/motorized-azel-heavy-mount/)** — orbit the full assembly in Three.js, switch live between **Heavy Steel Pier (`1.0 m` dish)** and **Meade Infinity 70 Tripod (`v3.0 Direct-Hub`, no Y-fork!)**, swap payloads (**`1.0 m` offset parabolic dish** vs **Meade 70 mm refractor** vs **bare saddle**), drag the **Exploded Assembly slider (`0–100%`)**, simulate wind torque up to `50 km/h`, and replay a live `85°` **METEOR-M2-4** orbital pass!
 
-*(Built as a dedicated heavy-duty motorized companion repository referencing [`Chrishack13/meade-infinity70-modular-mount`](https://github.com/Chrishack13/meade-infinity70-modular-mount) — the Phase 1 zero-play `v2.1` level adapter — and integrating natively with [`Chrishack13/MeteorTrack`](https://github.com/Chrishack13/MeteorTrack), **Gpredict**, **SatDump**, and **Stellarium**.)*
+*(Built as a dedicated heavy-duty motorized companion repository integrating natively with [`Chrishack13/meade-infinity70-modular-mount`](https://github.com/Chrishack13/meade-infinity70-modular-mount) — the **`v3.0 Direct-Hub Triple-Lock`** base bolts straight onto `04_az_base_housing` via `6× M8×30` with **no extra adapter and no Y-fork!** — plus [`Chrishack13/MeteorTrack`](https://github.com/Chrishack13/MeteorTrack), **Gpredict**, **SatDump**, and **Stellarium**.)*
 
 ---
 
@@ -30,7 +30,7 @@ Every mechanical, thermal, and structural choice in this repository solves a rea
 | **`v2.0` 3D Boolean Collision Audit** | Untested `v1` renders can hide subtle clashes | **`32/32 = 0.00 mm³` EXACT (`trimesh` + `manifold3d`)** across all belt corridors, `360°` Az sweep & 16 `Az×El` poses |
 | **Power Transmission** | Printed PETG gears (`0.5–1.5°` backlash, stripped teeth in wind), chains (polygon vibration), or plastic worms (stick-slip & wear) | **Exact `66.0:1` Dual-Stage Zero-Backlash Belt Drive** (`16T→96T` GT2 `6 mm` + `16T→176T` HTD-3M `15 mm`) — `< 0.03°` backlash, **`~78 N·m/deg`** stiffness, shared spare parts across both axes |
 | **Main Pivot Bearings** | `608` skate bearings or printed BB races (creep, radial play, chatter in telescope eyepieces) | **`4× 30205` Tapered Roller Bearings (`25×52×16.25 mm`)** in **back-to-back O-arrangement** on `Ø25×3 mm` steel tube with **`M12` Grade 8.8 preload** — zero axial/radial play |
-| **Base Mounting & `1.0 m` Dish Wind Load** | Bolting a `1.0 m` dish (~8–10 kg + counterweights) directly onto a lightweight camera/Meade tripod | **Universal `Ø162 mm` (`6× M8`) bottom flange** with **3 bolt-on adapters**: Adapter A (`Meade v2.1`, **`≤ 5 kg`**), Adapter B (**Heavy Steel Pier / Surveyor**, **`1.0 m` dish rated**), Adapter C (**`Ø48–50 mm` steel mast clamp**) |
+| **Base Mounting & `1.0 m` Dish Wind Load** | Bolting a `1.0 m` dish (~8–10 kg + counterweights) directly onto a lightweight camera/Meade tripod | **Universal `Ø162 mm` (`6× M8`) bottom flange** — bolts **directly** onto **Meade `v3.0 Direct-Hub`** (**`≤ 5 kg`**, no extra adapter!), **Adapter B** (Heavy Steel Pier, **`1.0 m` dish rated**), **Adapter C** (`Ø48–50 mm` steel mast), or legacy **Adapter A** (`v2.1` Y-fork) |
 | **Motor Thermal Survival on PETG** | Running `17HS4401` at full rated `1.7 A` RMS (`~86°C` case temp > PETG `T_g = 80°C` → frame slump!) | **Thermal-guarded `TMC2209` UART (`1.2 A` run / `0.55 A` hold)** keeping motor case **`≤ 52°C`**, plus optional external `DM542T`/`TB6600`/`Festo CMMO-ST` wiring schematic |
 | **Zenith `90°` Counterweight Clearance** | Rear counterweight slams into azimuth deck at high elevation | **Twin outboard `X = ±100 mm` counterweight hubs** on `Ø25 mm` El shaft ends — **100% collision-free `360° Az × 0°–90° El`** (including birdbath wind-stow at `+90°`) |
 | **Step-Loss & Closed-Loop Confidence** | Blind open-loop counting during wind gusts | **Dual independent hardware I2C buses** (`Wire` + `Wire1`, zero mux!) reading **`2× AS5600` 12-bit magnetic encoders** directly on output shafts with **`0.75°` slip detection** |
@@ -42,7 +42,7 @@ Every mechanical, thermal, and structural choice in this repository solves a rea
 ```mermaid
 flowchart TB
     subgraph BASE["Universal Ø162 mm / 6×M8 Base Interface (Z = 0)"]
-        A1["Adapter A: Meade Infinity 70 v2.1<br/>(12×M5 Grid · ≤5 kg · Telescopes/Yagi)"]
+        A1["Meade Infinity 70 v3.0 Direct-Hub<br/>(Direct 6×M8 · No Y-Fork! · ≤5 kg)"]
         A2["Adapter B: Heavy Steel Pier / Surveyor<br/>(3/8-16 & 5/8-11 & 4×M10 · 1.0 m Dish!)"]
         A3["Adapter C: Ø48–50 mm Steel Mast Clamp<br/>(Rooftop / Balcony Pipe)"]
     end
@@ -64,7 +64,7 @@ flowchart TB
 
 All 3D assemblies were built parametrically in OpenSCAD ([`cad/params.scad`](cad/params.scad), [`cad/belt_pulleys.scad`](cad/belt_pulleys.scad), [`cad/printed_parts.scad`](cad/printed_parts.scad), [`cad/mount_showcase.scad`](cad/mount_showcase.scad)).
 
-| `1.0 m` Offset Dish on Heavy Steel Pier | Meade Infinity 70 + `v2.1` Level Adapter |
+| `1.0 m` Offset Dish on Heavy Steel Pier | Meade Infinity 70 + `v3.0 Direct-Hub` (No Y-Fork!) |
 | :---: | :---: |
 | ![1.0m Dish on Heavy Pier](media/renders/hero_dish_1m_pier_iso.png) | ![Meade Infinity 70 Tripod Setup](media/renders/hero_meade70_tripod_iso.png) |
 
@@ -76,9 +76,9 @@ All 3D assemblies were built parametrically in OpenSCAD ([`cad/params.scad`](cad
 | :---: | :---: |
 | ![30205 Bearing Stack Cutaway](media/renders/detail_az_tapered_bearings.png) | ![El Yoke and Counterweights](media/renders/detail_el_yoke_counterweights.png) |
 
-| Meade `v2.1` → Universal `Ø162 mm` Adapter Stack | Zenith `90°` Birdbath Wind-Stow Clearance |
+| Meade `v3.0 Direct-Hub` → `04_az_base_housing` Direct Stack | Zenith `90°` Birdbath Wind-Stow Clearance |
 | :---: | :---: |
-| ![Universal Base Meade Adapter](media/renders/detail_universal_base_meade_adapter.png) | ![Zenith 90deg Clearance](media/renders/overview_zenith_90deg_clearance.png) |
+| ![Universal Base Meade v3.0 Direct-Hub](media/renders/detail_universal_base_meade_adapter.png) | ![Zenith 90deg Clearance](media/renders/overview_zenith_90deg_clearance.png) |
 
 ### Interactive GitHub 3D Previews (`.stl`)
 Inspect full binary assemblies directly in GitHub's native 3D STL viewer (or launch the full **[Interactive Three.js Simulator](https://chrishack13.github.io/motorized-azel-heavy-mount/)**):
@@ -126,7 +126,7 @@ Every file in [`stl/printed_parts/`](stl/printed_parts) is oriented **flat on `Z
 
 | # | File | Dimensions (`mm`) | Qty | Notes |
 | :---: | :--- | :---: | :---: | :--- |
-| `01` | [`01_base_adapter_meade_v2.stl`](stl/printed_parts/01_base_adapter_meade_v2.stl) | `162 × 162 × 17` | 1 | Bolts to Meade `v2.1` `12× M5` deck (`≤ 5 kg`) |
+| `01` | [`01_base_adapter_meade_v2.stl`](stl/printed_parts/01_base_adapter_meade_v2.stl) | `162 × 162 × 17` | 1 | **Legacy `v2.1` Y-Fork only!** *(Skip if using `v3.0 Direct-Hub`!)* |
 | `02` | [`02_base_adapter_heavy_pier.stl`](stl/printed_parts/02_base_adapter_heavy_pier.stl) | `162 × 162 × 27` | 1 | Heavy pier / surveyor tripod (`1.0 m` dish) |
 | `03` | [`03_mast_clamp_50mm_collar.stl`](stl/printed_parts/03_mast_clamp_50mm_collar.stl) | `122 × 39 × 54` | 2 | Split clamp for `Ø48–50 mm` steel mast |
 | `04` | [`04_az_base_housing.stl`](stl/printed_parts/04_az_base_housing.stl) | `162 × 163 × 73` | 1 | Twin `30205` O-arrangement bearing tower |
@@ -147,13 +147,13 @@ Every file in [`stl/printed_parts/`](stl/printed_parts) is oriented **flat on `Z
 
 ---
 
-## `v3.0` Under-Axis Symmetric A-Frame Yoke & `391/391` Zero-Collision Audit
+## `v3.0` Under-Axis Symmetric A-Frame Yoke & `412/412` Zero-Collision Audit
 
 Following real-world user testing in the 3D simulator (`El = 70°–90°`), **`v3.0` relocated the entire Elevation `66:1` drive underneath the Elevation pivot inside a symmetric A-frame yoke** (`Z_el = 298 mm`, inner cheek span `116 mm` vs `108 mm` cradle deck → **`4.0 mm`/side clearance**, yoke rear ends at `Y = -72 mm` → **`18.0 mm` clear** behind the `El = 90°` deck!). The same `600-3M-15` & `240-2GT-6` belts, `30205` bearings, and `66.0:1` ratio are preserved!
 
 ![v3.0 Exhaustive All-Part 0°–90° Boolean Audit & Structural FoS](media/diagrams/structural_collision_verification.png)
 
-> *Verified via `trimesh 5.1.1` + `manifold3d`:* **`391 / 391` exact boolean checks = `0.00 mm³`** across ALL moving parts (`12` cradle, `13` Vixen, Meade 70mm, `14` dish bracket, `1.0 m` dish, `15` counterweights, pulleys, belts, motors, hardware, turret, Az pod, pier, electronics box) at `El = 0°, 15°, 30°, 45°, 60°, 75°, 82°, 90°` and `Az 360°`. Structural FoS values are conservative closed-form anisotropic PETG bounds (`45 MPa` XY / `28 MPa` Z interlayer / `18 MPa` shear; CalculiX `ccx`/`gmsh` FEA can be added once installed). *(Tip for long refractors: slide the dovetail forward or set firmware `El_max = 82°` for extra eyepiece margin above the stationary Az pod during `360°` zenith slews.)*
+> *Verified via `trimesh 5.1.1` + `manifold3d`:* **`412 / 412` exact boolean checks = `0.00 mm³`** across ALL moving parts (`12` cradle, `13` Vixen, Meade 70mm, `14` dish bracket, `1.0 m` dish, `15` counterweights, pulleys, belts, motors, hardware, turret, Az pod, pier, electronics box, **AND Meade `v3.0 Direct-Hub` tripod base + hub + hardware**) at `El = 0°, 15°, 30°, 45°, 60°, 75°, 82°, 90°` and `Az 360°`. Structural FoS values are conservative closed-form anisotropic PETG bounds (`45 MPa` XY / `28 MPa` Z interlayer / `18 MPa` shear; CalculiX `ccx`/`gmsh` FEA can be added once installed). *(Tip for long refractors: slide the dovetail forward or set firmware `El_max = 82°` for extra eyepiece margin above the stationary Az pod during `360°` zenith slews.)*
 
 ---
 
@@ -185,7 +185,7 @@ python scripts/serve_viewer.py       # Serves interactive Three.js simulator on 
 
 ## Upstream References & Ecosystem
 
-- **[`Chrishack13/meade-infinity70-modular-mount`](https://github.com/Chrishack13/meade-infinity70-modular-mount)** — Calibrated `45.6°` zero-play tripod level adapter (`v2.1`) that mates directly with Adapter A (`01_base_adapter_meade_v2.stl`)
+- **[`Chrishack13/meade-infinity70-modular-mount`](https://github.com/Chrishack13/meade-infinity70-modular-mount)** — **`v3.0 Direct-Hub Triple-Lock`** (`Ø162 mm`, Y-fork removed, `14/14 = 0.000 mm³`) that mates **directly** onto `04_az_base_housing` via `6× M8×30` (plus legacy `v2.1` Y-fork support via `01_base_adapter_meade_v2.stl`)
 - **[`Chrishack13/MeteorTrack`](https://github.com/Chrishack13/MeteorTrack)** — Unified METEOR-M orbital/Doppler tracking & SatDump station connecting natively to this mount over **Hamlib `rotctld` TCP `4533`**
 - **[`Chrishack13/modular-xy-tool-machine`](https://github.com/Chrishack13/modular-xy-tool-machine)** — Sister CoreXY 3D-printable PETG motion platform
 

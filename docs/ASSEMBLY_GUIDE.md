@@ -10,8 +10,8 @@
 
 | Joint / Subassembly | Qty | Fastener Spec | Nut / Washer | Notes / Torque Guide |
 | :--- | :---: | :--- | :--- | :--- |
-| **Universal Flange → Adapter A / B / C** | `6` | `M8 × 30–35 mm` A2-70 | `6× M8` Nyloc + `12× M8` flat | `Ø136 mm` BCD, snug firmly (`~8–10 N·m` on PETG — do not crush!) |
-| **Adapter A → Meade Infinity 70 v2.1** | `12` | `M5 × 20–25 mm` A2-70 | `12× M5` Nyloc + washers | Matches `128 × 104 mm` grid + center `1/4"-20` tripod stud |
+| **Universal Flange → Meade `v3.0 Direct-Hub` / Adapter B / C** | `6` | `M8 × 30–35 mm` A2-70 | `6× M8` Nyloc + `12× M8` flat | `Ø136 mm` BCD (`v3.0` mates directly with `5_v3_az_centering_ring` — skip `01_base_adapter_meade_v2`!) |
+| **Adapter A (Legacy `v2.1` Y-Fork only)** | `12` | `M5 × 20–25 mm` A2-70 | `12× M5` Nyloc + washers | Matches legacy `128 × 104 mm` Y-fork grid + center `1/4"-20` tripod stud |
 | **Adapter B → Heavy Steel Pier / Tripod** | `4` | `M10 × 35–45 mm` A2-70 | `4× M10` Nyloc + washers | `Ø148 mm` BCD + optional `3/8"-16` or `5/8"-11` center stud |
 | **Adapter C → `Ø48–50 mm` Steel Mast** | `4` | `M5 × 30 mm` A2-70 | `4× M5` Nyloc + washers | Split clamp bolts — tighten evenly so split gap stays parallel |
 | **Azimuth Bearing Preload** | `1` | **`M12 × 135 mm` Gr 8.8** | `1× M12` Nyloc + `2× M12` heavy | Nut seats in **`Ø22.4 × 3.5 mm`** pocket at `Z = 0`! |

@@ -91,6 +91,9 @@ def run_audit() -> tuple[list[dict], list[dict]]:
         "payload_dish_bracket_local.stl",
         "payload_dish_1m_local.stl",
         "base_heavy_pier_steel.stl",
+        "base_meade_tripod_black.stl",
+        "base_meade_v2_adapter.stl",
+        "base_adapter_meade_sub.stl",
         "electronics_box_petg.stl",
     ]
     M = {n: load_mesh(n) for n in names}
@@ -122,6 +125,13 @@ def run_audit() -> tuple[list[dict], list[dict]]:
         ("El Bull Pulley vs El Cradle (local)", M["el_bull_pulley_local.stl"], M["el_cradle_petg_local.stl"]),
         ("El Bull Pulley vs El Yoke Cheeks", M["el_bull_pulley_local.stl"].copy().apply_transform(trans(0, 0, EL_Z)), M["el_yoke_cheeks_petg.stl"]),
         ("El Drive Hardware vs El Drive Cradle (11)", M["el_drive_hardware_steel.stl"], M["el_rear_brace_petg.stl"]),
+        ("Meade v3 Base vs Az Base Housing (04)", M["base_meade_v2_adapter.stl"], M["az_housing_petg.stl"]),
+        ("Meade v3 Base vs Az Drive Pod (05)", M["base_meade_v2_adapter.stl"], M["az_drive_pod_petg.stl"]),
+        ("Meade v3 Base vs Meade Tripod Hub", M["base_meade_v2_adapter.stl"], M["base_meade_tripod_black.stl"]),
+        ("Meade v3 Hardware vs Az Base Housing (04)", M["base_adapter_meade_sub.stl"], M["az_housing_petg.stl"]),
+        ("Meade v3 Hardware vs Meade v3 Base", M["base_adapter_meade_sub.stl"], M["base_meade_v2_adapter.stl"]),
+        ("Meade v3 Hardware vs Meade Tripod Hub", M["base_adapter_meade_sub.stl"], M["base_meade_tripod_black.stl"]),
+        ("Meade v3 Tripod Hub vs Az Drive Pod (05)", M["base_meade_tripod_black.stl"], M["az_drive_pod_petg.stl"]),
     ]:
         v = chk(lbl, "Static/Drive", a, b)
         if v <= 0.5:
@@ -132,6 +142,9 @@ def run_audit() -> tuple[list[dict], list[dict]]:
         v = chk(f"Turret Deck vs Az Pod (Az={az}°)", "Az 360°", td, M["az_drive_pod_petg.stl"])
         if v <= 0.5:
             print(f"  [PASS] Turret Deck vs Az Pod (Az={az:3d}°)                         vol={v:6.2f} mm3")
+        vm = chk(f"Turret Deck vs Meade v3 Base (Az={az}°)", "Az 360°", td, M["base_meade_v2_adapter.stl"])
+        if vm <= 0.5:
+            print(f"  [PASS] Turret Deck vs Meade v3 Base (Az={az:3d}°)                    vol={vm:6.2f} mm3")
 
     print("\n=== 2. EXHAUSTIVE ALL-PART ELEVATION SWEEP (El = 0°..90°, Az = 0°) ===")
     els = [0, 15, 30, 45, 60, 75, 82, 90]
@@ -187,6 +200,7 @@ def run_audit() -> tuple[list[dict], list[dict]]:
                  for tn, tb in [("cheeks", M["el_yoke_cheeks_petg.stl"]),
                                 ("turret", M["az_turret_deck_petg.stl"]),
                                 ("az_pod", M["az_drive_pod_petg.stl"]),
+                                ("meade_v3", M["base_meade_v2_adapter.stl"]),
                                 ("pier", M["base_heavy_pier_steel.stl"])])
         mat[3, j] = v3
 
