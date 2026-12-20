@@ -659,7 +659,7 @@
     // ------------------------------------------------------------------
     // Engineering Constants (from Mount Design Contract)
     // ------------------------------------------------------------------
-    const EL_PIVOT_Z_MM = 286.0;
+    const EL_PIVOT_Z_MM = 298.0;
     const GEAR_RATIO = 66.0;
     const USTEPS_PER_DEG = 586.67; // 200 * 16 * 66 / 360 = 586.6667
     const ARCSEC_PER_USTEP = 3600 / (200 * 16 * GEAR_RATIO / 360); // ~6.14"/ustep
@@ -929,7 +929,7 @@
       { file: 'az_bull_pulley_petg.stl',         mat: mats.petgOrange,  parent: azRotatingGroup, explode: [0, 0, 95] },
       { file: 'az_turret_deck_petg.stl',         mat: mats.petgSlate,   parent: azRotatingGroup, explode: [0, 0, 175] },
       { file: 'el_yoke_cheeks_petg.stl',         mat: mats.petgYoke,    parent: azRotatingGroup, explode: [0, 0, 245], splitBilateralX: 110 },
-      { file: 'el_rear_brace_petg.stl',          mat: mats.petgSlate,   parent: azRotatingGroup, explode: [0, -135, 225] },
+      { file: 'el_rear_brace_petg.stl',          mat: mats.petgSlate,   parent: azRotatingGroup, explode: [0, 85, 210] },
       { file: 'el_drive_hardware_steel.stl',     mat: mats.hardware,    parent: azRotatingGroup, explode: [110, 0, 265] },
       { file: 'el_motor_nema17.stl',             mat: mats.motorBlack,  parent: azRotatingGroup, explode: [-140, -95, 255] },
       { file: 'el_belts_rubber.stl',             mat: mats.beltRubber,  parent: azRotatingGroup, explode: [75, 0, 265] },

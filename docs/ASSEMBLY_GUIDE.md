@@ -31,7 +31,7 @@
 
 1. **Cut & square main steel tubes (`Ø25 × 3 mm`):**
    - Azimuth shaft: **`L = 104.0 mm`** (±0.2 mm).
-   - Elevation shaft: **`L = 230.0 mm`** (±0.2 mm).
+   - Elevation shaft: **`L = 234.0 mm`** (±0.2 mm, `v3.0` recessed `1 mm`/end inside `±118` CW hubs).
    - File/chamfer both inner and outer edges lightly (`0.5 mm × 45°`) so they slide smoothly into the `30205` inner cones without galling.
 2. **Prep intermediate shafts (`Ø8 × 72 mm`, ×2):**
    - Grind/file a **small flat spot (`~10 mm` long)** on each `Ø8` rod where the `16T HTD-3M` aluminum pinion's grub screws land. Apply blue Loctite 243 to those grub screws!
@@ -71,7 +71,7 @@ Refer to Panel B of [drivetrain_66to1_mechanical_blueprint.png](../media/diagram
 4. Slip the **`240-2GT-6`** closed belt over `16T → 96T` (`C1 = 58.4 mm`) **while the motor bolts are loose** in the tension slots.
 5. Slip the **`600-3M-15`** closed belt over `16T → 176T` (`C2 = 134.1 mm`) **while the pod mounting bolts are loose**.
 
-### Step 4 — Twin Yoke Cheeks & Elevation Axis (`Z_el = 286 mm`, `v2.0`)
+### Step 4 — Symmetric A-Frame Yoke Cheeks & Elevation Axis (`Z_el = 298 mm`, `v3.0`)
 1. Bolt `09_el_yoke_cheek_left` and `10_el_yoke_cheek_right` onto `08_az_turret_deck` at **`X = ±68 mm`**, plus `11_el_yoke_rear_drive_brace` across the rear.
    - Check with a carpenter's/machinist square that both cheeks are **`90.0° ± 0.2°`** perpendicular to the deck and parallel to each other.
 2. Press the remaining **`2× 30205`** bearings into the cheeks in **O-arrangement**, insert the **`Ø25 × 3 × 230 mm`** steel tube, mount the second **`06_bull_pulley_176t_htd3m`**, bolt **`12_el_saddle_cradle`** via **`6× M6 @ Ø68 mm` BCD**, and preload with the **`M12 × 255 mm` Grade 8.8** rod + heavy washers + Nyloc nut using the exact same smooth-drag procedure!

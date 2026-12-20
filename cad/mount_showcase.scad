@@ -255,10 +255,10 @@ module el_drive_hardware_steel_turret() {
             rotate([0, 90, 0])
                 cylinder(h = shaft_inter_len, d = shaft_inter_d, $fn = 32);
 
-    // 2x 608-2RS bearings (aligned with v2.0 bosses at X=-24 and X=+42)
+    // 2x 608-2RS bearings (aligned with v3.0 under-axis bosses at X=-24 and X=+42)
     translate([-24, el_inter_y, el_inter_z])
         rotate([0, 90, 0]) bearing_608();
-    translate([42, el_inter_y, el_inter_z])
+    translate([43.5, el_inter_y, el_inter_z])
         rotate([0, 90, 0]) bearing_608();
 
     // 16T GT2 pinion on El NEMA 17 shaft (X = +32)
@@ -276,10 +276,10 @@ module el_drive_hardware_steel_turret() {
         translate([el_htd_x, el_inter_y, el_inter_z])
             rotate([0, 90, 0]) pinion_16t_htd3m(centered = true);
 
-    // 6x M6 bolts on Turret Deck securing Az Bull Pulley
+    // 6x M6 bolts on Turret Deck securing Az Bull Pulley (seated inside 6.5 mm counterbores!)
     bolt_circle_pts(htd_bolt_r, [0, 60, 120, 180, 240, 300])
-        translate([0, 0, turret_z1])
-            hex_bolt(6, 26);
+        translate([0, 0, turret_z1 - 6.5])
+            hex_bolt(6, 36);
 }
 
 module el_motor_nema17_turret() {
@@ -291,11 +291,12 @@ module el_motor_nema17_turret() {
 
 module el_belts_rubber_turret() {
     color(c_rubber) {
-        // Stage 1: 240-2GT-6 belt (X = +32, YZ plane)
+        // Stage 1: 240-2GT-6 belt (X = +32, horizontal along -Y from inter +28 to motor -30.4!)
+        // Under rotate([0,-90,0]): local (dx,dy) -> world (0, dy, dx).
         translate([el_gt2_x, el_inter_y, el_inter_z])
             rotate([0, -90, 0])
-                belt_loop_3d(gt2_dp_large / 2, -c1_dist, 0, gt2_dp_small / 2, gt2_belt_w, gt2_belt_h);
-        // Stage 2: 600-3M-15 belt (X = 0, YZ plane, C2 = 134.04 mm)
+                belt_loop_3d(gt2_dp_large / 2, el_motor_z - el_inter_z, el_motor_y - el_inter_y, gt2_dp_small / 2, gt2_belt_w, gt2_belt_h);
+        // Stage 2: 600-3M-15 belt (X = 0, YZ plane, C2 = 133.96 mm from (0,298) to (+28,167)!)
         translate([el_htd_x, 0, el_z])
             rotate([0, -90, 0])
                 belt_loop_3d(htd_dp_large / 2, el_inter_z - el_z, el_inter_y, htd_dp_small / 2, htd_belt_w, htd_belt_h);
@@ -321,13 +322,13 @@ module el_shaft_steel_local() {
             rotate([0, 90, 0])
                 cylinder(h = shaft_el_len + 2, d = shaft_main_id, center = true, $fn = 48);
         }
-    // M12x255 preload threaded rod + outer nuts/washers
+    // M12x260 preload threaded rod + outer nuts/washers (shaft_el_len=234, hubs ±98..±118)
     color(c_steel) {
-        rotate([0, 90, 0]) cylinder(h = 255.0, d = 12.0, center = true, $fn = 24);
+        rotate([0, 90, 0]) cylinder(h = 260.0, d = 12.0, center = true, $fn = 24);
         for (sx = [-1, 1]) {
-            translate([sx * 116, 0, 0])
+            translate([sx * 118, 0, 0])
                 rotate([0, sx * 90, 0]) cylinder(h = 4, d = 34, $fn = 40);
-            translate([sx * 120, 0, 0])
+            translate([sx * 122, 0, 0])
                 rotate([0, sx * 90, 0]) cylinder(h = 8, r = 9.5, $fn = 6);
         }
     }
@@ -474,6 +475,8 @@ module payload_telescope_meade70_local() {
         translate([0, 0, z0 + 6])
             cube([42, 160, 12], center = true);
 
+    // Shifted forward +45 mm along rail for balance & 100% El=90° zenith clearance!
+    translate([0, 45.0, 0]) {
     // Twin cradle rings
     color(c_cast_iron)
         for (ry = [-50, 50]) {
@@ -519,6 +522,7 @@ module payload_telescope_meade70_local() {
             translate([sx, -280, ota_z])
                 rotate([0, 90, 0]) cylinder(h = 10, d = 28, center = true, $fn = 28);
         translate([0, -295, ota_z + 48]) cylinder(h = 16, d = 26, $fn = 28);
+    }
     }
 }
 

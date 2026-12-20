@@ -412,31 +412,31 @@ module p08_az_turret_deck_assembled() {
                     cylinder(h = 7.0, d = 11.2, $fn = 28);
             }
 
-            // 8x M6 mounting holes for twin Yoke Cheeks (X = ±68, 4 per side)
+            // 8x M6 mounting holes for twin Yoke Cheeks (X = ±70, 4 per side)
             for (sx = [-yoke_x_center, yoke_x_center],
-                 sy = [-114, -68, -20, 24]) {
+                 sy = [-58, -20, 20, 58]) {
                 translate([sx, sy, -1])
                     cylinder(h = turret_h + 2, d = 6.4, $fn = 28);
                 translate([sx, sy, -eps])
                     cylinder(h = 6.5, d = 11.4, $fn = 28);
             }
 
-            // 4x M5 mounting holes for El Rear Box Brace (Y = -126)
-            for (sx = [-42, -16, 16, 42]) {
-                translate([sx, -126, -1])
+            // 4x M5 mounting holes for Under-Axis El Drive Cradle (11)
+            for (sx = [-42, 42], sy = [-44, 44]) {
+                translate([sx, sy, -1])
                     cylinder(h = turret_h + 2, d = 5.4, $fn = 24);
             }
 
             // Cable pass-through slot behind Az pulley center (for El motor/encoder loom)
-            translate([0, -66, -1])
+            translate([0, -64, -1])
                 linear_extrude(height = turret_h + 2)
-                    rrect2d(32.0, 16.0, 5.0);
+                    rrect2d(32.0, 14.0, 5.0);
 
-            // Weight-saving pockets on front corners
-            for (sx = [-56, 56])
-                translate([sx, 26, -1])
+            // Weight-saving pockets on front corners (clear of drive cradle)
+            for (sx = [-44, 44])
+                translate([sx, 68, -1])
                     linear_extrude(height = turret_h + 2)
-                        rrect2d(22.0, 22.0, 5.0);
+                        rrect2d(18.0, 14.0, 4.0);
         }
     }
 }
@@ -449,23 +449,20 @@ module p08_az_turret_deck_print() {
 }
 
 // ============================================================================
-// 09 & 10: Twin Elevation Yoke Cheeks (X = ±68 -> ±56..±80, Z = 118..304)
-//   - 186 mm tall x 178 mm deep x 24 mm thick
-//   - 30205 bearing cup bore (Ø52.15 mm) at (Y = 0, Z = 276)
-//   - AS5600 encoder tab & EL_MIN/MAX limit switch bosses on right cheek
+// 09 & 10: Symmetric A-Frame Twin Yoke Cheeks (X = ±70 -> ±58..±82, Z=128..326)
+//   - 198 mm tall x 148 mm deep x 24 mm thick (fits 220x220 Ender 3 V2!)
+//   - Ends at Y = -72 mm (18 mm clear of El=90° cradle deck at Y=-90!)
+//   - 30205 bearing cup bore (Ø52.15 mm) at (Y = 0, Z = 298)
 // ============================================================================
 module yoke_cheek_profile_2d() {
     // 2D in YZ plane: local X_2d -> world Y, local Y_2d -> world Z
     hull() {
-        // Base flange resting on turret deck (Y = -126..+40, Z = 118..130)
-        translate([yoke_y_min + 6, yoke_z0])
-            square([yoke_y_max - yoke_y_min - 12, 12.0]);
-        // Upper bearing boss centered at (0, 276) radius 28 -> top Z = 304!
+        // Base flange resting on turret deck (Y = -72..+76, Z = 128..140)
+        translate([yoke_y_min, yoke_z0])
+            square([yoke_y_max - yoke_y_min, 12.0]);
+        // Upper bearing boss centered at (0, 298) radius 28 -> top Z = 326!
         translate([0, el_z])
             circle(r = 28.0, $fn = 64);
-        // Rear brace anchor shoulder at (Y = -114, Z = 218)
-        translate([-126, 212])
-            circle(r = 10.0, $fn = 32);
     }
 }
 
@@ -480,19 +477,19 @@ module yoke_cheek_common(is_right = false) {
                         yoke_cheek_profile_2d();
 
             // Heavy outer rim ribs for torsional rigidity
-            for (sy = [-40, 26]) {
+            for (sy = [-48, 42]) {
                 hull() {
                     translate([-yoke_thick / 2, sy, yoke_z0])
                         cube([yoke_thick, 10, 12]);
-                    translate([-yoke_thick / 2, sy * 0.45, el_z - 16])
+                    translate([-yoke_thick / 2, sy * 0.42, el_z - 16])
                         cube([yoke_thick, 10, 10]);
                 }
             }
 
-            // Optional AS5600 encoder & limit switch mount tab on outer face of right cheek
-            // Positioned at Y = -42..-20 (2.0 mm clean gap behind Ø36 mm CW thrust sleeve!)
+            // AS5600 encoder & limit switch mount tab on outer face of right cheek
+            // Positioned at Y = -44..-22 (4.0 mm clear behind Ø36 mm CW thrust sleeve!)
             if (is_right) {
-                translate([yoke_thick / 2 - eps, -42, el_z - 16])
+                translate([yoke_thick / 2 - eps, -44, el_z - 16])
                     cube([6.5, 22, 32]);
             }
         }
@@ -508,40 +505,37 @@ module yoke_cheek_common(is_right = false) {
             rotate([0, 90, 0])
                 cylinder(h = b30205_t + eps, d = b30205_cup_bore, $fn = 72);
 
-        // Triangular lightening windows (leaving strong gusseted trusses!)
+        // Symmetric A-frame triangular lightening windows (leaving strong diagonal trusses!)
         translate([-yoke_thick / 2 - 1, 0, 0])
             rotate([90, 0, 90])
                 linear_extrude(height = yoke_thick + 2) {
                     // Front window
-                    polygon([[-12, 154], [22, 154], [14, 238]]);
-                    // Rear lower window
-                    polygon([[-86, 154], [-34, 154], [-28, 222], [-80, 208]]);
-                    // Rear upper window
-                    polygon([[-92, 226], [-34, 236], [-32, 266]]);
+                    polygon([[10, 166], [48, 166], [18, 252]]);
+                    // Rear window
+                    polygon([[-44, 166], [-6, 166], [-16, 252]]);
                 }
 
         // 4x M6 bottom mounting holes into Turret Deck
-        for (sy = [-114, -68, -20, 24]) {
+        for (sy = [-58, -20, 20, 58]) {
             translate([0, sy, yoke_z0 - 1])
                 cylinder(h = 24.0, d = 6.4, $fn = 24);
         }
 
-        // 4x M6 side holes for El Rear Box Brace (slotted ±3.5 mm along belt tension vector!)
-        for (sy = [-124, -104], sz = [152, 222]) {
-            translate([-yoke_thick / 2 - 1, sy, sz])
+        // 4x M6 vertically-slotted holes (±4 mm in Z) for Under-Axis El Drive Cradle (11)!
+        for (sy = [-44, 44]) {
+            translate([-yoke_thick / 2 - 1, sy, 152])
                 rotate([0, 90, 0])
                     linear_extrude(height = yoke_thick + 2)
-                        rotate([0, 0, -31.7])
-                            hull() {
-                                translate([-3.5, 0]) circle(d = 6.4, $fn = 24);
-                                translate([ 3.5, 0]) circle(d = 6.4, $fn = 24);
-                            }
+                        hull() {
+                            translate([-4.0, 0]) circle(d = 6.4, $fn = 24);
+                            translate([ 4.0, 0]) circle(d = 6.4, $fn = 24);
+                        }
         }
 
         // AS5600 encoder & EL_MIN/MAX switch holes on right cheek tab
         if (is_right) {
             for (sz = [el_z - 9, el_z + 9])
-                translate([yoke_thick / 2 - 2, -31, sz])
+                translate([yoke_thick / 2 - 2, -33, sz])
                     rotate([0, 90, 0])
                         cylinder(h = 10, d = 3.2, $fn = 20);
         }
@@ -572,61 +566,63 @@ module p10_el_yoke_cheek_right_print() {
 }
 
 // ============================================================================
-// 11: Elevation Rear Box Brace (X = -56..+56, Y = -134..-96, Z = 128..232)
-//   - 100% OPEN BELT CORRIDORS for 600-3M-15 (X=-12..+12) & 240-2GT-6 (X=+25..+41)!
-//   - Holds El intermediate shaft 608-2RS at (Y = -114, Z = 215.5)
-//   - Holds El NEMA 17 horizontal at (Y = -114, Z = 157.1), shaft +X
+// 11: Under-Axis Elevation Drive Cradle (v3.0 — X=-58..+58, Y=-58..+64, Z=128..188)
+//   - Sits ENTIRELY BELOW Elevation pivot -> 100% clear of 0°–90° cradle & payloads!
+//   - Holds El intermediate shaft 608-2RS at (Y = +28.0, Z = 167.0)
+//   - Holds El NEMA 17 horizontal at (Y = -30.4, Z = 167.0), shaft +X
+//   - 100% OPEN BELT CORRIDORS: HTD-3M X∈[-12.5,+12.5], GT2 X∈[+24.8,+41.2]
 // ============================================================================
 module p11_el_rear_brace_assembled() {
-    x_in = yoke_x_center - yoke_thick / 2;  // 56.0
-    iy   = el_inter_y;                      // -114.0
-    iz   = el_inter_z;                      // 215.5
-    mz   = el_motor_z;                      // 157.1
-    plate_x = 20.0;                         // NEMA 17 mounting face (motor body X=-20..+20)
+    x_in = yoke_x_center - yoke_thick / 2;  // 58.0
+    iy   = el_inter_y;                      // +28.0
+    iz   = el_inter_z;                      // 167.0
+    my   = el_motor_y;                      // -30.4
+    mz   = el_motor_z;                      // 167.0
+    plate_x = 20.0;                         // NEMA 17 mounting face (motor X=-20..+20)
 
     difference() {
         union() {
-            // Bottom base plate bridging left & right cheeks (Z = 128..135 — clears NEMA Z=136.1!)
-            translate([-x_in, -134, yoke_z0])
-                cube([2 * x_in, 38, 7.0]);
+            // Left & right side mounting rails bolted directly to inner yoke cheeks (X=±58)
+            for (sx = [-x_in, x_in - 12])
+                translate([sx, -56, yoke_z0])
+                    cube([12, 114, 34]);
 
-            // Left & right side mounting flanges bolted to inner yoke cheeks
-            for (sx = [-x_in, x_in - 10])
-                translate([sx, -134, yoke_z0])
-                    cube([10, 38, 104]);
+            // Low flat bottom cross-tie rails (Z=128..133.5 -> clears 96T Z=134.5 & belts!)
+            translate([-x_in, -56, yoke_z0])
+                cube([2 * x_in, 24, 5.5]);
+            translate([-x_in, 34, yoke_z0])
+                cube([2 * x_in, 24, 5.5]);
 
             // Left 608-2RS bearing boss at X = -24..-13 (clear of HTD-3M at X=-11..+11!)
             translate([-24, iy, iz])
                 rotate([0, 90, 0])
                     cylinder(h = 11, d = 34.0, $fn = 48);
-            // Right 608-2RS bearing boss at X = +42..+56 (clear of GT2 at X=+26..+38!)
-            translate([42, iy, iz])
+            // Left spine tying bearing boss straight into left side rail (-58..-46)
+            translate([-x_in, iy - 10, yoke_z0])
+                cube([44, 20, iz - yoke_z0 + 17]);
+
+            // Right 608-2RS bearing boss at X = +43.5..+58 (clears 96T collar X=42.9 + ties to cheek!)
+            translate([43.5, iy, iz])
                 rotate([0, 90, 0])
-                    cylinder(h = 14, d = 34.0, $fn = 48);
+                    cylinder(h = 14.5, d = 34.0, $fn = 48);
+            // Right spine supporting bearing boss straight from base rail (Z=128)
+            translate([43.5, iy - 10, yoke_z0])
+                cube([14.5, 20, iz - yoke_z0 + 17]);
 
-            // Stiff left spine linking left flange (-56) to left bearing (-24..-13)
-            translate([-x_in, -134, iz - 17])
-                cube([36, 10, 34]);
-            // Rear structural cross-tie BELOW HTD-3M corridor (Y=-134..-126, Z=128..198)!
-            // Stage 2 belt runs ONLY in front/above -> 100% unobstructed!
-            translate([-x_in, -134, yoke_z0])
-                cube([76, 8, 70]);
-
-            // NEMA 17 horizontal mounting plate at X = +20..+24.5 (clear of 96T X=+26..+38!)
-            translate([plate_x, iy, mz])
+            // NEMA 17 horizontal mounting plate at X = +20..+24.5 (clear of GT2 X=+26..+38!)
+            translate([plate_x, my, mz])
                 rotate([0, 90, 0])
                     linear_extrude(height = 4.5)
-                        rrect2d(54.0, 50.0, 5.0);
-
-            // Narrow lower web anchoring NEMA 17 plate to base (Z=128..136, clear of GT2 belt!)
-            translate([plate_x, -134, yoke_z0])
-                cube([4.5, 38, 10]);
-            // Left gusset post tying NEMA plate at Y=-134 (clear of belt & 96T!)
-            translate([plate_x, -134, yoke_z0])
-                cube([4.5, 8, mz - yoke_z0 + 25]);
+                        rrect2d(50.0, 54.0, 5.0);
+            // Anchor NEMA plate down to front bottom rail (Z=128..146, clear of belt!)
+            translate([plate_x, -56, yoke_z0])
+                cube([4.5, 50, 20]);
+            // Rear vertical stiffener post behind motor body (X=-24..-20, Y=-56..-48)
+            translate([-24, -56, yoke_z0])
+                cube([48.5, 6, 48]);
         }
 
-        // Intermediate shaft Ø12 mm through-bore at (Y = -114, Z = 215.5)
+        // Intermediate shaft Ø12 mm through-bore at (Y = +28, Z = 167)
         translate([-x_in - 1, iy, iz])
             rotate([0, 90, 0])
                 cylinder(h = 2 * x_in + 2, d = 12.0, $fn = 36);
@@ -635,61 +631,68 @@ module p11_el_rear_brace_assembled() {
         translate([-24.5, iy, iz])
             rotate([0, 90, 0])
                 cylinder(h = b608_w + 1.5, d = b608_bore, $fn = 48);
-        translate([42.0, iy, iz])
+        translate([43.5, iy, iz])
             rotate([0, 90, 0])
                 cylinder(h = b608_w + 1.5, d = b608_bore, $fn = 48);
 
-        // Swept clearance for 96T GT2 pulley & belt corridor at X = +25..+41 (OD 68 mm)
+        // Swept clearance for 96T GT2 pulley & collar at X = +24.8..+43.3 (OD 68 mm)
         translate([24.8, iy, iz])
             rotate([0, 90, 0])
-                cylinder(h = 16.5, d = 68.0, $fn = 64);
+                cylinder(h = 18.5, d = 68.0, $fn = 64);
 
-        // Swept clearance for 16T HTD-3M pulley & belt corridor at X = -12.5..+12.5 (OD 26 mm)
-        translate([-12.5, iy, iz])
+        // Open Stage-1 GT2 belt slot between motor (-30.4) & inter (+28.0) at X=+24.8..+41.5
+        translate([24.8, my - 10, iz - 34.0])
+            cube([16.7, 74.0, 68.0]);
+
+        // Swept clearance for 16T HTD-3M pulley & belt corridor at X = -12.8..+12.8
+        translate([-12.8, iy, iz])
             rotate([0, 90, 0])
-                cylinder(h = 25.0, d = 26.5, $fn = 40);
+                cylinder(h = 25.6, d = 28.0, $fn = 40);
+        // Open upward Stage-2 HTD-3M corridor (X=-12.8..+12.8, Y=-2..+50, Z=154..220)
+        translate([-12.8, -2, 152])
+            cube([25.6, 56, 60]);
 
-        // Clear bay for NEMA 17 motor body (X = -21..+20, Y = -135..-93, Z = 135..179)
-        translate([-21, iy - 22.5, mz - 22.0])
-            cube([41.2, 45.0, 44.0]);
+        // Clear bay for NEMA 17 motor body (X = -21..+20, Y = -52..-8, Z = 144..190)
+        translate([-21, my - 22.0, mz - 22.5])
+            cube([41.2, 44.0, 45.0]);
 
-        // NEMA 17 boss slot (±4 mm in Z for Stage 1 GT2 belt tension!)
-        translate([plate_x - 1, iy, mz])
+        // NEMA 17 boss slot (±4 mm in Y for Stage 1 GT2 belt tension!)
+        translate([plate_x - 1, my, mz])
             rotate([0, 90, 0])
                 linear_extrude(height = 7.0)
                     hull() {
-                        translate([-4, 0]) circle(d = 23.0, $fn = 36);
-                        translate([ 4, 0]) circle(d = 23.0, $fn = 36);
+                        translate([0, -4]) circle(d = 23.0, $fn = 36);
+                        translate([0,  4]) circle(d = 23.0, $fn = 36);
                     }
 
-        // 4x M3 NEMA 17 slotted holes (±4 mm in Z)
+        // 4x M3 NEMA 17 slotted holes (±4 mm in Y)
         for (sy = [-15.5, 15.5], sz = [-15.5, 15.5]) {
-            translate([plate_x - 1, iy + sy, mz + sz])
+            translate([plate_x - 1, my + sy, mz + sz])
                 rotate([0, 90, 0])
                     linear_extrude(height = 7.0)
                         hull() {
-                            translate([-4, 0]) circle(d = 3.4, $fn = 20);
-                            translate([ 4, 0]) circle(d = 3.4, $fn = 20);
+                            translate([0, -4]) circle(d = 3.4, $fn = 20);
+                            translate([0,  4]) circle(d = 3.4, $fn = 20);
                         }
         }
 
-        // 4x M6 side holes matching left & right yoke cheeks
-        for (sy = [-124, -104], sz = [152, 222]) {
-            translate([-x_in - 1, sy, sz])
+        // 4x M6 side holes matching left & right yoke cheeks (Y = ±44, Z = 152)
+        for (sy = [-44, 44]) {
+            translate([-x_in - 1, sy, 152])
                 rotate([0, 90, 0])
                     cylinder(h = 2 * x_in + 2, d = 6.4, $fn = 24);
         }
 
-        // 4x M5 bottom holes into turret deck
-        for (sx = [-42, -16, 16, 42]) {
-            translate([sx, -126, yoke_z0 - 1])
+        // 4x M5 bottom holes into turret deck (X = ±42, Y = ±44)
+        for (sx = [-42, 42], sy = [-44, 44]) {
+            translate([sx, sy, yoke_z0 - 1])
                 cylinder(h = 12, d = 5.4, $fn = 24);
         }
     }
 }
 
 module p11_el_rear_brace_print() {
-    translate([0, 114, -yoke_z0])
+    translate([0, 0, -yoke_z0])
         p11_el_rear_brace_assembled();
 }
 
@@ -771,13 +774,13 @@ module p13_payload_vixen_saddle_local() {
     difference() {
         union() {
             linear_extrude(height = base_h)
-                rrect2d(104.0, 128.0, 6.0);
+                rrect2d(104.0, 116.0, 6.0);
             // Left fixed dovetail jaw
-            translate([-38, -64, base_h - eps])
-                cube([18, 128, jaw_h + eps]);
+            translate([-38, -58, base_h - eps])
+                cube([18, 116, jaw_h + eps]);
             // Right angled clamp jaw
-            translate([20, -64, base_h - eps])
-                cube([24, 128, jaw_h + eps]);
+            translate([20, -58, base_h - eps])
+                cube([24, 116, jaw_h + eps]);
         }
         // Vixen 75-deg dovetail pocket (44 mm bottom, ~36 mm top throat)
         translate([0, -65, base_h])
@@ -811,9 +814,9 @@ module p14_payload_dish_mast_bracket_local() {
     base_h = 12.0;
     difference() {
         union() {
-            // Base plate matching 80 x 80 mm M6 grid
+            // Base plate matching 108 x 104 mm cradle deck (4 mm clear inside ±58 cheeks!)
             linear_extrude(height = base_h)
-                rrect2d(116.0, 110.0, 6.0);
+                rrect2d(108.0, 104.0, 6.0);
             // Narrowed gusset cradle (60 mm wide -> 10 mm clear around M6 bolts @ ±40!)
             hull() {
                 translate([-30, -32, base_h - eps]) cube([60, 80, 8]);

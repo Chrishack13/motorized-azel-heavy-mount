@@ -83,7 +83,7 @@ shaft_main_od       = 25.0;
 shaft_main_id       = 19.0;                // Ø25x3 mm steel tube
 shaft_az_len        = 112.0;               // Z = 15..127 (clamped stack Z = 14..128)
 shaft_az_z0         = 15.0;
-shaft_el_len        = 230.0;               // X = -115..+115 (clamped stack X = ±116)
+shaft_el_len        = 234.0;               // X = -117..+117 (recessed 1 mm inside ±118 CW hubs!)
 shaft_inter_d       = 8.0;
 shaft_inter_len     = 72.0;
 
@@ -151,40 +151,41 @@ az_motor_y          = -c2_dist;            // -134.1
 az_motor_z0         = 14.0;                // motor body Z=14..54, shaft up to 76
 az_pod_top_z        = 103.0;               // 5.0 mm below turret_z0=108.0 & 8.5 mm below CW!
 
-// --- Elevation Turret & Drive Coordinates (v2.0 zero-collision stack) ---
-turret_w            = 184.0;
-turret_d            = 178.0;               // Y = -134..+44 (100% solid under cheeks & brace!)
+// --- Elevation Turret & Drive Coordinates (v3.0 Under-Axis Symmetric A-Frame!) ---
+turret_w            = 188.0;               // X = -94..+94
+turret_d            = 160.0;               // Y = -78..+82 (clears El=90° cradle & telescope!)
 turret_h            = 20.0;
 turret_z0           = 108.0;               // 5.0 mm clear above az_pod_top_z=103.0 across 360°!
 turret_z1           = turret_z0 + turret_h;           // 128.0
 turret_collar_h     = 10.0;                // Ø88 mm integral riser collar Z=98..108
 turret_collar_d     = 88.0;
-turret_cy           = -45.0;               // X=-92..+92, Y=-134..+44
+turret_cy           = 2.0;                 // X=-94..+94, Y=-78..+82
 
-el_z                = 286.0;               // Elevation pivot world Z (+10 mm vs v1)
-yoke_x_center       = 68.0;                // Twin cheeks centered at X = ±68
-yoke_thick          = 24.0;                // X = ±56..±80 (inner clear = 112 mm)
+el_z                = 298.0;               // Elevation pivot world Z (+12 mm vs v2)
+yoke_x_center       = 70.0;                // Twin cheeks centered at X = ±70
+yoke_thick          = 24.0;                // X = ±58..±82 (inner clear = 116 mm!)
 yoke_z0             = 128.0;
-yoke_z1             = 314.0;               // 186 mm tall (<= 190 mm)
-yoke_y_min          = -132.0;
-yoke_y_max          = 42.0;                // 174 mm deep (<= 190 mm, rests 100% on turret!)
+yoke_z1             = 326.0;               // 198 mm tall (fits 220x220 Ender 3 V2!)
+yoke_y_min          = -72.0;               // Ends at Y=-72 -> 18 mm clear of El=90° deck (-90)!
+yoke_y_max          = 76.0;                // 148 mm deep, symmetric A-frame!
 
-el_inter_y          = -114.0;
-el_inter_z          = 215.5;               // hypot(114, 286-215.5) = 134.04 mm!
-el_motor_y          = -114.0;
-el_motor_z          = el_inter_z - c1_dist;           // 157.1 (NEMA bottom=136.1 > 128.0!)
+// Under-Axis Elevation Drive (exact same 600-3M-15 & 240-2GT-6 belts, 66.0:1!)
+el_inter_y          = 28.0;                // hypot(28, 298-167) = 133.96 mm exact!
+el_inter_z          = 167.0;               // 96T bottom = 134.5 > 128.0 turret top!
+el_motor_y          = el_inter_y - c1_dist;           // -30.4 mm (C1 = 58.4 mm exact!)
+el_motor_z          = 167.0;               // NEMA body Z=146..188, Y=-51.4..-9.4!
 el_gt2_x            = 32.0;                // 16T & 96T GT2 belt plane X=+32
 el_htd_x            = 0.0;                 // 16T & 176T HTD-3M belt plane X=0
 
-// --- Elevation Saddle & Payload Deck (local origin at 0, 0, Z_el=286) ---
-deck_w              = 120.0;
-deck_d              = 110.0;
+// --- Elevation Saddle & Payload Deck (local origin at 0, 0, Z_el=298) ---
+deck_w              = 108.0;               // X = -54..+54 (4.0 mm clear inside ±58 cheeks!)
+deck_d              = 104.0;               // Y_local = -52..+52
 deck_grid           = 80.0;                // 80 x 80 mm M6 grid
 deck_t              = 14.0;                // Solid 14 mm PETG deck (Z_local = 90..104)
 deck_top_z_local    = 104.0;               // 3.0 mm air gap above 176T flange R=87.0!
 
-// --- Counterweights (angled -135° rearward-downward, outboard of turret ±92) ---
-cw_hub_x            = 106.0;               // 20 mm arm -> X=±96..±116 (4 mm clear of deck!)
+// --- Counterweights (angled -135° rearward-downward, outboard of turret ±94) ---
+cw_hub_x            = 108.0;               // 20 mm arm -> X=±98..±118 (4 mm clear of deck!)
 cw_arm_w            = 20.0;
 cw_arm_r            = 112.0;               // plate center radius from El axis
 cw_arm_angle_deg    = -135.0;              // rear & down opposite dish CG (effective @ El=0!)

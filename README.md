@@ -147,13 +147,13 @@ Every file in [`stl/printed_parts/`](stl/printed_parts) is oriented **flat on `Z
 
 ---
 
-## `v2.0` Zero-Collision Audit (`32/32 PASS`) & Anisotropic PETG Structural FoS
+## `v3.0` Under-Axis Symmetric A-Frame Yoke & `391/391` Zero-Collision Audit
 
-After a full line-by-line mechanical audit, **`v2.0` fixed 12 real-world fitment/preload/clearance issues** (including `+5.0 mm` turret-over-pod clearance `Z=108..128`, `1.0 mm`/end recessed steel tubes for direct `30205` preload, sliding vertical-`M6` `05_az_drive_pod` tensioner, open `11_el_yoke_rear_drive_brace` belt corridors, `14 mm` solid El cradle deck, `-135°` outboard CW arms with `Ø36 mm` thrust sleeves, flat zero-support `02_base_adapter_heavy_pier`, `AS5600` encoder tab clearance, and real `0.96"` OLED + `40 mm` fan cutouts).
+Following real-world user testing in the 3D simulator (`El = 70°–90°`), **`v3.0` relocated the entire Elevation `66:1` drive underneath the Elevation pivot inside a symmetric A-frame yoke** (`Z_el = 298 mm`, inner cheek span `116 mm` vs `108 mm` cradle deck → **`4.0 mm`/side clearance**, yoke rear ends at `Y = -72 mm` → **`18.0 mm` clear** behind the `El = 90°` deck!). The same `600-3M-15` & `240-2GT-6` belts, `30205` bearings, and `66.0:1` ratio are preserved!
 
-![v2.0 3D Volumetric Collision Audit & Structural FoS](media/diagrams/structural_collision_verification.png)
+![v3.0 Exhaustive All-Part 0°–90° Boolean Audit & Structural FoS](media/diagrams/structural_collision_verification.png)
 
-> *Transparency note:* Volumetric interference uses exact `trimesh 5.1.1` + `manifold3d` boolean intersection (`32/32 = 0.00 mm³`). Structural safety factors are conservative closed-form anisotropic PETG bounds (`45 MPa` XY / `28 MPa` Z interlayer / `18 MPa` shear) — CalculiX `ccx`/`gmsh` FEA can be run once installed on the host.
+> *Verified via `trimesh 5.1.1` + `manifold3d`:* **`391 / 391` exact boolean checks = `0.00 mm³`** across ALL moving parts (`12` cradle, `13` Vixen, Meade 70mm, `14` dish bracket, `1.0 m` dish, `15` counterweights, pulleys, belts, motors, hardware, turret, Az pod, pier, electronics box) at `El = 0°, 15°, 30°, 45°, 60°, 75°, 82°, 90°` and `Az 360°`. Structural FoS values are conservative closed-form anisotropic PETG bounds (`45 MPa` XY / `28 MPa` Z interlayer / `18 MPa` shear; CalculiX `ccx`/`gmsh` FEA can be added once installed). *(Tip for long refractors: slide the dovetail forward or set firmware `El_max = 82°` for extra eyepiece margin above the stationary Az pod during `360°` zenith slews.)*
 
 ---
 

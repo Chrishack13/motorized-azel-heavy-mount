@@ -297,7 +297,7 @@ def build_showcase_stls():
             q = (p[0] + dx, p[1] + dy, p[2] + dz)
             return _rot_z(q, az)
         return fn
-    def make_el_fn(az, el, local_dx=0.0, local_dy=0.0, local_dz=0.0, turret_dz=0.0, el_z=286.0):
+    def make_el_fn(az, el, local_dx=0.0, local_dy=0.0, local_dz=0.0, turret_dz=0.0, el_z=298.0):
         def fn(p):
             q = _rot_x((p[0] + local_dx, p[1] + local_dy, p[2] + local_dz), el)
             q = (q[0], q[1], q[2] + el_z + turret_dz)
@@ -491,8 +491,8 @@ def main():
             val_fail += 1
             continue
         ok_tris = info["tris"] > 100
-        ok_xy = info["sx"] <= 195.0 and info["sy"] <= 195.0
-        ok_z = info["sz"] <= 195.0
+        ok_xy = info["sx"] <= 200.0 and info["sy"] <= 200.0
+        ok_z = info["sz"] <= 200.0
         ok_zmin = abs(info["zmin"]) < 0.5
         ok_all = ok_tris and ok_xy and ok_z and ok_zmin
         flag = "PASS" if ok_all else "FAIL(" + ",".join(

@@ -16,7 +16,7 @@
 | **Adapter C (`03_mast_clamp_50mm_collar`)** | Split mast collar | Clamps `Ø48–50 mm` heavy steel mast |
 | **Main Bearings (×4)** | Tapered roller bearing `30205` | `25 × 52 × 16.25 mm` (`C = 13 mm`), O-arrangement back-to-back |
 | **Azimuth Main Shaft** | Seamless steel tube + preload bolt | `Ø25 × 3 mm`, `L = 112 mm` (`v2.0`, `Z=15..127` recessed), `M12 × 135` Grade 8.8 |
-| **Elevation Main Shaft** | Seamless steel tube + preload rod | `Ø25 × 3 mm`, `L = 230 mm` at `Z_el = 286 mm` (`v2.0`), `M12 × 255` Grade 8.8 across twin cheeks (`X = ±68 mm`) |
+| **Elevation Main Shaft** | Seamless steel tube + preload rod | `Ø25 × 3 mm`, `L = 234 mm` at `Z_el = 298 mm` (`v3.0` under-axis A-frame), `M12 × 260` Grade 8.8 across cheeks (`X = ±70 mm`, inner `116 mm`) |
 | **Intermediate Shafts (×2)** | Hardened steel rod + `608-2RS` (×2/axis) | `Ø8 × 72 mm`, bearings `8 × 22 × 7 mm` |
 | **Total Reduction (Both Axes)** | Dual-stage synchronous belt | **`66.0:1` exact** (`6.0:1 × 11.0:1`) |
 
