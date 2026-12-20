@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heavy-Duty 2-Axis Motorized Az/El Mount — Interactive 3D CAD &amp; Kinematics Simulator</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: rgba(13, 20, 33, 0.84);
+      --panel-solid: rgba(15, 23, 42, 0.94);
+      --border: rgba(148, 163, 184, 0.19);
+      --border-strong: rgba(56, 189, 248, 0.45);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --orange: #f97316;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 22%, #182338 0%, #0d1421 48%, #070a10 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #viewport { position: fixed; inset: 0; }
+    canvas { display: block; }
+
+    /* Top bar */
+    .topbar {
+      position: fixed; top: 12px; left: 12px; right: 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; pointer-events: none; z-index: 20; flex-wrap: wrap;
+    }
+    .brand {
+      pointer-events: auto;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 15px;
+      display: flex; align-items: center; gap: 11px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent), 0 0 24px rgba(56, 189, 248, 0.35);
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.72; transform: scale(0.92); }
+    }
+    .brand h1 {
+      font-size: 13.5px; font-weight: 700; letter-spacing: 0.15px;
+      line-height: 1.25; color: #f8fafc;
+    }
+    .brand p {
+      font-size: 10.5px; color: var(--muted); margin-top: 2px;
+    }
+
+    .top-actions {
+      pointer-events: auto; display: flex; align-items: center;
+      gap: 5px; flex-wrap: wrap; justify-content: flex-end;
+    }
+    .cam-group {
+      display: inline-flex; gap: 4px; flex-wrap: wrap;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+    .pill-link, .btn-sm {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 10.5px; font-weight: 600;
+      padding: 6px 9px; border-radius: 7px;
+      cursor: pointer; transition: 0.16s ease;
+      display: inline-flex; align-items: center; gap: 5px;
+      white-space: nowrap;
+    }
+    .pill-link {
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      color: var(--text);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+    .pill-link:hover, .btn-sm:hover {
+      border-color: var(--border-strong);
+      color: #fff;
+      background: rgba(30, 41, 59, 0.92);
+    }
+    .btn-sm.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #fff;
+    }
+
+    /* Side Glass Panels */
+    .panel {
+      position: fixed; top: 76px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      z-index: 15;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.48);
+    }
+    .panel-left { left: 12px; width: 320px; }
+    .panel-right { right: 12px; width: 274px; }
+    .panel::-webkit-scrollbar { width: 5px; }
+    .panel::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 3px; }
+
+    .panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .panel-title {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.9px;
+      text-transform: uppercase; color: #cbd5e1;
+    }
+    .collapse-btn {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--muted); border-radius: 6px; padding: 2px 7px;
+      font-size: 10px; font-weight: 600; cursor: pointer;
+    }
+    .collapse-btn:hover { color: #fff; border-color: var(--accent); }
+    .panel.collapsed .panel-body { display: none; }
+    .panel.collapsed .panel-header { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+    .sec-title {
+      font-size: 9.5px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 6px; margin-top: 12px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .sec-title:first-child { margin-top: 0; }
+
+    .choice-list { display: flex; flex-direction: column; gap: 5px; }
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .choice-btn {
+      width: 100%; text-align: left;
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px; color: var(--text);
+      cursor: pointer; transition: 0.16s ease;
+    }
+    .choice-btn:hover { border-color: rgba(56, 189, 248, 0.48); }
+    .choice-btn.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.18);
+    }
+    .choice-btn.warn-active {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.14);
+    }
+    .choice-name {
+      font-size: 11.5px; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .choice-sub { font-size: 10px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+
+    .tag {
+      font-size: 8.5px; font-weight: 700; padding: 1.5px 5px;
+      border-radius: 4px; text-transform: uppercase; letter-spacing: 0.3px; flex-shrink: 0;
+    }
+    .tag-blue { background: rgba(56, 189, 248, 0.18); color: var(--accent); }
+    .tag-orange { background: rgba(249, 115, 22, 0.2); color: #fb923c; }
+    .tag-green { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+    .tag-amber { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
+    .tag-red { background: rgba(239, 68, 68, 0.22); color: #f87171; }
+
+    .warning-banner {
+      display: none;
+      margin-top: 7px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.13);
+      border: 1px solid rgba(245, 158, 11, 0.52);
+      color: #fde68a;
+      font-size: 10.5px;
+      line-height: 1.38;
+      gap: 7px;
+      align-items: flex-start;
+    }
+    .warning-banner.visible { display: flex; }
+    .warning-banner strong { color: #fbbf24; }
+
+    .control-box {
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+    }
+    .slider-row { margin-bottom: 9px; }
+    .slider-row:last-child { margin-bottom: 0; }
+    .slider-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 10.8px; margin-bottom: 3px;
+    }
+    .slider-val {
+      color: var(--accent); font-weight: 700; font-family: var(--mono); font-size: 11px;
+    }
+    .slider-val.amber { color: var(--amber); }
+    .slider-val.red { color: var(--red); }
+
+    input[type="range"] {
+      width: 100%; accent-color: var(--accent); cursor: pointer; height: 5px;
+    }
+    input[type="range"].warn { accent-color: var(--amber); }
+    input[type="range"].danger { accent-color: var(--red); }
+
+    .select-row { margin-top: 2px; }
+    select {
+      width: 100%;
+      background: rgba(11, 17, 30, 0.92);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11px; font-weight: 600;
+      padding: 7px 8px; border-radius: 8px;
+      outline: none; cursor: pointer;
+    }
+    select:focus { border-color: var(--accent); }
+
+    .action-row { display: flex; gap: 6px; margin-top: 8px; }
+    .btn-primary {
+      flex: 1; background: rgba(56, 189, 248, 0.18);
+      border: 1px solid var(--accent); color: #f8fafc;
+      font-size: 11px; font-weight: 700;
+      padding: 7px 10px; border-radius: 8px; cursor: pointer; transition: 0.15s ease;
+    }
+    .btn-primary:hover { background: rgba(56, 189, 248, 0.28); }
+    .btn-primary.running {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--green);
+      color: #dcfce7;
+    }
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border); color: var(--muted);
+      font-size: 10.5px; font-weight: 600;
+      padding: 7px 10px; border-radius: 8px; cursor: pointer; transition: 0.15s ease;
+    }
+    .btn-ghost:hover { color: #fff; border-color: var(--accent); }
+
+    .toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .chk-pill {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 10.3px; color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 5.5px 7px; cursor: pointer;
+      user-select: none;
+    }
+    .chk-pill input { accent-color: var(--accent); }
+
+    /* Telemetry HUD */
+    .skyplot-wrap {
+      position: relative;
+      display: flex; justify-content: center; align-items: center;
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.92), rgba(7, 11, 20, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+    #skyplot {
+      width: 196px; height: 196px; display: block;
+    }
+    .skyplot-caption {
+      position: absolute; bottom: 6px; left: 9px; right: 9px;
+      display: flex; justify-content: space-between;
+      font-size: 9px; color: var(--muted); font-family: var(--mono);
+      pointer-events: none;
+    }
+
+    .readout-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      margin-bottom: 8px;
+    }
+    .metric {
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+    }
+    .metric-label {
+      font-size: 9px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.55px; color: var(--muted);
+    }
+    .metric-val {
+      font-family: var(--mono); font-size: 13.5px; font-weight: 700;
+      color: #f1f5f9; margin-top: 2px;
+    }
+    .metric-val.cyan { color: var(--accent); }
+    .metric-val.green { color: #4ade80; }
+    .metric-val.amber { color: #fbbf24; }
+    .metric-val.red { color: #f87171; }
+    .metric-sub { font-family: var(--mono); font-size: 9px; color: var(--muted); margin-top: 1px; }
+
+    .telemetry-list {
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex; flex-direction: column; gap: 5px;
+      font-size: 10.5px;
+    }
+    .t-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .t-key { color: var(--muted); }
+    .t-val { font-family: var(--mono); font-weight: 700; color: #e2e8f0; }
+
+    .torque-bar-wrap { margin-top: 7px; }
+    .torque-bar-bg {
+      height: 6px; border-radius: 3px;
+      background: rgba(51, 65, 85, 0.65); overflow: hidden;
+      margin-top: 4px;
+    }
+    .torque-bar-fill {
+      height: 100%; border-radius: 3px;
+      background: linear-gradient(90deg, #22c55e, #38bdf8);
+      transition: width 0.16s ease, background 0.2s ease;
+    }
+
+    /* Status pill & hints */
+    .status-bar {
+      position: fixed; bottom: 12px; left: 12px;
+      display: flex; align-items: center; gap: 8px;
+      z-index: 20;
+    }
+    .mesh-pill {
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 10.5px;
+      font-family: var(--mono);
+      color: #cbd5e1;
+      display: inline-flex; align-items: center; gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .mesh-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .mesh-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .mesh-dot.warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+
+    #missing-popover {
+      display: none;
+      position: fixed; bottom: 48px; left: 12px;
+      width: 340px; max-height: 240px; overflow-y: auto;
+      background: var(--panel-solid);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 11px;
+      padding: 11px 12px;
+      z-index: 30;
+      font-size: 10.5px; color: #cbd5e1;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+    #missing-popover.visible { display: block; }
+    #missing-popover h4 { font-size: 11px; color: #fbbf24; margin-bottom: 6px; }
+    #missing-popover ul { list-style: none; font-family: var(--mono); font-size: 9.8px; line-height: 1.55; }
+
+    .hint-bar {
+      position: fixed; bottom: 12px; right: 12px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 10.5px; color: var(--muted);
+      z-index: 15; pointer-events: none;
+    }
+
+    @media (max-width: 1080px) {
+      .panel-right { width: 246px; }
+      .panel-left { width: 288px; }
+      #skyplot { width: 168px; height: 168px; }
+    }
+    @media (max-width: 820px) {
+      .panel-left { top: auto; bottom: 46px; left: 8px; right: 8px; width: auto; max-height: 44vh; }
+      .panel-right { display: none; }
+      .hint-bar { display: none; }
+      .brand p { display: none; }
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="viewport"></div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <h1>Heavy-Duty 2-Axis Motorized Az/El Mount</h1>
+        <p>66:1 Belt Drive &bull; 30205 Tapered Roller Bearings &bull; 17HS4401 GoTo &bull; OpenSCAD Parametric CAD</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <nav class="cam-group" aria-label="Camera Presets">
+        <button class="btn-sm active" data-cam="iso">Isometric</button>
+        <button class="btn-sm" data-cam="side">Side</button>
+        <button class="btn-sm" data-cam="belts">Belt Drive</button>
+        <button class="btn-sm" data-cam="exploded">Exploded</button>
+        <button class="btn-sm" data-cam="top">Top</button>
+        <button class="btn-sm" data-cam="zenith">Zenith 90&deg;</button>
+      </nav>
+      <a class="pill-link" href="https://github.com/Chrishack13/motorized-azel-heavy-mount" target="_blank" rel="noopener">
+        GitHub Repo &rarr;
+      </a>
+      <a class="pill-link" href="https://github.com/Chrishack13/meade-infinity70-modular-mount" target="_blank" rel="noopener">
+        Meade Tripod &rarr;
+      </a>
+    </div>
+  </header>
+
+  <!-- Left Control Panel -->
+  <aside class="panel panel-left" id="ctrl-panel">
+    <div class="panel-header">
+      <span class="panel-title">Configuration &amp; Kinematics</span>
+      <button class="collapse-btn" id="btn-collapse-left">Hide</button>
+    </div>
+    <div class="panel-body">
+      <div class="sec-title">Base Support Structure</div>
+      <div class="choice-grid">
+        <button class="choice-btn active" data-base="pier">
+          <div class="choice-name">Heavy Pier <span class="tag tag-green">1m OK</span></div>
+          <div class="choice-sub">Steel pier + flange adapter</div>
+        </button>
+        <button class="choice-btn" data-base="meade">
+          <div class="choice-name">Meade Tripod <span class="tag tag-orange">v2.1</span></div>
+          <div class="choice-sub">Infinity 70 alu (~5 kg)</div>
+        </button>
+      </div>
+
+      <div class="warning-banner" id="tripod-warning" role="alert">
+        <span>&#9888;</span>
+        <div>
+          <strong>Exceeds tripod wind/weight limit (~5 kg)!</strong>
+          Switch to Heavy Pier for 1.0&nbsp;m dish.
+        </div>
+      </div>
+
+      <div class="sec-title">Active Payload (El Pivot Local)</div>
+      <div class="choice-list">
+        <button class="choice-btn active" data-payload="dish">
+          <div class="choice-name">1.0 m Satellite Dish + Counterweights <span class="tag tag-blue">RF</span></div>
+          <div class="choice-sub">Parabolic dish, bracket &amp; balanced iron weights</div>
+        </button>
+        <button class="choice-btn" data-payload="telescope">
+          <div class="choice-name">Meade Infinity 70 Refractor <span class="tag tag-green">Astro</span></div>
+          <div class="choice-sub">70 mm OTA on Vixen dovetail saddle</div>
+        </button>
+        <button class="choice-btn" data-payload="bare">
+          <div class="choice-name">Bare Universal Saddle <span class="tag tag-amber">Cal</span></div>
+          <div class="choice-sub">Empty El cradle for test &amp; balance checks</div>
+        </button>
+      </div>
+
+      <div class="sec-title">Manual Kinematics &amp; Environment</div>
+      <div class="control-box">
+        <div class="slider-row">
+          <div class="slider-head">
+            <span>Azimuth (&plusmn;180&deg;)</span>
+            <span class="slider-val" id="val-az">-28.0&deg;</span>
+          </div>
+          <input type="range" id="slider-az" min="-180" max="180" value="-28" step="0.5" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head">
+            <span>Elevation (0&deg; &ndash; 90&deg;)</span>
+            <span class="slider-val" id="val-el">32.0&deg;</span>
+          </div>
+          <input type="range" id="slider-el" min="0" max="90" value="32" step="0.5" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head">
+            <span>Exploded Assembly</span>
+            <span class="slider-val" id="val-exp">0%</span>
+          </div>
+          <input type="range" id="slider-exp" min="0" max="100" value="0" step="1" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head">
+            <span>Wind Speed Simulation</span>
+            <span class="slider-val" id="val-wind">0 km/h</span>
+          </div>
+          <input type="range" id="slider-wind" min="0" max="50" value="0" step="1" />
+        </div>
+      </div>
+
+      <div class="sec-title">Live Tracking Simulation</div>
+      <div class="control-box">
+        <div class="select-row">
+          <select id="sim-mode" aria-label="Tracking simulation mode">
+            <option value="meteor">METEOR-M2-4 85&deg; Pass (LEO)</option>
+            <option value="geo">GEO Dish Sweep (140&deg;&ndash;220&deg; / El 38&deg;&ndash;45&deg;)</option>
+            <option value="sidereal">Sidereal Astro Track</option>
+            <option value="stow">Zenith Wind-Stow (90&deg;)</option>
+          </select>
+        </div>
+        <div class="action-row">
+          <button class="btn-primary" id="btn-play">Play Tracking</button>
+          <button class="btn-ghost" id="btn-clear-trail">Clear</button>
+        </div>
+      </div>
+
+      <div class="sec-title">CAD Overlays &amp; Visuals</div>
+      <div class="toggle-grid">
+        <label class="chk-pill"><input type="checkbox" id="chk-beam" checked /> Boresight Beam</label>
+        <label class="chk-pill"><input type="checkbox" id="chk-compass" checked /> Floor Compass</label>
+        <label class="chk-pill"><input type="checkbox" id="chk-axes" /> Origin Axes</label>
+        <label class="chk-pill"><input type="checkbox" id="chk-cw" checked /> Counterweights</label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Live Telemetry Panel -->
+  <aside class="panel panel-right" id="telem-panel">
+    <div class="panel-header">
+      <span class="panel-title">Live Telemetry HUD</span>
+      <span class="tag tag-green" id="status-badge">NOMINAL</span>
+    </div>
+    <div class="panel-body">
+      <div class="skyplot-wrap">
+        <canvas id="skyplot" width="392" height="392"></canvas>
+        <div class="skyplot-caption">
+          <span id="sky-mode-lbl">POLAR AZ/EL</span>
+          <span id="sky-heading-lbl">N 0&deg; UP</span>
+        </div>
+      </div>
+
+      <div class="readout-grid">
+        <div class="metric">
+          <div class="metric-label">Azimuth</div>
+          <div class="metric-val cyan" id="hud-az">-28.0&deg;</div>
+          <div class="metric-sub" id="hud-az-compass">332.0&deg; NNW</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Elevation</div>
+          <div class="metric-val cyan" id="hud-el">32.0&deg;</div>
+          <div class="metric-sub" id="hud-el-phase">TRACKING</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Az Microsteps</div>
+          <div class="metric-val" id="hud-az-steps">-16,427</div>
+          <div class="metric-sub" id="hud-az-rev">-5.13 rev</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">El Microsteps</div>
+          <div class="metric-val" id="hud-el-steps">+18,773</div>
+          <div class="metric-sub" id="hud-el-rev">+5.87 rev</div>
+        </div>
+      </div>
+
+      <div class="telemetry-list">
+        <div class="t-row">
+          <span class="t-key">Drive / Stepper</span>
+          <span class="t-val">66.0:1 &bull; 17HS4401</span>
+        </div>
+        <div class="t-row">
+          <span class="t-key">Scale Factor</span>
+          <span class="t-val">586.67 &mu;step/deg</span>
+        </div>
+        <div class="t-row">
+          <span class="t-key">Resolution</span>
+          <span class="t-val" style="color:var(--accent);">6.14&Prime;/&mu;step</span>
+        </div>
+        <div class="t-row">
+          <span class="t-key">Wind Torque</span>
+          <span class="t-val" id="hud-wind-torque">0.0 N&middot;m</span>
+        </div>
+        <div class="t-row">
+          <span class="t-key">Dynamic Margin</span>
+          <span class="t-val" id="hud-dyn-margin" style="color:#4ade80;">17.8 N&middot;m</span>
+        </div>
+        <div class="t-row">
+          <span class="t-key">Holding Margin</span>
+          <span class="t-val" id="hud-hold-margin" style="color:#4ade80;">24.9 N&middot;m</span>
+        </div>
+        <div class="torque-bar-wrap">
+          <div class="t-row" style="font-size:9.5px;">
+            <span class="t-key">Dynamic Torque Reserve</span>
+            <span class="t-val" id="hud-reserve-pct">100%</span>
+          </div>
+          <div class="torque-bar-bg">
+            <div class="torque-bar-fill" id="torque-bar" style="width:100%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Non-blocking Mesh Loading Pill -->
+  <div class="status-bar">
+    <button class="mesh-pill" id="mesh-status-pill" title="Click to inspect mesh loading status">
+      <span class="mesh-dot" id="mesh-dot"></span>
+      <span id="mesh-status-text">Initializing 0 / 27 STLs...</span>
+    </button>
+  </div>
+  <div id="missing-popover">
+    <h4>Mesh Asset Status (./models/)</h4>
+    <div id="missing-summary" style="color:#94a3b8; margin-bottom:6px;"></div>
+    <ul id="missing-list"></ul>
+  </div>
+
+  <div class="hint-bar">Left-Drag: Orbit &bull; Scroll: Zoom &bull; Right-Drag: Pan</div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+
+    // ------------------------------------------------------------------
+    // Engineering Constants (from Mount Design Contract)
+    // ------------------------------------------------------------------
+    const EL_PIVOT_Z_MM = 276.0;
+    const GEAR_RATIO = 66.0;
+    const USTEPS_PER_DEG = 586.67; // 200 * 16 * 66 / 360 = 586.6667
+    const ARCSEC_PER_USTEP = 3600 / (200 * 16 * GEAR_RATIO / 360); // ~6.14"/ustep
+    const BASE_DYNAMIC_MARGIN_NM = 17.8;
+    const BASE_HOLDING_MARGIN_NM = 24.9;
+    const DEFAULT_FLOOR_Z_SCAD = -780;
+
+    // ------------------------------------------------------------------
+    // Three.js Scene, Camera, Renderer, Controls
+    // ------------------------------------------------------------------
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 2, 12000);
+    camera.position.set(2100, 820, 2320);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.16;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    document.getElementById('viewport').appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxDistance = 6500;
+    controls.minDistance = 160;
+    controls.target.set(0, 180, 0);
+
+    // Studio & Rim Lighting (matches modular-xy-tool-machine setup, scaled for 1 m dish)
+    scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.90));
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.92);
+    keyLight.position.set(1250, 2100, 1300);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.near = 200;
+    keyLight.shadow.camera.far = 5500;
+    const sd = 1350;
+    keyLight.shadow.camera.left = -sd;
+    keyLight.shadow.camera.right = sd;
+    keyLight.shadow.camera.top = sd;
+    keyLight.shadow.camera.bottom = -sd;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.72);
+    fillLight.position.set(-1400, 720, -1050);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xfef3c7, 0.48);
+    rimLight.position.set(260, -320, -1450);
+    scene.add(rimLight);
+
+    const bounceLight = new THREE.DirectionalLight(0x64748b, 0.35);
+    bounceLight.position.set(-300, -900, 600);
+    scene.add(bounceLight);
+
+    // ------------------------------------------------------------------
+    // Floor Grid & Azimuth Compass Rose
+    // ------------------------------------------------------------------
+    const floorGroup = new THREE.Group();
+    floorGroup.position.y = DEFAULT_FLOOR_Z_SCAD;
+    scene.add(floorGroup);
+
+    const floorGrid = new THREE.GridHelper(3600, 36, 0x38bdf8, 0x1e293b);
+    floorGrid.material.opacity = 0.38;
+    floorGrid.material.transparent = true;
+    floorGroup.add(floorGrid);
+
+    // Soft shadow catcher disc
+    const shadowPlane = new THREE.Mesh(
+      new THREE.CircleGeometry(1800, 64),
+      new THREE.ShadowMaterial({ opacity: 0.28 })
+    );
+    shadowPlane.rotation.x = -Math.PI / 2;
+    shadowPlane.receiveShadow = true;
+    floorGroup.add(shadowPlane);
+
+    function buildCompassRoseTexture() {
+      const size = 1024;
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext('2d');
+      const cx = size / 2;
+      const cy = size / 2;
+      const R = size * 0.45;
+
+      ctx.clearRect(0, 0, size, size);
+
+      // Outer graduated rings
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.86, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.56, 0, Math.PI * 2); ctx.stroke();
+
+      for (let d = 0; d < 360; d += 5) {
+        const rad = ((d - 90) * Math.PI) / 180;
+        const isMajor = d % 30 === 0;
+        const isMid = d % 15 === 0;
+        const r0 = isMajor ? R * 0.89 : (isMid ? R * 0.93 : R * 0.96);
+        ctx.strokeStyle = isMajor ? 'rgba(56, 189, 248, 0.72)' : 'rgba(148, 163, 184, 0.34)';
+        ctx.lineWidth = isMajor ? 3.5 : 1.5;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(rad) * r0, cy + Math.sin(rad) * r0);
+        ctx.lineTo(cx + Math.cos(rad) * R, cy + Math.sin(rad) * R);
+        ctx.stroke();
+
+        if (d % 90 === 0) {
+          const labels = { 0: 'N (+Y)', 90: 'E (+X)', 180: 'S (-Y)', 270: 'W (-X)' };
+          ctx.save();
+          ctx.fillStyle = d === 0 ? '#38bdf8' : '#cbd5e1';
+          ctx.font = 'bold 34px ui-monospace, Menlo, Consolas, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(labels[d], cx + Math.cos(rad) * (R * 0.78), cy + Math.sin(rad) * (R * 0.78));
+          ctx.restore();
+        } else if (d % 30 === 0) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.72)';
+          ctx.font = '600 22px ui-monospace, Menlo, Consolas, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`${d}°`, cx + Math.cos(rad) * (R * 0.80), cy + Math.sin(rad) * (R * 0.80));
+          ctx.restore();
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    const compassDisc = new THREE.Mesh(
+      new THREE.PlaneGeometry(1800, 1800),
+      new THREE.MeshBasicMaterial({
+        map: buildCompassRoseTexture(),
+        transparent: true,
+        depthWrite: false,
+        opacity: 0.78,
+      })
+    );
+    compassDisc.rotation.x = -Math.PI / 2;
+    compassDisc.position.y = 1.5;
+    floorGroup.add(compassDisc);
+
+    // ------------------------------------------------------------------
+    // Kinematic Hierarchy: OpenSCAD Z-up -> Three.js Y-up
+    // ------------------------------------------------------------------
+    const assemblyRoot = new THREE.Group();
+    assemblyRoot.rotation.x = -Math.PI / 2;
+    scene.add(assemblyRoot);
+
+    const baseGroup = new THREE.Group();
+    const pierSubGroup = new THREE.Group();
+    const meadeSubGroup = new THREE.Group();
+    baseGroup.add(pierSubGroup, meadeSubGroup);
+
+    const azStaticGroup = new THREE.Group();
+    const azRotatingGroup = new THREE.Group();
+    const elPivotGroup = new THREE.Group();
+    elPivotGroup.position.set(0, 0, EL_PIVOT_Z_MM);
+
+    assemblyRoot.add(baseGroup, azStaticGroup, azRotatingGroup);
+    azRotatingGroup.add(elPivotGroup);
+
+    // OpenSCAD datum axes at (0, 0, 0) bottom flange mating face
+    const originAxes = new THREE.AxesHelper(220);
+    originAxes.visible = false;
+    assemblyRoot.add(originAxes);
+
+    // Subtle elevation datum ring at Z=0 flange interface
+    const flangeRing = new THREE.Mesh(
+      new THREE.RingGeometry(118, 124, 64),
+      new THREE.MeshBasicMaterial({
+        color: 0x38bdf8, transparent: true, opacity: 0.30, side: THREE.DoubleSide
+      })
+    );
+    flangeRing.position.z = -0.5;
+    assemblyRoot.add(flangeRing);
+
+    // Boresight RF / Optical Beam indicator (attached to elPivotGroup, along +Y forward)
+    const beamGroup = new THREE.Group();
+    const rfConeGeo = new THREE.ConeGeometry(160, 920, 32, 1, true);
+    // Default Cone points +Y with apex at +h/2; orient apex near dish (y=120) opening along +Y
+    rfConeGeo.rotateX(Math.PI);
+    rfConeGeo.translate(0, 620, 0);
+    const rfBeamMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8, transparent: true, opacity: 0.12,
+      side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending
+    });
+    const rfConeMesh = new THREE.Mesh(rfConeGeo, rfBeamMat);
+
+    const boreLineGeo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(0, 1200, 0)
+    ]);
+    const boreLineMat = new THREE.LineDashedMaterial({
+      color: 0x7dd3fc, dashSize: 28, gapSize: 16, transparent: true, opacity: 0.65
+    });
+    const boreLine = new THREE.Line(boreLineGeo, boreLineMat);
+    boreLine.computeLineDistances();
+
+    beamGroup.add(rfConeMesh, boreLine);
+    elPivotGroup.add(beamGroup);
+
+    // Subtle pivot crosshair marker at El axis (0,0,276)
+    const pivotMarker = new THREE.Mesh(
+      new THREE.SphereGeometry(5, 16, 16),
+      new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.55 })
+    );
+    elPivotGroup.add(pivotMarker);
+
+    // ------------------------------------------------------------------
+    // PBR Materials
+    // ------------------------------------------------------------------
+    const mats = {
+      pierSteel:   new THREE.MeshStandardMaterial({ color: 0x2c3440, roughness: 0.46, metalness: 0.78 }),
+      machSteel:   new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.25, metalness: 0.90 }),
+      hardware:    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.24, metalness: 0.92 }),
+      meadeAlu:    new THREE.MeshStandardMaterial({ color: 0xc2ccd8, roughness: 0.30, metalness: 0.85 }),
+      meadeBlack:  new THREE.MeshStandardMaterial({ color: 0x1b2028, roughness: 0.56, metalness: 0.24 }),
+      petgSlate:   new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.44, metalness: 0.10 }),
+      petgDark:    new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.50, metalness: 0.14 }),
+      petgCyan:    new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.38, metalness: 0.08 }),
+      petgBlue:    new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.40, metalness: 0.08 }),
+      petgOrange:  new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.38, metalness: 0.08 }),
+      petgYoke:    new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.40, metalness: 0.09 }),
+      motorBlack:  new THREE.MeshStandardMaterial({ color: 0x161b22, roughness: 0.42, metalness: 0.68 }),
+      beltRubber:  new THREE.MeshStandardMaterial({ color: 0x15181c, roughness: 0.86, metalness: 0.05 }),
+      castIron:    new THREE.MeshStandardMaterial({ color: 0x262b33, roughness: 0.62, metalness: 0.72 }),
+      dishWhite:   new THREE.MeshStandardMaterial({ color: 0xe8edf3, roughness: 0.36, metalness: 0.18, side: THREE.DoubleSide }),
+      galvSteel:   new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.34, metalness: 0.82 }),
+      meadeTube:   new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.28, metalness: 0.58 }),
+      vixenSaddle: new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.32, metalness: 0.78 }),
+    };
+
+    // ------------------------------------------------------------------
+    // Exact 27 PBR STL Manifest (relative to docs/models/)
+    // ------------------------------------------------------------------
+    const PARTS_MANIFEST = [
+      // Base: Heavy Steel Pier
+      { file: 'base_heavy_pier_steel.stl',       mat: mats.pierSteel,   parent: pierSubGroup,    explode: [0, 0, 0] },
+      { file: 'base_adapter_pier_sub.stl',       mat: mats.machSteel,   parent: pierSubGroup,    explode: [0, 0, 85] },
+
+      // Base: Meade Infinity 70 Tripod
+      { file: 'base_meade_tripod_alu.stl',       mat: mats.meadeAlu,    parent: meadeSubGroup,   explode: [0, 0, 0] },
+      { file: 'base_meade_tripod_black.stl',     mat: mats.meadeBlack,  parent: meadeSubGroup,   explode: [0, 0, 15] },
+      { file: 'base_meade_v2_adapter.stl',       mat: mats.petgOrange,  parent: meadeSubGroup,   explode: [0, 0, 90] },
+      { file: 'base_adapter_meade_sub.stl',      mat: mats.machSteel,   parent: meadeSubGroup,   explode: [0, 0, 155] },
+
+      // Az Static
+      { file: 'az_housing_petg.stl',             mat: mats.petgSlate,   parent: azStaticGroup,   explode: [0, 0, 0] },
+      { file: 'az_drive_pod_petg.stl',           mat: mats.petgBlue,    parent: azStaticGroup,   explode: [0, -165, 0] },
+      { file: 'az_hardware_steel.stl',           mat: mats.hardware,    parent: azStaticGroup,   explode: [0, 0, 48] },
+      { file: 'az_motor_nema17.stl',             mat: mats.motorBlack,  parent: azStaticGroup,   explode: [0, -245, -28] },
+      { file: 'az_belts_rubber.stl',             mat: mats.beltRubber,  parent: azStaticGroup,   explode: [0, -90, 18] },
+      { file: 'electronics_box_petg.stl',        mat: mats.petgDark,    parent: azStaticGroup,   explode: [175, -115, 0] },
+
+      // Az Rotating
+      { file: 'az_bull_pulley_petg.stl',         mat: mats.petgOrange,  parent: azRotatingGroup, explode: [0, 0, 95] },
+      { file: 'az_turret_deck_petg.stl',         mat: mats.petgSlate,   parent: azRotatingGroup, explode: [0, 0, 175] },
+      { file: 'el_yoke_cheeks_petg.stl',         mat: mats.petgYoke,    parent: azRotatingGroup, explode: [0, 0, 245], splitBilateralX: 110 },
+      { file: 'el_rear_brace_petg.stl',          mat: mats.petgSlate,   parent: azRotatingGroup, explode: [0, -135, 225] },
+      { file: 'el_drive_hardware_steel.stl',     mat: mats.hardware,    parent: azRotatingGroup, explode: [110, 0, 265] },
+      { file: 'el_motor_nema17.stl',             mat: mats.motorBlack,  parent: azRotatingGroup, explode: [-140, -95, 255] },
+      { file: 'el_belts_rubber.stl',             mat: mats.beltRubber,  parent: azRotatingGroup, explode: [75, 0, 265] },
+
+      // El Rotating (local origin at (0, 0, 276.0))
+      { file: 'el_bull_pulley_local.stl',        mat: mats.petgOrange,  parent: elPivotGroup,    explode: [75, 0, 65] },
+      { file: 'el_cradle_petg_local.stl',        mat: mats.petgCyan,    parent: elPivotGroup,    explode: [0, 0, 85] },
+      { file: 'el_shaft_steel_local.stl',        mat: mats.machSteel,   parent: elPivotGroup,    explode: [0, 0, 20] },
+      { file: 'el_counterweights_local.stl',     mat: mats.castIron,    parent: elPivotGroup,    explode: [0, -65, -20], splitBilateralX: 120 },
+
+      // Switchable Payloads (local to elPivotGroup)
+      { file: 'payload_dish_1m_local.stl',       mat: mats.dishWhite,   parent: elPivotGroup,    explode: [0, 145, 210] },
+      { file: 'payload_dish_bracket_local.stl',  mat: mats.galvSteel,   parent: elPivotGroup,    explode: [0, 75, 145] },
+      { file: 'payload_telescope_meade70_local.stl', mat: mats.meadeTube, parent: elPivotGroup,  explode: [0, 125, 195] },
+      { file: 'payload_vixen_saddle_local.stl',  mat: mats.vixenSaddle, parent: elPivotGroup,    explode: [0, 50, 125] },
+    ];
+
+    /**
+     * Safely splits a bilaterally symmetric STL geometry along X=0 into left/right
+     * sub-geometries ONLY if there is an actual empty gap across X=0 (so solid center
+     * bars are never torn open when exploded).
+     */
+    function trySplitBilateralX(geometry, minGapHalfWidth = 8.0) {
+      const pos = geometry.attributes.position;
+      if (!pos || pos.count < 3 || pos.count % 3 !== 0) return null;
+
+      let crossesCenter = false;
+      let hasNeg = false;
+      let hasPos = false;
+      const triCount = pos.count / 3;
+
+      for (let t = 0; t < triCount; t++) {
+        const i0 = t * 3;
+        const x0 = pos.getX(i0);
+        const x1 = pos.getX(i0 + 1);
+        const x2 = pos.getX(i0 + 2);
+        const minX = Math.min(x0, x1, x2);
+        const maxX = Math.max(x0, x1, x2);
+        if (minX < minGapHalfWidth && maxX > -minGapHalfWidth) {
+          crossesCenter = true;
+          break;
+        }
+        const cx = (x0 + x1 + x2) / 3;
+        if (cx < 0) hasNeg = true;
+        else hasPos = true;
+      }
+
+      if (crossesCenter || !hasNeg || !hasPos) return null;
+
+      const negArr = [];
+      const posArr = [];
+      for (let t = 0; t < triCount; t++) {
+        const i0 = t * 3;
+        const cx = (pos.getX(i0) + pos.getX(i0 + 1) + pos.getX(i0 + 2)) / 3;
+        const dst = cx < 0 ? negArr : posArr;
+        for (let v = 0; v < 3; v++) {
+          const idx = i0 + v;
+          dst.push(pos.getX(idx), pos.getY(idx), pos.getZ(idx));
+        }
+      }
+
+      const makeGeo = (arr) => {
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
+        g.computeVertexNormals();
+        return g;
+      };
+      return { left: makeGeo(negArr), right: makeGeo(posArr) };
+    }
+
+    // ------------------------------------------------------------------
+    // State & Mesh Tracking
+    // ------------------------------------------------------------------
+    const loadedObjects = new Map(); // filename -> { object, explode, split?, left?, right? }
+    const missingFiles = [];
+    let loadedCount = 0;
+    let attemptedCount = 0;
+
+    let activeBase = 'pier';
+    let activePayload = 'dish';
+    let azDeg = -28;
+    let elDeg = 32;
+    let explodePct = 0;
+    let windKmh = 0;
+
+    let simRunning = false;
+    let simMode = 'meteor';
+    let simPhase = 0;
+    let camLerpTarget = null;
+    const skyTrail = [];
+    const MAX_SKY_TRAIL = 160;
+
+    // UI references
+    const sAz = document.getElementById('slider-az');
+    const sEl = document.getElementById('slider-el');
+    const sExp = document.getElementById('slider-exp');
+    const sWind = document.getElementById('slider-wind');
+    const selSim = document.getElementById('sim-mode');
+    const btnPlay = document.getElementById('btn-play');
+
+    function updateLoadingPill() {
+      const dot = document.getElementById('mesh-dot');
+      const txt = document.getElementById('mesh-status-text');
+      const total = PARTS_MANIFEST.length;
+
+      if (attemptedCount < total) {
+        dot.className = 'mesh-dot';
+        txt.textContent = `Loading ${loadedCount}/${total} STLs...`;
+      } else if (missingFiles.length === 0) {
+        dot.className = 'mesh-dot ok';
+        txt.textContent = `${loadedCount}/${total} PBR meshes ready`;
+      } else {
+        dot.className = 'mesh-dot warn';
+        txt.textContent = `${loadedCount}/${total} STLs (${missingFiles.length} unavailable)`;
+      }
+
+      const sumEl = document.getElementById('missing-summary');
+      const listEl = document.getElementById('missing-list');
+      if (missingFiles.length === 0) {
+        sumEl.textContent = `All ${loadedCount} modular PBR STL assets loaded cleanly from ./models/.`;
+        listEl.innerHTML = '';
+      } else {
+        sumEl.textContent = `${missingFiles.length} of ${total} STLs were not yet found in ./models/ (gracefully skipped):`;
+        listEl.innerHTML = missingFiles.map(f => `<li>&bull; ${f}</li>`).join('');
+      }
+    }
+
+    function snapFloorToActiveBase() {
+      const activeGroup = activeBase === 'pier' ? pierSubGroup : meadeSubGroup;
+      // Only compute world box when explode is 0 and group has meshes
+      const savedPos = baseGroup.position.z;
+      baseGroup.position.z = 0;
+      activeGroup.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(activeGroup);
+      baseGroup.position.z = savedPos;
+
+      if (isFinite(box.min.y) && box.min.y < -20 && box.min.y > -2500) {
+        floorGroup.position.y = box.min.y;
+      } else {
+        floorGroup.position.y = DEFAULT_FLOOR_Z_SCAD;
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // Load All STLs Gracefully (No Crashes on Missing Meshes)
+    // ------------------------------------------------------------------
+    const stlLoader = new STLLoader();
+
+    function loadAllSTLs() {
+      PARTS_MANIFEST.forEach((item) => {
+        const url = `./models/${item.file}`;
+        stlLoader.load(
+          url,
+          (geometry) => {
+            attemptedCount++;
+            loadedCount++;
+            geometry.computeVertexNormals();
+
+            const split = item.splitBilateralX ? trySplitBilateralX(geometry, 6.0) : null;
+            if (split) {
+              const g = new THREE.Group();
+              const mLeft = new THREE.Mesh(split.left, item.mat);
+              const mRight = new THREE.Mesh(split.right, item.mat);
+              mLeft.castShadow = mLeft.receiveShadow = true;
+              mRight.castShadow = mRight.receiveShadow = true;
+              g.add(mLeft, mRight);
+              item.parent.add(g);
+              loadedObjects.set(item.file, {
+                object: g,
+                explode: item.explode,
+                splitDist: item.splitBilateralX,
+                left: mLeft,
+                right: mRight,
+              });
+            } else {
+              const mesh = new THREE.Mesh(geometry, item.mat);
+              mesh.castShadow = true;
+              mesh.receiveShadow = true;
+              item.parent.add(mesh);
+              loadedObjects.set(item.file, {
+                object: mesh,
+                explode: item.explode,
+              });
+            }
+
+            if (item.parent === pierSubGroup || item.parent === meadeSubGroup) {
+              snapFloorToActiveBase();
+            }
+            updateLoadingPill();
+            applyState();
+          },
+          undefined,
+          (err) => {
+            attemptedCount++;
+            missingFiles.push(item.file);
+            console.warn(`[Az/El Viewer] Missing or failed STL: ${url}`, err && err.message ? err.message : '');
+            updateLoadingPill();
+          }
+        );
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // Tracking Trajectory Functions
+    // ------------------------------------------------------------------
+    function wrapAz180(deg) {
+      let a = ((deg + 180) % 360 + 360) % 360 - 180;
+      return a;
+    }
+
+    function sampleTracking(mode, tNorm) {
+      // tNorm in [0, 1]
+      if (mode === 'meteor') {
+        // Exact unit-sphere great-circle LEO pass peaking at El = 85 deg near Az = -75 deg
+        const s = (tNorm - 0.5) * 2; // -1 .. +1
+        const p = s * (Math.PI / 2); // -pi/2 (AOS) .. 0 (TCA) .. +pi/2 (LOS)
+        const maxElRad = (85 * Math.PI) / 180;
+        const azPeakRad = (-75 * Math.PI) / 180;
+
+        // Pass-local coordinates (u = along track, c = cross-track offset at TCA, up = zenith)
+        const u = Math.sin(p);
+        const c = Math.cos(maxElRad) * Math.cos(p);
+        const up = Math.sin(maxElRad) * Math.cos(p);
+        const el = Math.max(0, Math.asin(Math.max(-1, Math.min(1, up))) * (180 / Math.PI));
+
+        // Rotate horizontal vector so culmination (u=0, c>0) points along azPeak
+        const relAz = Math.atan2(u, c);
+        const az = wrapAz180((azPeakRad + relAz) * (180 / Math.PI));
+        const phase = el < 8 ? (s < 0 ? 'AOS RISE' : 'LOS SET') : (Math.abs(s) < 0.12 ? 'TCA 85°' : 'PASS TRACK');
+        return { az, el, phase };
+      }
+      if (mode === 'geo') {
+        // GEO Dish Sweep: 140..220 deg equiv mapped to -40..+40 deg, El 38..45 deg
+        const az = 40 * Math.sin(tNorm * Math.PI * 2);
+        const el = 41.5 + 3.5 * Math.cos(tNorm * Math.PI * 4);
+        return { az, el, phase: 'GEO BELT' };
+      }
+      if (mode === 'sidereal') {
+        const az = -110 + 180 * tNorm;
+        const el = 24 + 44 * Math.sin(tNorm * Math.PI);
+        return { az: wrapAz180(az), el, phase: 'SIDEREAL' };
+      }
+      // Zenith Wind-Stow (handled by smooth slew inside animate)
+      return { az: azDeg, el: 90, phase: 'STOW 90°' };
+    }
+
+    // ------------------------------------------------------------------
+    // Wind Torque & Engineering Margin Model
+    // ------------------------------------------------------------------
+    function computeWindMetrics(windSpeedKmh, elDegrees, payloadKind) {
+      const v = windSpeedKmh / 3.6; // m/s
+      const rho = 1.225; // kg/m^3
+      const q = 0.5 * rho * v * v; // dynamic pressure Pa
+      const elRad = (elDegrees * Math.PI) / 180;
+      const cos2 = Math.cos(elRad) * Math.cos(elRad);
+
+      let area, cd, leverArm;
+      if (payloadKind === 'dish') {
+        area = Math.PI * 0.5 * 0.5; // 1.0 m diameter = 0.7854 m^2
+        cd = 0.35 + 1.00 * cos2;    // Broadside 1.35 at El=0, stowed 0.35 at El=90
+        leverArm = 0.14;            // Offset moment arm (m)
+      } else if (payloadKind === 'telescope') {
+        area = 0.065;
+        cd = 0.45 + 0.55 * cos2;
+        leverArm = 0.08;
+      } else {
+        area = 0.020;
+        cd = 0.90;
+        leverArm = 0.05;
+      }
+
+      const windForceN = q * cd * area;
+      const windTorqueNm = windForceN * leverArm;
+      const dynMargin = BASE_DYNAMIC_MARGIN_NM - windTorqueNm;
+      const holdMargin = BASE_HOLDING_MARGIN_NM - windTorqueNm;
+      return { windForceN, windTorqueNm, dynMargin, holdMargin };
+    }
+
+    // ------------------------------------------------------------------
+    // Polar Skyplot Mini-Canvas
+    // ------------------------------------------------------------------
+    const skyCanvas = document.getElementById('skyplot');
+    const skyCtx = skyCanvas.getContext('2d');
+
+    function drawSkyplot() {
+      const W = skyCanvas.width;
+      const H = skyCanvas.height;
+      const cx = W / 2;
+      const cy = H / 2;
+      const R = W * 0.41;
+
+      skyCtx.clearRect(0, 0, W, H);
+
+      // Subtle radial glow
+      const grad = skyCtx.createRadialGradient(cx, cy, 4, cx, cy, R);
+      grad.addColorStop(0, 'rgba(56, 189, 248, 0.10)');
+      grad.addColorStop(1, 'rgba(15, 23, 42, 0.02)');
+      skyCtx.fillStyle = grad;
+      skyCtx.beginPath(); skyCtx.arc(cx, cy, R, 0, Math.PI * 2); skyCtx.fill();
+
+      // Elevation rings: 0°, 30°, 60°
+      [0, 30, 60].forEach((elev, idx) => {
+        const r = R * ((90 - elev) / 90);
+        skyCtx.strokeStyle = idx === 0 ? 'rgba(56, 189, 248, 0.42)' : 'rgba(148, 163, 184, 0.22)';
+        skyCtx.lineWidth = idx === 0 ? 2.2 : 1.3;
+        skyCtx.setLineDash(idx === 0 ? [] : [5, 5]);
+        skyCtx.beginPath(); skyCtx.arc(cx, cy, r, 0, Math.PI * 2); skyCtx.stroke();
+      });
+      skyCtx.setLineDash([]);
+
+      // Azimuth crosshairs
+      skyCtx.strokeStyle = 'rgba(148, 163, 184, 0.20)';
+      skyCtx.lineWidth = 1.2;
+      skyCtx.beginPath();
+      skyCtx.moveTo(cx - R, cy); skyCtx.lineTo(cx + R, cy);
+      skyCtx.moveTo(cx, cy - R); skyCtx.lineTo(cx, cy + R);
+      skyCtx.stroke();
+
+      // Cardinal labels
+      skyCtx.fillStyle = '#94a3b8';
+      skyCtx.font = 'bold 20px ui-monospace, Menlo, Consolas, monospace';
+      skyCtx.textAlign = 'center';
+      skyCtx.textBaseline = 'middle';
+      skyCtx.fillText('N', cx, cy - R - 16);
+      skyCtx.fillText('S', cx, cy + R + 17);
+      skyCtx.fillText('E', cx + R + 16, cy);
+      skyCtx.fillText('W', cx - R - 16, cy);
+
+      const azElToXY = (az, el) => {
+        const r = R * ((90 - Math.max(0, Math.min(90, el))) / 90);
+        const rad = ((az - 90) * Math.PI) / 180;
+        return [cx + Math.cos(rad) * r, cy + Math.sin(rad) * r];
+      };
+
+      // Predicted active simulation trajectory
+      if (simMode !== 'stow') {
+        skyCtx.strokeStyle = 'rgba(249, 115, 22, 0.55)';
+        skyCtx.lineWidth = 2.6;
+        skyCtx.setLineDash([6, 6]);
+        skyCtx.beginPath();
+        const steps = 90;
+        for (let i = 0; i <= steps; i++) {
+          const p = sampleTracking(simMode, i / steps);
+          const [px, py] = azElToXY(p.az, p.el);
+          if (i === 0) skyCtx.moveTo(px, py);
+          else skyCtx.lineTo(px, py);
+        }
+        skyCtx.stroke();
+        skyCtx.setLineDash([]);
+      }
+
+      // Live pointing trail
+      if (skyTrail.length > 1) {
+        skyCtx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+        skyCtx.lineWidth = 3.2;
+        skyCtx.beginPath();
+        skyTrail.forEach((pt, idx) => {
+          const [px, py] = azElToXY(pt.az, pt.el);
+          if (idx === 0) skyCtx.moveTo(px, py);
+          else skyCtx.lineTo(px, py);
+        });
+        skyCtx.stroke();
+      }
+
+      // Current pointing reticle dot
+      const [dx, dy] = azElToXY(azDeg, elDeg);
+      skyCtx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+      skyCtx.lineWidth = 1.6;
+      skyCtx.beginPath(); skyCtx.arc(dx, dy, 14, 0, Math.PI * 2); skyCtx.stroke();
+
+      skyCtx.fillStyle = '#38bdf8';
+      skyCtx.shadowColor = '#38bdf8';
+      skyCtx.shadowBlur = 14;
+      skyCtx.beginPath(); skyCtx.arc(dx, dy, 7, 0, Math.PI * 2); skyCtx.fill();
+      skyCtx.shadowBlur = 0;
+    }
+
+    function pushSkyTrail(az, el) {
+      if (skyTrail.length > 0) {
+        const last = skyTrail[skyTrail.length - 1];
+        if (Math.abs(last.az - az) < 0.8 && Math.abs(last.el - el) < 0.6) return;
+      }
+      skyTrail.push({ az, el });
+      if (skyTrail.length > MAX_SKY_TRAIL) skyTrail.shift();
+    }
+
+    // ------------------------------------------------------------------
+    // Apply State to 3D Hierarchy, Exploded View & HUD
+    // ------------------------------------------------------------------
+    function applyState(phaseLabel = null) {
+      const e = explodePct / 100;
+
+      // Sync sliders & labels
+      document.getElementById('val-az').textContent = `${azDeg.toFixed(1)}°`;
+      document.getElementById('val-el').textContent = `${elDeg.toFixed(1)}°`;
+      document.getElementById('val-exp').textContent = `${Math.round(explodePct)}%`;
+      document.getElementById('val-wind').textContent = `${Math.round(windKmh)} km/h`;
+
+      // Base visibility & honest tripod warning
+      pierSubGroup.visible = (activeBase === 'pier');
+      meadeSubGroup.visible = (activeBase === 'meade');
+
+      const showWarn = (activeBase === 'meade' && activePayload === 'dish');
+      document.getElementById('tripod-warning').classList.toggle('visible', showWarn);
+
+      // Kinematic rotations (OpenSCAD Z-up inside assemblyRoot)
+      baseGroup.position.z = -240 * e;
+      azRotatingGroup.rotation.z = (azDeg * Math.PI) / 180;
+      elPivotGroup.position.set(0, 0, EL_PIVOT_Z_MM + 310 * e);
+      elPivotGroup.rotation.x = (elDeg * Math.PI) / 180;
+
+      // Exploded translations for every loaded sub-mesh
+      loadedObjects.forEach((entry, file) => {
+        const [ox, oy, oz] = entry.explode;
+        entry.object.position.set(ox * e, oy * e, oz * e);
+        if (entry.splitDist && entry.left && entry.right) {
+          entry.left.position.x = -entry.splitDist * e;
+          entry.right.position.x = entry.splitDist * e;
+        }
+      });
+
+      // Payload & Counterweight visibility
+      const setVis = (fname, v) => {
+        const entry = loadedObjects.get(fname);
+        if (entry) entry.object.visible = v;
+      };
+      const showCw = document.getElementById('chk-cw').checked;
+      setVis('payload_dish_1m_local.stl', activePayload === 'dish');
+      setVis('payload_dish_bracket_local.stl', activePayload === 'dish');
+      setVis('payload_telescope_meade70_local.stl', activePayload === 'telescope');
+      setVis('payload_vixen_saddle_local.stl', activePayload === 'telescope');
+      setVis('el_counterweights_local.stl', showCw && activePayload === 'dish');
+
+      // Overlays
+      const showBeam = document.getElementById('chk-beam').checked && e < 0.08;
+      beamGroup.visible = showBeam;
+      rfConeMesh.visible = (activePayload === 'dish');
+      rfBeamMat.color.setHex(activePayload === 'telescope' ? 0x60a5fa : 0x38bdf8);
+      boreLineMat.color.setHex(activePayload === 'telescope' ? 0xfbbf24 : 0x7dd3fc);
+
+      compassDisc.visible = document.getElementById('chk-compass').checked;
+      originAxes.visible = document.getElementById('chk-axes').checked;
+
+      // Telemetry Calculations
+      const azCompass = ((azDeg % 360) + 360) % 360;
+      const dirs = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+      const dirStr = dirs[Math.round(azCompass / 22.5) % 16];
+
+      const azSteps = Math.round(azDeg * USTEPS_PER_DEG);
+      const elSteps = Math.round(elDeg * USTEPS_PER_DEG);
+      const azRev = (azDeg * GEAR_RATIO) / 360;
+      const elRev = (elDeg * GEAR_RATIO) / 360;
+
+      const wind = computeWindMetrics(windKmh, elDeg, activePayload);
+      const reservePct = Math.max(0, Math.min(100, (wind.dynMargin / BASE_DYNAMIC_MARGIN_NM) * 100));
+
+      document.getElementById('hud-az').textContent = `${azDeg.toFixed(1)}°`;
+      document.getElementById('hud-az-compass').textContent = `${azCompass.toFixed(1)}° ${dirStr}`;
+      document.getElementById('hud-el').textContent = `${elDeg.toFixed(1)}°`;
+      document.getElementById('hud-el-phase').textContent = phaseLabel || (elDeg >= 89.5 ? 'ZENITH STOW' : (simRunning ? 'TRACKING' : 'MANUAL'));
+      document.getElementById('hud-az-steps').textContent = `${azSteps >= 0 ? '+' : ''}${azSteps.toLocaleString()}`;
+      document.getElementById('hud-el-steps').textContent = `${elSteps >= 0 ? '+' : ''}${elSteps.toLocaleString()}`;
+      document.getElementById('hud-az-rev').textContent = `${azRev >= 0 ? '+' : ''}${azRev.toFixed(2)} rev`;
+      document.getElementById('hud-el-rev').textContent = `${elRev >= 0 ? '+' : ''}${elRev.toFixed(2)} rev`;
+
+      document.getElementById('hud-wind-torque').textContent = `${wind.windTorqueNm.toFixed(1)} N·m`;
+      const dynEl = document.getElementById('hud-dyn-margin');
+      const holdEl = document.getElementById('hud-hold-margin');
+      dynEl.textContent = `${wind.dynMargin.toFixed(1)} N·m`;
+      holdEl.textContent = `${wind.holdMargin.toFixed(1)} N·m`;
+
+      const statusBadge = document.getElementById('status-badge');
+      const torqueBar = document.getElementById('torque-bar');
+      const windValEl = document.getElementById('val-wind');
+      torqueBar.style.width = `${reservePct.toFixed(0)}%`;
+      document.getElementById('hud-reserve-pct').textContent = `${Math.round(reservePct)}%`;
+
+      if (wind.dynMargin < 2.0) {
+        dynEl.style.color = '#f87171';
+        holdEl.style.color = wind.holdMargin < 4 ? '#f87171' : '#fbbf24';
+        torqueBar.style.background = 'linear-gradient(90deg, #ef4444, #f97316)';
+        statusBadge.textContent = 'STOW REQ';
+        statusBadge.className = 'tag tag-red';
+        windValEl.className = 'slider-val red';
+        sWind.className = 'danger';
+      } else if (wind.dynMargin < 8.0 || showWarn) {
+        dynEl.style.color = wind.dynMargin < 8.0 ? '#fbbf24' : '#4ade80';
+        holdEl.style.color = '#4ade80';
+        torqueBar.style.background = 'linear-gradient(90deg, #f59e0b, #fbbf24)';
+        statusBadge.textContent = wind.dynMargin < 8.0 ? 'HIGH WIND' : 'OVERLOAD';
+        statusBadge.className = 'tag tag-amber';
+        windValEl.className = wind.dynMargin < 8.0 ? 'slider-val amber' : 'slider-val';
+        sWind.className = wind.dynMargin < 8.0 ? 'warn' : '';
+      } else {
+        dynEl.style.color = '#4ade80';
+        holdEl.style.color = '#4ade80';
+        torqueBar.style.background = 'linear-gradient(90deg, #22c55e, #38bdf8)';
+        statusBadge.textContent = 'NOMINAL';
+        statusBadge.className = 'tag tag-green';
+        windValEl.className = 'slider-val';
+        sWind.className = '';
+      }
+
+      pushSkyTrail(azDeg, elDeg);
+      drawSkyplot();
+    }
+
+    // ------------------------------------------------------------------
+    // Camera Presets
+    // ------------------------------------------------------------------
+    const CAM_PRESETS = {
+      iso:      { pos: [2100, 820, 2320],  target: [0, 180, 0] },
+      side:     { pos: [1950, 290, 60],    target: [0, 180, 0] },
+      belts:    { pos: [470, 240, 560],    target: [0, 115, 0] },
+      exploded: { pos: [1850, 880, 1950],  target: [0, 340, 0], autoExplode: 68 },
+      top:      { pos: [0, 2400, 90],      target: [0, 120, 0] },
+      zenith:   { pos: [1450, 1020, 1320], target: [0, 290, 0], setEl: 90 },
+    };
+
+    document.querySelectorAll('[data-cam]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-cam]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = CAM_PRESETS[btn.dataset.cam];
+        if (!p) return;
+
+        if (p.autoExplode !== undefined && explodePct < 10) {
+          explodePct = p.autoExplode;
+          sExp.value = explodePct;
+        }
+        if (btn.dataset.cam === 'iso' && explodePct > 0) {
+          // Keep user explode unless switching straight back from preset? Gentle UX: keep value.
+        }
+        if (p.setEl !== undefined) {
+          simRunning = false;
+          updatePlayBtn();
+          elDeg = p.setEl;
+          sEl.value = elDeg;
+        }
+        applyState();
+        camLerpTarget = {
+          pos: new THREE.Vector3(...p.pos),
+          target: new THREE.Vector3(...p.target),
+        };
+      });
+    });
+
+    // ------------------------------------------------------------------
+    // Event Listeners
+    // ------------------------------------------------------------------
+    document.querySelectorAll('[data-base]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-base]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeBase = btn.dataset.base;
+        snapFloorToActiveBase();
+        applyState();
+      });
+    });
+
+    document.querySelectorAll('[data-payload]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-payload]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activePayload = btn.dataset.payload;
+        applyState();
+      });
+    });
+
+    function updatePlayBtn() {
+      btnPlay.classList.toggle('running', simRunning);
+      btnPlay.textContent = simRunning ? 'Pause Tracking' : 'Play Tracking';
+    }
+
+    sAz.addEventListener('input', () => {
+      simRunning = false; updatePlayBtn();
+      azDeg = Number(sAz.value);
+      applyState();
+    });
+    sEl.addEventListener('input', () => {
+      simRunning = false; updatePlayBtn();
+      elDeg = Number(sEl.value);
+      applyState();
+    });
+    sExp.addEventListener('input', () => {
+      explodePct = Number(sExp.value);
+      applyState();
+    });
+    sWind.addEventListener('input', () => {
+      windKmh = Number(sWind.value);
+      applyState();
+    });
+
+    selSim.addEventListener('change', () => {
+      simMode = selSim.value;
+      simPhase = 0;
+      skyTrail.length = 0;
+      simRunning = true;
+      updatePlayBtn();
+      applyState();
+    });
+
+    btnPlay.addEventListener('click', () => {
+      simRunning = !simRunning;
+      updatePlayBtn();
+      applyState();
+    });
+
+    document.getElementById('btn-clear-trail').addEventListener('click', () => {
+      skyTrail.length = 0;
+      drawSkyplot();
+    });
+
+    ['chk-beam', 'chk-compass', 'chk-axes', 'chk-cw'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', () => applyState());
+    });
+
+    document.getElementById('btn-collapse-left').addEventListener('click', () => {
+      const panel = document.getElementById('ctrl-panel');
+      const collapsed = panel.classList.toggle('collapsed');
+      document.getElementById('btn-collapse-left').textContent = collapsed ? 'Show' : 'Hide';
+    });
+
+    document.getElementById('mesh-status-pill').addEventListener('click', () => {
+      document.getElementById('missing-popover').classList.toggle('visible');
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // ------------------------------------------------------------------
+    // Animation Loop
+    // ------------------------------------------------------------------
+    let lastTime = performance.now();
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (simRunning) {
+        if (simMode === 'stow') {
+          const diff = 90 - elDeg;
+          elDeg += diff * Math.min(1, dt * 2.8);
+          if (Math.abs(diff) < 0.08) elDeg = 90;
+          sEl.value = elDeg;
+          applyState('STOW 90°');
+        } else {
+          const rate = simMode === 'meteor' ? 0.065 : (simMode === 'geo' ? 0.08 : 0.032);
+          simPhase = (simPhase + dt * rate) % 1.0;
+          const target = sampleTracking(simMode, simPhase);
+          azDeg = target.az;
+          elDeg = target.el;
+          sAz.value = azDeg;
+          sEl.value = elDeg;
+          applyState(target.phase);
+        }
+      }
+
+      if (camLerpTarget) {
+        camera.position.lerp(camLerpTarget.pos, 0.085);
+        controls.target.lerp(camLerpTarget.target, 0.085);
+        if (camera.position.distanceTo(camLerpTarget.pos) < 3.0) {
+          camLerpTarget = null;
+        }
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    // Initialize immediately (non-blocking) so UI & Skyplot work even before STLs arrive
+    updateLoadingPill();
+    applyState();
+    loadAllSTLs();
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

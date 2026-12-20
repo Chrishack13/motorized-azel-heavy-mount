@@ -1,0 +1,22 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# PlatformIO / Firmware build artifacts
+firmware/.pio/
+firmware/.vscode/
+
+# OpenSCAD temporary outputs
+*.csg
+*.echo
+
+# Temporary viewer QA capture
+media/renders/_viewer_qa_temp.png
