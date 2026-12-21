@@ -3,7 +3,7 @@
 [![Interactive 3D Simulator](https://img.shields.io/badge/3D%20Simulator-Live%20GitHub%20Pages-38bdf8?style=for-the-badge&logo=three.js&logoColor=white)](https://chrishack13.github.io/motorized-azel-heavy-mount/)
 [![Build123d B-Rep](https://img.shields.io/badge/CAD-Build123d%20%2B%20OpenCASCADE-0ea5e9?style=for-the-badge)](cad/printed_parts.py)
 [![3D Printable](https://img.shields.io/badge/3D%20Print-26%20STEP%20%2B%20STL%20PETG-22c55e?style=for-the-badge)](stl/printed_parts)
-[![Zero-Clash Verified](https://img.shields.io/badge/Verified-683%2F683%20%3D%200.00%20mm%C2%B3-10b981?style=for-the-badge)](media/diagrams/structural_collision_verification.png)
+[![Zero-Clash Verified](https://img.shields.io/badge/Verified-683%2F683%20%2B%20191%2F191%20Fasteners-10b981?style=for-the-badge)](media/diagrams/structural_collision_verification.png)
 [![Firmware](https://img.shields.io/badge/Firmware-ESP32--S3%20%7C%20TMC2209%20%7C%20AS5600-a855f7?style=for-the-badge)](firmware)
 [![Upstream Tripod](https://img.shields.io/badge/Meade%20Tripod-v3.1%20Direct--Hub-f97316?style=for-the-badge)](https://github.com/Chrishack13/meade-infinity70-modular-mount)
 [![License: MIT](https://img.shields.io/badge/License-MIT-94a3b8?style=for-the-badge)](LICENSE)
@@ -61,7 +61,7 @@ All 3D assemblies are generated parametrically from exact Build123d B-Rep solids
 | ![Universal Base Meade v3.1 Direct-Hub](media/renders/detail_universal_base_meade_adapter.png) | ![Zenith 90deg Clearance](media/renders/overview_zenith_90deg_clearance.png) |
 
 ### Exact Full-Assembly `.STEP` & Interactive Showcase `.STL`s
-- **[`step/azel_mount_v4_assembly.step`](step/azel_mount_v4_assembly.step)** — Color-tagged complete Build123d B-Rep assembly (**`39.97 MB`**, **`88` individually named parts across `6` sub-assemblies — zero unnamed `"SOLID"`s!**)
+- **[`step/azel_mount_v4_assembly.step`](step/azel_mount_v4_assembly.step)** — Color-tagged complete Build123d B-Rep assembly (**`40.21 MB`**, **`93` individually named parts incl. `5×` tangential `M5×45` lock bolts across `6` sub-assemblies — zero unnamed `"SOLID"`s!**)
 - [`stl/showcase/azel_mount_1m_dish_pier.stl`](stl/showcase/azel_mount_1m_dish_pier.stl) — `1.0 m` Dish + Heavy Pier + Electronics Box
 - [`stl/showcase/azel_mount_meade70_tripod.stl`](stl/showcase/azel_mount_meade70_tripod.stl) — Meade Infinity 70 Tripod + `v3.1 Direct-Hub` + Refractor
 - [`stl/showcase/azel_mount_exploded.stl`](stl/showcase/azel_mount_exploded.stl) — Full Exploded `v4.0` Assembly
@@ -150,7 +150,7 @@ Every part in [`step/printed_parts/`](step/printed_parts) and [`stl/printed_part
 ```powershell
 # Using Python with build123d 0.12+, cadquery-ocp 7.9.3, trimesh, manifold3d, pyvista:
 python scripts/build_assets.py        # Rebuilds 26 STEP+STL parts, assembly STEP, 23 PBR, 3 showcase, 9 PNGs
-python scripts/verify_v4_complete.py  # Runs all 5 verification gates (B-Rep, printability, insertion, 683 boolean)
+python scripts/verify_v4_complete.py  # Runs all 6 verification gates (B-Rep, printability, insertion, 683 boolean, 191 fastener/nut)
 python scripts/generate_diagrams.py   # Rebuilds 4 engineering schematics & physics dashboard
 python scripts/serve_viewer.py        # Serves interactive Three.js simulator on http://127.0.0.1:8088
 ```

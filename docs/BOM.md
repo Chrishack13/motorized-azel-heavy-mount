@@ -46,11 +46,12 @@
 | **6** | **`M8 × 30–35 mm`** | SHCS `DIN 912`, A2-70 (+ 6 Nyloc + 12 washers) | Universal Flange (`04`) → Meade `v3.1` / `01` / `02` | `€4` |
 | **1** | **`M8 × 45 mm`** | SHCS / Hex, A2-70 (+ Nyloc + 2 washers) | **`11c` smooth idler axle (`2× 608-2RS` stacked!)** | `€1` |
 | **4** | **`M10 × 35–45 mm`** | Hex, A2-70 | Optional Adapter `02` heavy pier (`Ø148 mm` BCD) | `€3` |
-| **12** | **`M6 × 40 mm`** (Az) / **`× 75 mm`** (El) | SHCS `DIN 912`, A2-70 (+ 12 Nyloc + 24 washers) | **`6× M6 @ Ø68 mm` BCD × 2 axes** (`06` bull pulleys!) | `€6` |
-| **15** | **`M6 × 25–35 mm`** | SHCS `DIN 912`, A2-70 (+ 15 Nyloc) | `4× 05` pod, `8× 09/10` cheeks, `2× 15` CW clamps, `1× 04` jackscrew | `€6` |
-| **5** | **`M5 × 35–45 mm`** *(or `Ø5` steel dowel pins)* | SHCS / Shoulder, A2-70 (+ Nyloc) | **Cross-pins:** `1× 08` Az collar + `2× 12` El clamps + `2× 15` CW hubs! | `€3` |
-| **10** | **`M5 × 20–25 mm`** | SHCS `DIN 912`, A2-70 (+ Nyloc) | `4× 11` deck mount, `2× 12` split clamps, `2× 11c` idler arm, `2×` spare | `€4` |
-| **18** | **`M4 × 16–20 mm`** | SHCS / CSK, A2-70 (+ 6 Nyloc/hex) | `4× 04a` ring, `4× 04b` CSK cap, `4× 05b` top cap, `4× 11b` caps, `2× 07` clamps | `€4` |
+| **12** | **`M6 × 40 mm`** (Az) / **`× 75 mm`** (El) | SHCS `DIN 912`, A2-70 (+ 12 Nyloc + 24 washers) | **`6× M6 @ Ø68 mm` BCD × 2 axes** (`06` bull pulleys — deep `11 mm` `08` counterbores!) | `€6` |
+| **12** | **`M6 × 35 mm`** | SHCS `DIN 912`, A2-70 (+ 12 Nyloc) | **`8× 08→09/10`** (outer side-entry captive nuts!) + **`4× 09/10→11`** (`7 mm` outer counterbore) | `€5` |
+| **7** | **`M6 × 25–30 mm`** | SHCS `DIN 912`, A2-70 (+ 7 Nyloc) | `4× 05→04` (`12 mm` flange), `2× 15` CW clamps, `1× 04` jackscrew | `€3` |
+| **5** | **`M5 × 45 mm`** | SHCS / Hex `DIN 912`/`933`, A2-70 (+ 5 Nyloc) | **Tangential mechanical lock-bolts (`10.2 mm` offset, `1.7 mm` clear of `M12`):** `1× 08`, `2× 12`, `2× 15`! | `€3` |
+| **8** | **`M5 × 20–25 mm`** | SHCS `DIN 912`, A2-70 (+ 8 Nyloc) | `4× M5×25` (`08→11`), `2× M5×25` (`12` split clamps), **`2× M5×20` (`11c→11`, `1 mm` clear of motor!)** | `€3` |
+| **18** | **`M4 × 16–20 mm`** | SHCS / CSK, A2-70 (+ 6 Nyloc/hex) | `4× M4×16` (`04a`), `4× M4×16` CSK (`04b`), `4× M4×16–20` (`05b`), **`4× M4×20` (`11b→11` side-entry slots)**, `2× 07` | `€4` |
 | **4** | **`M4 × 14 mm`** | SHCS `DIN 912`, A2-70 | Electronics enclosure lid `17` → `16` | `€1` |
 | **14** | **`M3 × 8–10 mm`** | SHCS / Set screw, A2-70 (+ 2 nuts) | `8×` NEMA 17, `4×` fan `40 mm`, **`2× 07` backup D-flat set screws** | `€2` |
 

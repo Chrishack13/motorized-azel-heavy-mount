@@ -57,7 +57,8 @@ Run via `python scripts/verify_v4_complete.py`:
 - **Gate 2 (Printability / Ender 3 V2):** Flat `Z = 0`, `≤ 200 × 200 × 200 mm`, support-free overhangs (`06`: `0.51%`, `07`: `0.75%`, `04b`: `0.03%`, `11c`: `0.00%`, `15`: `1.64%`).
 - **Gate 3 (Physical Bearing & Dowel Insertion):** `9 / 9 = 0.00 mm³` (zero trapped bearings!).
 - **Gate 4 (Exhaustive Boolean Collisions):** **`683 / 683 = 0.00 mm³`** (incl. `04` vs `05`, `04a`/`04b` vs `NEU 30205` `C = 12 mm`, `Az M12×140 + 4× Belleville`, `16T` vs `608`, `11c` idler, Meade `v3.1`, `360° Az`, `0°–90° El`, `Az×El`).
-- **Gate 5 (`gemcad_check_step` FDM DFM):** Zero blatant defects across key structural `.STEP` parts.
+- **Gate 5 (`gemcad_check_step` FDM DFM):** Zero blatant defects across all modified structural `.STEP` parts (`04a`, `04b`, `08`, `09`, `10`, `11`, `11c`, `12`, `15`).
+- **Gate 6 (3D Fastener Collisions & Nut-Pocket Access):** **`191 / 191 = 0.00 mm³`** (incl. `5×` tangential `M5×45` lock bolts vs `M12×140`/`M12×282`, `11c` `M5×20` vs NEMA 17, all intra-part bolt crosses, and side-entry `M6`/`M4`/`M5` captive nut insertion sweeps!).
 
 ---
 

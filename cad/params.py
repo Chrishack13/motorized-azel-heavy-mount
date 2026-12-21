@@ -98,7 +98,8 @@ SHAFT_INTER_D = 8.0                                       # Ø8 h6 chrome rod w/
 SHAFT_INTER_FLAT_CHORD = 7.20                             # 0.8 mm D-flat depth
 SHAFT_INTER_BORE = 8.06                                   # Snug D-bore fit
 SHAFT_INTER_LEN = 72.0
-CROSS_PIN_D = 5.20                                        # M5 stainless cross-pin / shoulder bolt
+CROSS_PIN_D = 5.20                                        # M5 stainless tangential lock-bolt bore
+CROSS_PIN_OFFSET = 10.20                                  # Tangential M5 lock-bolt offset (1.7 mm clear of M12 R=6.0; 2.3 mm bite into Ø25x3 tube!)
 
 # ============================================================================
 # Azimuth Straight-Bore 30205 Cartridge Stack (Z = 0 .. 128 mm)

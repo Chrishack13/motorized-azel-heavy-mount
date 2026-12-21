@@ -11,10 +11,11 @@
 1. **Main Steel Tubes (`Ø25 × 3 mm` seamless hydraulic):**
    - Azimuth shaft: **`L = 105.5 mm`** (±0.2 mm). Chamfer ends lightly (`0.5 × 45°`).
    - Elevation shaft: **`L = 234.0 mm`** (±0.2 mm).
-   - **Cross-pin drilling (after dry-fitting!):** Clamp parts dead centered/aligned, then drill **`Ø5.0–5.2 mm` straight through** the pre-molded pilot bores in:
-     - `08_az_turret_deck` collar (`Z = 103`, `1× M5×35` stainless cross-pin/bolt + Nyloc)
-     - `12_el_saddle_cradle` pinch-clamp bosses (`2× M5×40` + Nyloc)
-     - `15_counterweight_arm_hub` pinch-clamp bosses (`2× M5×35` + Nyloc)
+   - **Tangential `M5 × 45` mechanical lock-bolt filing (after dry-fitting!):** Clamp `08`, `12`, and `15` dead centered/aligned at their exact target angles, then mark the **offset (`10.2 mm`) tangential `Ø5.2 mm` lock-bolt bores** against the `Ø25 × 3` steel tube. File a **shallow `2.3 mm`-deep semicircular groove** across the tube wall with a `Ø5 mm` round file (or Dremel) — **never drill straight through the center**, because the `M12` preload rod occupies the bore axis!
+     - `08_az_turret_deck` collar (`Y = +10.2, Z = 103`, `1× M5 × 45` + Nyloc)
+     - `12_el_saddle_cradle` pinch-clamp bosses (`X = ±29.2, Z = +10.2`, `2× M5 × 45` + Nyloc)
+     - `15_counterweight_arm_hub` (`10.2 mm` offset along `-135°` arm, `2× M5 × 45` + Nyloc)
+     *(Result: `1.7 mm` clearance from `M12` + `2.3 mm` steel-wall bite = **100% mechanical rotational & axial lock**, even if the PETG clamp relaxes!)*
 2. **Intermediate Shafts (`Ø8 × 72 mm` h6 chrome rod, ×2):**
    - File/grind a **`0.8 mm`-deep flat (`7.20 mm` chord)** along `~25 mm` where `07_inter_pulley_96t_gt2` clamps, plus a smaller `10 mm` flat for the `16T HTD-3M` aluminum pinion's grub screws!
    - Apply **blue Loctite 243** to all metal-on-metal grub screws.
@@ -32,7 +33,7 @@
 3. Drop **`04a_az_top_retainer_ring`** into the top counterbore (`Z = 71.75..75.0`, with **`1.0 mm` downward inner step** matching `NEU 30205` `C = 12 mm`; `04b` sleeve rises to `19.25 mm`!) and secure with **`4× M4×16` screws** — locks the outer cups solid in true O-arrangement with `0.00 mm` axial play! *(Measure actual `C` with calipers before printing `04a`/`04b`.)*
 4. Drop the **`M12×140` Grade 8.8** bolt upward from inside `04b` (heavy `DIN 9021` washer seated inside `04b` recess, hex head tucked cleanly inside `Z = 4.5..12.0`!), slide in **`Ø25×3×105.5` steel tube**, **`06_bull_pulley_176t_htd3m`**, and **`08_az_turret_deck`** (bolted together via `6× M6×40` @ `Ø68` BCD).
 5. Insert top `DIN 9021` washer + **`4×` `60Si2MnA` `25 × 12.2 × 1.5 mm` Belleville disc springs** (opposing series **`()()`** — **never parallel `(())`**!) + **`M12` Nyloc** inside `08`'s top recess. Tighten gently in small steps (**`~1/7` turn past zero play**) until **zero rocking play** and smooth light drag (`~0.3–0.6 N·m`). Do NOT crush flat — leave plenty of spring travel to automatically absorb PETG settling!
-6. Install the `Ø5.2` cross-pin (`M5×40`) through `08`'s collar locking turret & Az shaft together.
+6. Engage the **tangential `M5 × 45` lock bolt + Nyloc** through `08`'s collar (`10.2 mm` offset, `1.7 mm` clear of the `M12 × 140` bolt, biting `2.3 mm` into the filed groove on the Az steel tube!).
 7. Bolt `04` Universal Flange (`Z = 0`) to Meade **`v3.1 Direct-Hub`** (or `01`/`02`) with **`6× M8×30`**.
 
 ---
@@ -49,16 +50,16 @@
 
 ## 4. Rigid Elevation Box Yoke, Open-Top `608` Saddles & Zero-Play El Shaft Stack
 
-1. Bolt **`09_el_yoke_cheek_left`** & **`10_el_yoke_cheek_right`** onto `08_az_turret_deck` (`8× M6×25`) and bolt **`11_el_yoke_rear_drive_brace`** solidly between them (`4× M6×35`) and down into the turret deck (`4× M5×20`). Check `90.0°` squareness!
-2. Drop the **`2× 608-2RS`** Elevation intermediate bearings straight **DOWN** into `11`'s open-top semicircular saddles (with `Ø8×72` rod, `16T HTD-3M` at `X = 0`, and `07` `96T GT2` **hub facing `-X`** at `X = +31.3` clamped tight onto the D-flat!). Bolt on **`2× 11b_el_bearing_cap_608`** (`4× M4×20`).
+1. Slide **`8× M6` hex nuts** straight into the **outer side-entry pockets** of **`09_el_yoke_cheek_left`** & **`10_el_yoke_cheek_right`**, bolt cheeks onto `08_az_turret_deck` (`8× M6 × 35`), and bolt **`11_el_yoke_rear_drive_brace`** solidly between them (`4× M6 × 35` from outer cheek counterbores + Nylocs) and down into the turret deck (`4× M5 × 25` + Nylocs). Check `90.0°` squareness!
+2. Slide **`4× M4` hex nuts** into the **side-entry slots** of `11`'s pedestals, drop the **`2× 608-2RS`** Elevation intermediate bearings straight **DOWN** into the open-top semicircular saddles (with `Ø8×72` rod, `16T HTD-3M` at `X = 0`, and `07` `96T GT2` **hub facing `-X`** at `X = +31.3` clamped tight onto the D-flat!), and bolt on **`2× 11b_el_bearing_cap_608`** (`4× M4 × 20`).
 3. Mount Elevation `17HS4401`, fit **`240-2GT-6`**, and tension via `±4 mm` Y-slots.
 4. Slide in the Elevation main stack (`X = -117..+117`) from left to right:
    - Press `2× 30205` outer cups into `09` and `10` outer pockets (large cone faces **OUTWARD**).
    - Assemble center group: **`06_bull_pulley_176t_htd3m`** + **`12_el_saddle_cradle`** (`6× M6×75` @ `Ø68` BCD) + **`2× 12b_el_shaft_spacer`** (`31.0 mm` each, `X = ±35.2..±66.2`).
    - Slip **`600-3M-15`** belt over `176T` & `16T` before locking shaft.
    - Slide **`Ø25×3×234` steel tube** through the entire stack, add **`2× 15b_el_preload_sleeve`** (`15.0 mm`, `X = ±83..±98`) + **`2× 15_counterweight_arm_hub`** (`X = ±98..±118`) + `DIN 9021` washers + **`4×` `25 × 12.2 × 1.5 mm` Belleville springs (`2× ()` opposing series per end!)** + **`M12×280–285` Gr 8.8 `DIN 975` rod & Nylocs**.
-5. Tighten `M12` preload until zero rocking play with light smooth drag. **Now tighten `12` (`2× M5`) and `15` (`2× M6`) split pinch clamps and insert all 4 `Ø5.2` cross-pins!**
-6. Mount **`11c_el_belt_tensioner_arm`** on `11`'s `-X` boss (`2× M5×25`) with **`2× 608-2RS` stacked on an `M8×45` bolt** pressing gently inward against the back of the `-Y` `600-3M-15` belt span (`~2–3 mm` thumb deflection)!
+5. Tighten `M12` preload until zero rocking play with light smooth drag. **Now tighten `12` (`2× M5 × 25`) and `15` (`2× M6`) split pinch clamps, file shallow `2.3 mm` grooves, and lock all 4 tangential `M5 × 45` cotter-bolts (+ Nylocs)!**
+6. Drop `2× M5` hex nuts into `11`'s `-X` boss pockets, mount **`11c_el_belt_tensioner_arm`** (`2× M5 × 20` — stops `1.0 mm` clear of NEMA 17 motor!) with **`2× 608-2RS` stacked on an `M8 × 45` bolt** pressing gently inward against the back of the `-Y` `600-3M-15` belt span (`~2–3 mm` thumb deflection)!
 
 ---
 

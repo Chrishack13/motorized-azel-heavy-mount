@@ -385,11 +385,107 @@ def main() -> None:
     if n_pass != n_tot:
         all_ok = False
 
+    # ------------------------------------------------------------------
+    # GATE 6: 3D Fastener-vs-Fastener, M12/Motor & Nut-Pocket Access Audit
+    # ------------------------------------------------------------------
+    print("\n=== GATE 6: 3D FASTENER COLLISIONS, M12/MOTOR CLEARANCE & NUT ACCESS ===")
+    g6_checks: list[tuple[str, float]] = []
+
+    def g6_chk(lbl: str, a: trimesh.Trimesh, b: trimesh.Trimesh, allow: float = 0.05) -> None:
+        v, bb = _vol_inter(a, b)
+        ok = (0.0 <= v <= allow)
+        g6_checks.append((lbl, v if ok else -max(1.0, abs(v))))
+        st = "PASS" if ok else "FAIL"
+        if not ok:
+            print(f"  [FAIL] {lbl:56s} vol={v:8.2f} mm3  bb={bb}")
+        else:
+            print(f"  [PASS] {lbl:56s} vol={v:5.2f} mm3")
+
+    # M12 preload bolt (Az) & threaded rod (El local)
+    m_az_m12 = _shape_to_trimesh(AM._cyl(12.0, P.M12_AZ_BOLT_LEN, z0=12.0))
+    m_el_m12 = _shape_to_trimesh(AM._cyl(12.0, P.M12_EL_ROD_LEN, z0=-P.M12_EL_ROD_LEN * 0.5).rotate(bd.Axis.Y, 90.0))
+
+    # 5x Tangential M5x45 lock bolts
+    m_lock08 = _shape_to_trimesh(AM._cyl(5.0, 45.0, z0=-22.5).rotate(bd.Axis.Y, 90.0).translate((0.0, P.CROSS_PIN_OFFSET, P.TURRET_Z0 - P.TURRET_COLLAR_H * 0.5)))
+    g6_chk("Tangential M5x45 (08) vs Az M12x140 bolt", m_lock08, m_az_m12)
+
+    for side_i, lbl in ((-1, "L"), (1, "R")):
+        xc_lock = side_i * (P.CRADLE_ARM_X0 + P.CRADLE_ARM_T + P.CRADLE_CLAMP_T * 0.5)
+        ml12 = _shape_to_trimesh(AM._cyl(5.0, 45.0, z0=-22.5).rotate(bd.Axis.X, -90.0).translate((xc_lock, 0.0, P.CROSS_PIN_OFFSET)))
+        g6_chk(f"Tangential M5x45 (12-{lbl}) vs El M12x282 rod", ml12, m_el_m12)
+
+    ang_cw = math.radians(P.CW_ARM_ANGLE_DEG)
+    p15_dy, p15_dz = P.CROSS_PIN_OFFSET * math.cos(ang_cw), P.CROSS_PIN_OFFSET * math.sin(ang_cw)
+    for side_i, lbl in ((-1, "L"), (1, "R")):
+        x15 = side_i * (P.CW_HUB_X0 + P.CW_ARM_W * 0.5)
+        ml15 = _shape_to_trimesh(
+            AM._cyl(5.0, 45.0, z0=-22.5).translate((x15, 0.0, 0.0)).rotate(bd.Axis.X, P.CW_ARM_ANGLE_DEG).translate((0.0, p15_dy, p15_dz))
+        )
+        g6_chk(f"Tangential M5x45 (15-{lbl}) vs El M12x282 rod", ml15, m_el_m12)
+
+    # 11c M5x20 idler bolts vs El NEMA 17 motor
+    m_11c_bolts = []
+    for sz in (164.0, 180.0):
+        mb = _shape_to_trimesh(AM._cyl(5.0, 20.0, z0=-41.0).rotate(bd.Axis.Y, 90.0).translate((0.0, -44.0, sz)))
+        m_11c_bolts.append((f"M5x20_11c_z{int(sz)}", mb))
+        g6_chk(f"11c Idler M5x20 (Z={int(sz)}) vs El Motor NEMA 17", mb, M["el_motor_nema17"])
+
+    # Fastener clusters in 08 (6x M6 bull, 4x M5 deck, 8x M6 cheek, lock08)
+    f08_bull = [(f"08_M6bull_{int(a)}", _shape_to_trimesh(AM._cyl(6.0, 40.0, z0=P.TURRET_Z1 - 51.0, x=P.HTD_BOLT_R * math.cos(math.radians(a)), y=P.HTD_BOLT_R * math.sin(math.radians(a))))) for a in P.HTD_BOLT_ANGLES]
+    f08_deck = [(f"08_M5deck_{sx}_{sy}", _shape_to_trimesh(AM._cyl(5.0, 25.0, z0=P.TURRET_Z0 + 8.0, x=sx, y=sy))) for sx, sy in ((-39.0, -44.0), (39.0, -44.0), (-6.0, 50.0), (14.0, 50.0))]
+    f08_cheek = [(f"08_M6cheek_{sx}_{sy}", _shape_to_trimesh(AM._cyl(6.0, 35.0, z0=P.TURRET_Z0 + 6.6, x=sx, y=sy))) for sx in (-P.YOKE_X_CENTER, P.YOKE_X_CENTER) for sy in (-58.0, -20.0, 20.0, 58.0)]
+    for bname, bm in f08_bull:
+        g6_chk(f"Tangential M5x45 (08) vs {bname}", m_lock08, bm)
+    for bname, bm in f08_deck:
+        g6_chk(f"Tangential M5x45 (08) vs {bname}", m_lock08, bm)
+        for bn2, bm2 in f08_cheek:
+            g6_chk(f"{bname} vs {bn2}", bm, bm2)
+        for bn2, bm2 in f08_bull:
+            g6_chk(f"{bname} vs {bn2}", bm, bm2)
+
+    # Fastener clusters in 11 (4x M4 cap, 4x M6 side cheek, 4x M5 deck, 2x M5 idler)
+    f11_m4 = [(f"11_M4cap_{i}", _shape_to_trimesh(AM._cyl(4.0, 20.0, z0=161.0, x=sx_c, y=P.EL_INTER_Y + sy_o))) for i, (sx_c, sy_o) in enumerate(((-20.75, -16.5), (-20.75, 16.5), (42.5, -16.5), (42.5, 16.5)))]
+    f11_m6s = [(f"11_M6side_{side}_{int(sy)}", _shape_to_trimesh(AM._cyl(6.0, 35.0, z0=40.0 if side > 0 else -75.0).rotate(bd.Axis.Y, 90.0).translate((0.0, sy, 155.0)))) for side in (-1, 1) for sy in (-44.0, 54.0)]
+    for n1, b1 in f11_m4:
+        for n2, b2 in f11_m6s + f08_deck + m_11c_bolts:
+            g6_chk(f"{n1} vs {n2}", b1, b2)
+    for n1, b1 in f11_m6s:
+        for n2, b2 in f08_deck + m_11c_bolts:
+            g6_chk(f"{n1} vs {n2}", b1, b2)
+        # 09/10 bottom M6 cheek bolts vs side M6 cheek bolts
+        for n2, b2 in f08_cheek:
+            g6_chk(f"{n1} vs {n2}", b1, b2)
+    for n1, b1 in m_11c_bolts:
+        for n2, b2 in f08_deck:
+            g6_chk(f"{n1} vs {n2}", b1, b2)
+
+    # Captive Nut Insertion Sweeps (zero blocked/sealed pockets!)
+    for sy in (-58.0, -20.0, 20.0, 58.0):
+        # Right cheek outer face is +82.0 (local +12.0), slide M6 nut (10.0x5.0) straight in along -X!
+        s_r = _shape_to_trimesh(bd.Box(15.0, 10.0, 5.0, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN)).translate((P.YOKE_X_CENTER - 3.5, sy, 141.3)))
+        s_l = _shape_to_trimesh(bd.Box(15.0, 10.0, 5.0, align=(bd.Align.MAX, bd.Align.CENTER, bd.Align.MIN)).translate((-P.YOKE_X_CENTER + 3.5, sy, 141.3)))
+        g6_chk(f"Nut sweep M6 -> 10 Right Cheek (Y={int(sy)})", s_r, m10)
+        g6_chk(f"Nut sweep M6 -> 09 Left Cheek (Y={int(sy)})", s_l, m09)
+    for sx_c, sy_o in ((-20.75, -16.5), (-20.75, 16.5), (42.5, -16.5), (42.5, 16.5)):
+        by_c = P.EL_INTER_Y + sy_o
+        y0_sw = (P.EL_INTER_Y - 25.0) if sy_o < 0 else by_c
+        ylen_sw = (by_c - y0_sw) if sy_o < 0 else ((P.EL_INTER_Y + 25.0) - by_c)
+        sw = _shape_to_trimesh(bd.Box(7.0, ylen_sw, 3.6, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MIN)).translate((sx_c, y0_sw, 160.8)))
+        g6_chk(f"Nut sweep M4 -> 11 Pedestal ({sx_c:.1f},{by_c:.1f})", sw, m11)
+    for sz in (164.0, 180.0):
+        sw5 = _shape_to_trimesh(AM._cyl(8.0, 6.0, z0=-26.0).rotate(bd.Axis.Y, 90.0).translate((0.0, -44.0, sz)))
+        g6_chk(f"Nut sweep M5 -> 11 Idler Boss (Z={int(sz)})", sw5, m11)
+
+    g6_pass = sum(1 for _, v in g6_checks if v >= 0.0)
+    g6_tot = len(g6_checks)
+    if g6_pass != g6_tot:
+        all_ok = False
+
     # Render Dashboard PNG
     _render_dashboard(mat, row_names, els, checks, g1_fail, g2_fail, g3_fail)
 
     print("\n=========================================================================")
-    print(f"  FINAL VERDICT: G1_fail={g1_fail}  G2_warn={g2_fail}  G3_fail={g3_fail}  G4={n_pass}/{n_tot}")
+    print(f"  FINAL VERDICT: G1_fail={g1_fail}  G2_warn={g2_fail}  G3_fail={g3_fail}  G4={n_pass}/{n_tot}  G6={g6_pass}/{g6_tot}")
     print(f"  STATUS: {'ALL GATES PASSED!' if all_ok else 'ISSUES FOUND — SEE ABOVE'}")
     print("=========================================================================")
     sys.exit(0 if all_ok else 1)

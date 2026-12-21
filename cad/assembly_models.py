@@ -259,7 +259,7 @@ def el_drive_hardware_steel() -> bd.Compound:
     for ang in P.HTD_BOLT_ANGLES:
         rad = math.radians(ang)
         bx, by = P.HTD_BOLT_R * math.cos(rad), P.HTD_BOLT_R * math.sin(rad)
-        shapes.append(hex_bolt(6.0, 36.0).translate((bx, by, P.TURRET_Z1 - 6.5)))
+        shapes.append(hex_bolt(6.0, 40.0).translate((bx, by, P.TURRET_Z1 - 11.0)))
     return _compound(shapes)
 
 
@@ -579,9 +579,14 @@ def build_named_assembly_step(az_deg: float = -28.0, el_deg: float = 32.0) -> bd
         rad = math.radians(ang)
         bx, by = P.HTD_BOLT_R * math.cos(rad), P.HTD_BOLT_R * math.sin(rad)
         sub_03 += _named_part(
-            tf_az(hex_bolt(6.0, 36.0).translate((bx, by, P.TURRET_Z1 - 6.5))),
+            tf_az(hex_bolt(6.0, 40.0).translate((bx, by, P.TURRET_Z1 - 11.0))),
             f"M6x40_Az_Bull_Pulley_Bolt_{idx}", c_bolt,
         )
+    # Tangential M5x45 lock bolt clamping 08 turret collar to Ø25x3 Az tube (1.7 mm clear of M12!)
+    sub_03 += _named_part(
+        tf_az(_cyl(5.0, 45.0, z0=-22.5).rotate(bd.Axis.Y, 90.0).translate((0.0, P.CROSS_PIN_OFFSET, P.TURRET_Z0 - P.TURRET_COLLAR_H * 0.5))),
+        "M5x45_Tangential_Lock_Bolt_08_Az", c_spring,
+    )
 
     # 4. Elevation Drive & Bearings (rotates by Az)
     eiy, eiz = P.EL_INTER_Y, P.EL_INTER_Z
@@ -676,6 +681,24 @@ def build_named_assembly_step(az_deg: float = -28.0, el_deg: float = 32.0) -> bd
         tf_el(_cyl(12.0, P.M12_EL_ROD_LEN, z0=-P.M12_EL_ROD_LEN * 0.5).rotate(bd.Axis.Y, 90.0)),
         "M12x282_Gr8.8_Threaded_Rod_DIN975_El", c_bolt,
     )
+    # Tangential M5x45 lock bolts on 12 El saddle cradle (clear M12 by 1.7 mm, bite 2.3 mm into Ø25x3 tube!)
+    for side_i, side_lbl in ((-1, "Left"), (1, "Right")):
+        xc_lock = side_i * (P.CRADLE_ARM_X0 + P.CRADLE_ARM_T + P.CRADLE_CLAMP_T * 0.5)
+        sub_05 += _named_part(
+            tf_el(_cyl(5.0, 45.0, z0=-22.5).rotate(bd.Axis.X, -90.0).translate((xc_lock, 0.0, P.CROSS_PIN_OFFSET))),
+            f"M5x45_Tangential_Lock_Bolt_12_{side_lbl}", c_spring,
+        )
+    pin15_dy = P.CROSS_PIN_OFFSET * math.cos(ang)
+    pin15_dz = P.CROSS_PIN_OFFSET * math.sin(ang)
+    for side_i, side_lbl in ((-1, "Left"), (1, "Right")):
+        x15_mid = side_i * (P.CW_HUB_X0 + P.CW_ARM_W * 0.5)
+        p15_bolt = (
+            _cyl(5.0, 45.0, z0=-22.5)
+            .translate((x15_mid, 0.0, 0.0))
+            .rotate(bd.Axis.X, P.CW_ARM_ANGLE_DEG)
+            .translate((0.0, pin15_dy, pin15_dz))
+        )
+        sub_05 += _named_part(tf_el(p15_bolt), f"M5x45_Tangential_Lock_Bolt_15_{side_lbl}", c_spring)
     for side_i, side_lbl in ((-1, "Left"), (1, "Right")):
         sub_05 += _named_part(
             tf_el(PP.p15b_el_preload_sleeve_local(side=side_i)),

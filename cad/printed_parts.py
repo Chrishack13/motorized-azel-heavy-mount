@@ -310,13 +310,13 @@ def p04_az_base_housing_assembled() -> bd.Part:
     # 3. Top counterbore Ø68.0 x 2.25 mm (Z = 72.75..75.0) for 04a retainer ring
     cuts = cuts + _cyl(P.AZ_CAP_CBORE_D, P.AZ_TOP_RING_H + 0.4, z0=P.AZ_TOP_RING_Z0)
 
-    # 4. 4x M4 axial retainer holes bottom (Z=4..16) & top (Z=60..72.75) @ R=30.5 mm
+    # 4. 4x M4 axial retainer holes bottom (Z=4..19.3) & top (Z=56.75..72.75) @ R=30.5 mm
     for ang in P.AZ_RETAINER_ANGLES:
         rad = math.radians(ang)
         mx = P.AZ_RETAINER_BCD_R * math.cos(rad)
         my = P.AZ_RETAINER_BCD_R * math.sin(rad)
-        cuts = cuts + _cyl(3.5, 13.0, z0=P.AZ_BOT_CAP_FLANGE_H - 0.2, x=mx, y=my)
-        cuts = cuts + _cyl(3.5, 13.5, z0=P.AZ_TOP_RING_Z0 - 13.0, x=mx, y=my)
+        cuts = cuts + _cyl(3.5, 15.5, z0=P.AZ_BOT_CAP_FLANGE_H - 0.2, x=mx, y=my)
+        cuts = cuts + _cyl(3.5, 16.5, z0=P.AZ_TOP_RING_Z0 - 16.0, x=mx, y=my)
 
     # 5. 6x M8 universal mounting bolt holes + top spotfaces
     for ang in P.UNIV_BOLT_ANGLES:
@@ -435,8 +435,8 @@ def p05_az_drive_pod_assembled() -> bd.Part:
     ix, iy = P.AZ_INTER_X, P.AZ_INTER_Y  # (0.0, -133.8)
     mx, my = P.AZ_MOTOR_X, P.AZ_MOTOR_Y  # (+58.35, -133.8)
 
-    # 1. Flat sliding flange on 04 shelf (X=-44..+44, Y=-102..-70, Z=14..24)
-    flange = bd.Box(88.0, 32.0, 10.0, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MIN)).translate((0.0, -102.0, z0))
+    # 1. Flat sliding flange on 04 shelf (X=-44..+44, Y=-102..-70, Z=14..26 matching base_plate!)
+    flange = bd.Box(88.0, 32.0, 12.0, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MIN)).translate((0.0, -102.0, z0))
 
     # 2. Stiff unified base plate (Z=14..26) flush to flange, inter boss, pillars & motor bay
     with bd.BuildSketch(bd.Plane.XY.offset(z0)) as sk_base:
@@ -534,9 +534,9 @@ def p05_az_drive_pod_assembled() -> bd.Part:
     # 7. Swept clearance for 16T HTD-3M pinion (Z = 71..96, OD 26)
     add_cut(_cyl(26.0, 25.0, z0=71.0, x=ix, y=iy))
 
-    # 8. 4x M4 axial pilot bores on top of dual pillars (for 05b top cap!)
+    # 8. 4x M4 axial pilot bores on top of dual pillars (for 05b top cap — fits M4x16 or M4x20!)
     for px, py in ((-40.25, iy - 6.0), (-40.25, iy + 6.0), (-8.5, -173.75), (8.5, -173.75)):
-        add_cut(_cyl(3.5, 14.0, z0=z_cap - 13.5, x=px, y=py))
+        add_cut(_cyl(3.5, 18.5, z0=z_cap - 18.0, x=px, y=py))
 
     return _clean_part(body - cuts)
 
@@ -616,17 +616,25 @@ def p08_az_turret_deck_assembled() -> bd.Part:
     cuts = _cyl(P.SHAFT_BORE_SNUG, th + ch + 4.0, z0=tz0 - ch - 2.0)
     cuts = cuts + _cyl(44.0, 7.2, z0=tz0 + th - 7.0)
 
-    # Radial Ø5.2 mm cross-pin bore at Z = 103.0 through collar locking Az steel tube!
+    # Tangential Ø5.2 mm M5x45 lock-bolt bore at (Y = +10.2, Z = 103.0) through collar:
+    # Clears M12 preload bolt (R=6.0) by 1.7 mm & bites 2.3 mm into Ø25x3 steel tube wall!
     cuts = cuts + _cyl(P.CROSS_PIN_D, P.TURRET_COLLAR_D + 6.0, z0=-(P.TURRET_COLLAR_D * 0.5 + 3.0)).rotate(
         bd.Axis.Y, 90.0
-    ).translate((0.0, 0.0, tz0 - ch * 0.5))
+    ).translate((0.0, P.CROSS_PIN_OFFSET, tz0 - ch * 0.5))
+    # Flat vertical wrench relief cutouts on both ±X ends (38.0 mm bolt span -> M5x45 + Nyloc!).
+    # Opens straight UP when 08 prints upside-down on Z=128 -> 0.00% overhang!
+    for sx_end in (-1.0, 1.0):
+        x_start = 19.0 if sx_end > 0 else -46.0
+        cuts = cuts + bd.Box(27.0, 10.0, ch + 0.6, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN)).translate(
+            (x_start, P.CROSS_PIN_OFFSET, tz0 - ch - 0.5)
+        )
 
-    # 6x M6 torque bolts @ Ø68.0 mm BCD (bolts down into 06 Az bull pulley)
+    # 6x M6 torque bolts @ Ø68.0 mm BCD (deep 11.0 mm counterbore so M6x40 engages 06 captive nuts!)
     for ang in P.HTD_BOLT_ANGLES:
         rad = math.radians(ang)
         bx, by = P.HTD_BOLT_R * math.cos(rad), P.HTD_BOLT_R * math.sin(rad)
         cuts = cuts + _cyl(P.HTD_BOLT_D, th + ch + 4.0, z0=tz0 - ch - 2.0, x=bx, y=by)
-        cuts = cuts + _cyl(11.2, 7.2, z0=tz0 + th - 6.5, x=bx, y=by)
+        cuts = cuts + _cyl(11.2, 11.5, z0=tz0 + th - 11.0, x=bx, y=by)
 
     # 8x M6 mounting holes for twin yoke cheeks (X=±70, Y=-58,-20,20,58)
     for sx in (-P.YOKE_X_CENTER, P.YOKE_X_CENTER):
@@ -635,10 +643,10 @@ def p08_az_turret_deck_assembled() -> bd.Part:
             cuts = cuts + _cyl(11.4, 6.7, z0=tz0 - 0.1, x=sx, y=sy)
 
     # 4x M5 FIXED mounting holes for rigid under-axis El drive cradle (11)
-    for sx in (-42.0, 42.0):
-        for sy in (-44.0, 44.0):
-            cuts = cuts + _cyl(5.4, th + 4.0, z0=tz0 - 2.0, x=sx, y=sy)
-            cuts = cuts + _cyl(9.6, 5.5, z0=tz0 - 0.1, x=sx, y=sy)
+    # Clear of 96T/608 pedestals; 8.0 mm counterbore lets M5x25 engage full M5 Nyloc on 11!
+    for sx, sy in ((-39.0, -44.0), (39.0, -44.0), (-6.0, 50.0), (14.0, 50.0)):
+        cuts = cuts + _cyl(5.4, th + 4.0, z0=tz0 - 2.0, x=sx, y=sy)
+        cuts = cuts + _cyl(9.6, 8.1, z0=tz0 - 0.1, x=sx, y=sy)
 
     # Rear cable pass-through slot
     cuts = cuts + _rrect_solid(32.0, 14.0, th + 4.0, r=5.0, z0=tz0 - 2.0).translate((0.0, -64.0, 0.0))
@@ -701,13 +709,21 @@ def _yoke_cheek_common(is_right: bool = False) -> bd.Part:
         bd.Polygon((-44.0, 166.0), (-6.0, 166.0), (-16.0, 252.0), align=None)
     cuts = cuts + bd.extrude(sk_w.sketch, amount=yt + 2.0)
 
-    # 4x M6 bottom mounting holes into turret deck
+    # 4x M6 bottom mounting holes into turret deck + outer side-entry captive M6 hex nut slots!
+    # Outer cheek face points UP on print bed -> 0.00% overhang! M6x35 bolts engage Z=141..146.6!
     for sy in (-58.0, -20.0, 20.0, 58.0):
-        cuts = cuts + _cyl(6.4, 24.0, z0=P.YOKE_Z0 - 1.0, x=0.0, y=sy)
+        cuts = cuts + _cyl(6.4, 26.0, z0=P.YOKE_Z0 - 1.0, x=0.0, y=sy)
+        x_slot_0 = -4.0 if is_right else -12.5
+        cuts = cuts + bd.Box(16.5, 10.3, 5.6, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN)).translate(
+            (x_slot_0, sy, 141.0)
+        )
+        cuts = cuts + _hex_prism(10.3, 5.6, z0=141.0).translate((0.0, sy, 0.0))
 
-    # 4x M6 FIXED mounting holes for rigid under-axis El drive cradle (11) (NO sloppy slots!)
-    for sy in (-44.0, 44.0):
-        cuts = cuts + _cyl(6.4, yt + 4.0, z0=-yt * 0.5 - 2.0).rotate(bd.Axis.Y, 90.0).translate((0.0, sy, 152.0))
+    # 4x M6 FIXED mounting holes for rigid under-axis El drive cradle (11) + 7 mm outer SHCS counterbores!
+    for sy in (-44.0, 54.0):
+        cuts = cuts + _cyl(6.4, yt + 4.0, z0=-yt * 0.5 - 2.0).rotate(bd.Axis.Y, 90.0).translate((0.0, sy, 155.0))
+        cb_x0 = (yt * 0.5 - 7.0) if is_right else (-yt * 0.5 - 0.2)
+        cuts = cuts + _cyl(11.2, 7.2, z0=cb_x0).rotate(bd.Axis.Y, 90.0).translate((0.0, sy, 155.0))
 
     if is_right:
         for sz in (P.EL_Z - 9.0, P.EL_Z + 9.0):
@@ -746,10 +762,10 @@ def p11_el_rear_brace_assembled() -> bd.Part:
     my, mz = P.EL_MOTOR_Y, P.EL_MOTOR_Z  # (-30.35, 169.0)
     plate_x = 20.0
 
-    # Side rails bolted straight to inner yoke cheeks
-    body = bd.Box(12.0, 114.0, 34.0, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.MIN)).translate(
+    # Side rails bolted straight to inner yoke cheeks (extended rearward to Y=+62 for M6 @ Y=+54!)
+    body = bd.Box(12.0, 118.0, 34.0, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.MIN)).translate(
         (-x_in, -56.0, P.YOKE_Z0)
-    ) + bd.Box(12.0, 114.0, 34.0, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.MIN)).translate(
+    ) + bd.Box(12.0, 118.0, 34.0, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.MIN)).translate(
         (x_in - 12.0, -56.0, P.YOKE_Z0)
     )
 
@@ -757,21 +773,21 @@ def p11_el_rear_brace_assembled() -> bd.Part:
     body = body + bd.Box(2.0 * x_in, 24.0, 6.0, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MIN)).translate(
         (0.0, -56.0, P.YOKE_Z0)
     )
-    body = body + bd.Box(2.0 * x_in, 24.0, 6.0, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MIN)).translate(
+    body = body + bd.Box(2.0 * x_in, 28.0, 6.0, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MIN)).translate(
         (0.0, 34.0, P.YOKE_Z0)
     )
 
-    # Left open-top 608-2RS pillow-block pedestal (X = -26.5..-15.0 -> thick >=1.8 mm walls around M4 hex!)
-    body = body + bd.Box(11.5, 44.0, iz - P.YOKE_Z0, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN)).translate(
+    # Left open-top 608-2RS pillow-block pedestal (Y=6.8..49.2 -> 4.8 mm clear of rear M6 @ Y=+54, 0.7 mm rim outside M4 cbore!)
+    body = body + bd.Box(11.5, 42.4, iz - P.YOKE_Z0, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN)).translate(
         (-26.5, iy, P.YOKE_Z0)
     )
-    # Left tie web connecting pillow block into -X side rail (X = -58..-24, Z = 128..154)
-    body = body + bd.Box(36.0, 20.0, 28.0, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN)).translate(
+    # Left tie web connecting pillow block into -X side rail (X = -58..-24, Y = 20..36, Z = 128..154)
+    body = body + bd.Box(36.0, 16.0, 28.0, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN)).translate(
         (-x_in, iy, P.YOKE_Z0)
     )
 
-    # Right open-top 608-2RS pillow-block pedestal (X = +38..+58, Y = iy-22..iy+22, Z = 128..169!)
-    body = body + bd.Box(20.0, 44.0, iz - P.YOKE_Z0, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN)).translate(
+    # Right open-top 608-2RS pillow-block pedestal (X = +38..+58, Y = 6.8..49.2, Z = 128..169!)
+    body = body + bd.Box(20.0, 42.4, iz - P.YOKE_Z0, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN)).translate(
         (38.0, iy, P.YOKE_Z0)
     )
 
@@ -785,9 +801,9 @@ def p11_el_rear_brace_assembled() -> bd.Part:
     )
 
     # Mounting boss for 11c Stage-2 smooth idler tensioner on -X front rail
-    # Sits at X = -32..-20, Y = -56..-26, Z = 128..188 (completely clear of motor X=-20..+20!)
+    # Shifted to X = -34..-22 (2.0 mm air gap ahead of NEMA 17 motor back X=-20.0!)
     body = body + bd.Box(12.0, 30.0, 60.0, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.MIN)).translate(
-        (-32.0, -56.0, P.YOKE_Z0)
+        (-34.0, -56.0, P.YOKE_Z0)
     )
 
     # --- CUTS ---
@@ -798,10 +814,17 @@ def p11_el_rear_brace_assembled() -> bd.Part:
     cuts = cuts + _cyl(12.0, 12.0, z0=-25.5).rotate(bd.Axis.Y, 90.0).translate((0.0, iy, iz))
     cuts = cuts + _cyl(12.0, 23.0, z0=36.5).rotate(bd.Axis.Y, 90.0).translate((0.0, iy, iz))
 
-    # 2. 4x M4 vertical cap bolts + captive hex nut pockets (rotated 30° so 7.3 mm flats span X!)
+    # 2. 4x M4 vertical cap bolts + SIDE-ENTRY captive M4 hex nut slots (Z=160.5..164.7)!
     for sx_c, sy_off in ((-20.75, -16.5), (-20.75, 16.5), (42.5, -16.5), (42.5, 16.5)):
-        cuts = cuts + _cyl(4.4, 24.0, z0=iz - 22.0, x=sx_c, y=iy + sy_off)
-        cuts = cuts + _hex_prism(7.3, 4.0, z0=iz - 14.0, rot_deg=30.0).translate((sx_c, iy + sy_off, 0.0))
+        by_c = iy + sy_off
+        cuts = cuts + _cyl(4.4, 24.0, z0=iz - 22.0, x=sx_c, y=by_c)
+        # Slide hex nut straight in from -Y (front) or +Y (rear) outer face!
+        slot_y0 = (iy - 22.0) if sy_off < 0 else by_c
+        slot_len = (by_c - slot_y0) if sy_off < 0 else ((iy + 22.0) - by_c)
+        cuts = cuts + bd.Box(7.3, slot_len + 0.2, 4.2, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MIN)).translate(
+            (sx_c, slot_y0, 160.5)
+        )
+        cuts = cuts + _hex_prism(7.3, 4.2, z0=160.5, rot_deg=30.0).translate((sx_c, by_c, 0.0))
 
     # 3. Clear swept corridor for 96T GT2 pulley (X = 25.0..38.0, R = 34.0) -> note pedestal starts at +38.0!
     cuts = cuts + _cyl(68.0, 13.0, z0=25.0).rotate(bd.Axis.Y, 90.0).translate((0.0, iy, iz))
@@ -821,18 +844,18 @@ def p11_el_rear_brace_assembled() -> bd.Part:
                 (plate_x - 1.0, my + sy, mz + sz)
             )
 
-    # 6. 4x M6 side holes matching fixed yoke cheek holes (Y = ±44, Z = 152)
-    for sy in (-44.0, 44.0):
-        cuts = cuts + _cyl(6.4, 2.0 * x_in + 4.0, z0=-x_in - 2.0).rotate(bd.Axis.Y, 90.0).translate((0.0, sy, 152.0))
+    # 6. 4x M6 side holes matching fixed yoke cheek holes (Y = -44, +54, Z = 155)
+    for sy in (-44.0, 54.0):
+        cuts = cuts + _cyl(6.4, 2.0 * x_in + 4.0, z0=-x_in - 2.0).rotate(bd.Axis.Y, 90.0).translate((0.0, sy, 155.0))
 
-    # 7. 4x M5 bottom holes into turret deck (X = ±42, Y = ±44)
-    for sx in (-42.0, 42.0):
-        for sy in (-44.0, 44.0):
-            cuts = cuts + _cyl(5.4, 16.0, z0=P.YOKE_Z0 - 1.0, x=sx, y=sy)
+    # 7. 4x M5 bottom holes into turret deck (aligned with 08, opening cleanly above Z=134!)
+    for sx, sy in ((-39.0, -44.0), (39.0, -44.0), (-6.0, 50.0), (14.0, 50.0)):
+        cuts = cuts + _cyl(5.4, 12.0, z0=P.YOKE_Z0 - 1.0, x=sx, y=sy)
 
-    # 8. 2x M5 mounting holes for 11c idler tensioner arm on -X boss (Y = -44, Z = [164, 180])
+    # 8. 2x M5 mounting holes + recessed captive hex nut pockets (X=-26.5..-21.8, opening +X)
     for sz in (164.0, 180.0):
-        cuts = cuts + _cyl(5.4, 20.0, z0=-36.0).rotate(bd.Axis.Y, 90.0).translate((0.0, -44.0, sz))
+        cuts = cuts + _cyl(5.4, 20.0, z0=-38.0).rotate(bd.Axis.Y, 90.0).translate((0.0, -44.0, sz))
+        cuts = cuts + _hex_prism(8.3, 4.7, z0=-26.5, rot_deg=30.0).rotate(bd.Axis.Y, 90.0).translate((0.0, -44.0, sz))
 
     return _clean_part(body - cuts)
 
@@ -846,7 +869,7 @@ def p11_el_rear_brace_print() -> bd.Part:
 # ============================================================================
 def _p11b_cap_at(x0: float, x_len: float) -> bd.Part:
     iy, iz = P.EL_INTER_Y, P.EL_INTER_Z
-    cap = bd.Box(x_len, 44.0, 16.0, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN)).translate((x0, iy, iz))
+    cap = bd.Box(x_len, 42.4, 16.0, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN)).translate((x0, iy, iz))
     # Bearing upper saddle cutout (X shifted cleanly inside cap)
     brg_x0 = P.EL_BRG_L_X0 - 0.5 if x0 < 0 else P.EL_BRG_R_X0 - 0.5
     cuts = _cyl(P.B608_BORE, 8.0, z0=brg_x0).rotate(bd.Axis.Y, 90.0).translate((0.0, iy, iz))
@@ -875,9 +898,8 @@ def p11b_el_bearing_cap_608_print() -> bd.Part:
 # ============================================================================
 def p11c_el_belt_tensioner_arm_assembled() -> bd.Part:
     iy, iz = EL_IDLER_POS_Y, EL_IDLER_POS_Z
-    # Vertical mounting plate X = -20..-14 (Wait: boss outer face is X=-20? Wait: boss spans X=-32..-20!)
-    # Mount arm on OUTER (-X) face X = -39..-32 -> clean 100% outside motor body (X=-20..+20)!
-    arm_x0 = -39.0
+    # Mount arm on OUTER (-X) face X = -41..-34 (flush against shifted 11 boss X=-34..-22!)
+    arm_x0 = -41.0
     arm_t = 7.0
     with bd.BuildSketch(bd.Plane.YZ.offset(arm_x0)) as sk:
         with bd.Locations((-44.0, 172.0)):
@@ -888,8 +910,8 @@ def p11c_el_belt_tensioner_arm_assembled() -> bd.Part:
     arm = bd.extrude(sk.sketch, amount=arm_t)
 
     # Offset bridge extending inward along +X above motor top (Z >= 194, motor top Z=190!)
-    # X = -39..-7.5, centered at (iy, iz)
-    stub = _cyl(15.0, 31.5, z0=arm_x0).rotate(bd.Axis.Y, 90.0).translate((0.0, iy, iz))
+    # X = -41..-7.5, centered at (iy, iz)
+    stub = _cyl(15.0, 33.5, z0=arm_x0).rotate(bd.Axis.Y, 90.0).translate((0.0, iy, iz))
     body = arm + stub
 
     # 2x M5 vertical slotted adjustment holes (±4 mm in Y/Z)
@@ -969,8 +991,12 @@ def p12_el_saddle_cradle_local() -> bd.Part:
         # Tangential M5 pinch bolt along Y @ (X=xc_mid, Z=-26.0) + captive M5 hex pocket
         cuts = cuts + _cyl(5.4, 28.0, z0=-14.0).rotate(bd.Axis.X, -90.0).translate((xc_mid, 0.0, -26.0))
         cuts = cuts + _hex_prism(8.3, 4.5, z0=0.0).rotate(bd.Axis.X, -90.0).translate((xc_mid, 7.0, -26.0))
-        # Radial Ø5.2 mm cross-pin bore straight through Ø25x3 steel tube along Y!
-        cuts = cuts + _cyl(P.CROSS_PIN_D, 50.0, z0=-25.0).rotate(bd.Axis.X, -90.0).translate((xc_mid, 0.0, 0.0))
+        # Tangential Ø5.2 mm M5x45 lock-bolt bore @ Z=+10.2 mm (clears M12 R=6.0 by 1.7 mm, bites 2.3 mm into Ø25x3 tube!)
+        cuts = cuts + _cyl(P.CROSS_PIN_D, 50.0, z0=-25.0).rotate(bd.Axis.X, -90.0).translate((xc_mid, 0.0, P.CROSS_PIN_OFFSET))
+        # Flat wrench spotfaces starting at Y = ±17.0 (34.0 mm bolt span -> M5x45 + Nyloc!)
+        for sy_s in (-1.0, 1.0):
+            y_s0 = 17.0 if sy_s > 0 else -25.0
+            cuts = cuts + _cyl(10.5, 8.0, z0=y_s0).rotate(bd.Axis.X, -90.0).translate((xc_mid, 0.0, P.CROSS_PIN_OFFSET))
 
     # 5. 80x80 mm M6 Universal Payload Grid + mid-edge M6 holes + bottom hex nut pockets
     for gx in (-P.DECK_GRID * 0.5, P.DECK_GRID * 0.5):
@@ -1158,9 +1184,18 @@ def p15_counterweight_arm_hub_local(side: int = 1) -> bd.Part:
     nut_m6 = _hex_prism(10.3, 5.5, z0=10.0).translate((w * 0.5, 22.5, 0.0))
     cuts = cuts + nut_m6.rotate(bd.Axis.X, ang + 180.0)
 
-    # 4. Radial Ø5.2 mm steel cross-pin bore locking hub rigidly to Ø25x3 El steel tube!
-    pin = _cyl(P.CROSS_PIN_D, 52.0, z0=-26.0).translate((w * 0.5, 0.0, 0.0))
-    cuts = cuts + pin.rotate(bd.Axis.X, ang + 90.0)
+    # 4. Tangential Ø5.2 mm M5x45 lock-bolt bore shifted 10.2 mm along arm (-135°)!
+    #    rotate(X, ang) maps +Z -> (-sin(ang), cos(ang)), which is EXACTLY perpendicular to arm!
+    #    Clears M12 rod (R=6.0) by 1.7 mm & bites 2.3 mm into Ø25x3 steel tube wall!
+    pin_dy = P.CROSS_PIN_OFFSET * math.cos(rad)
+    pin_dz = P.CROSS_PIN_OFFSET * math.sin(rad)
+    pin = _cyl(P.CROSS_PIN_D, 52.0, z0=-26.0).translate((w * 0.5, 0.0, 0.0)).rotate(bd.Axis.X, ang)
+    cuts = cuts + pin.translate((0.0, pin_dy, pin_dz))
+    # Flat wrench spotfaces at ±17.5 mm along pin axis (35.0 mm bolt span -> M5x45 + Nyloc!)
+    for s_dir in (-1.0, 1.0):
+        z_sf = 17.5 if s_dir > 0 else -26.5
+        sf = _cyl(10.5, 9.0, z0=z_sf).translate((w * 0.5, 0.0, 0.0)).rotate(bd.Axis.X, ang)
+        cuts = cuts + sf.translate((0.0, pin_dy, pin_dz))
 
     # 5. M12 through-bore + inner captive M12 hex nut pocket (19.4 mm AF) at arm tip
     cuts = cuts + _cyl(12.5, w + 26.0, z0=-2.0).rotate(bd.Axis.Y, 90.0).translate((0.0, tip_y, tip_z))
