@@ -499,7 +499,7 @@ def build_drivetrain_blueprint() -> None:
     d.rectangle([cx - r_od, yz(118), cx - r_id, yz(14)], fill=STEEL, outline=TEXT, width=1)
     d.rectangle([cx + r_id, yz(118), cx + r_od, yz(14)], fill=STEEL, outline=TEXT, width=1)
 
-    # M12x135 Grade 8.8 Preload Bolt (center)
+    # M12x140 Grade 8.8 Preload Bolt (center)
     d.rectangle([cx - 9, yz(122), cx + 9, yz(5)], fill=BRASS, outline=TEXT, width=1)
     # Bolt head on top (Z=122..130)
     d.rectangle([cx - 17, yz(131), cx + 17, yz(122)], fill=BRASS, outline=TEXT, width=2)
@@ -531,7 +531,7 @@ def build_drivetrain_blueprint() -> None:
     d.line([(cx, yz(136)), (cx, yz(-4))], fill=(100, 115, 135), width=1)
     d.text((cx - 14, yz(143)), "AXIS", fill=MUTED, font=mono(10, True))
 
-    leader((cx + 17, yz(126)), (1062, yz(126)), "M12x135 Gr 8.8", BRASS, False)
+    leader((cx + 17, yz(126)), (1062, yz(126)), "M12x140 Gr 8.8", BRASS, False)
     leader((cx + 72, yz(115)), (1062, yz(110)), "6x M6 @ Ø68 BCD", BRASS, False)
     leader((cx + 155, yz(95)), (1062, yz(92)), "176T HTD-3M", CYAN, False)
     leader((cx + hw_cup, yz(70)), (1062, yz(70)), "30205 Upper", GREEN, False)
@@ -649,7 +649,7 @@ def build_drivetrain_blueprint() -> None:
         "Main Bearing Spec (x4)",
         [
             "Type: 30205 Tapered Roller (x4)",
-            "Dim : 25 x 52 x 16.25 mm (C=13)",
+            "Dim : 25 x 52 x 16.25 mm (C=12)",
             "Load: Cr=31.9 kN, C0r=32.5 kN",
             "Cfg : O-Arrangement (twin axes)",
         ],

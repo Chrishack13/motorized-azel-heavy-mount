@@ -3,7 +3,7 @@
 [![Interactive 3D Simulator](https://img.shields.io/badge/3D%20Simulator-Live%20GitHub%20Pages-38bdf8?style=for-the-badge&logo=three.js&logoColor=white)](https://chrishack13.github.io/motorized-azel-heavy-mount/)
 [![Build123d B-Rep](https://img.shields.io/badge/CAD-Build123d%20%2B%20OpenCASCADE-0ea5e9?style=for-the-badge)](cad/printed_parts.py)
 [![3D Printable](https://img.shields.io/badge/3D%20Print-26%20STEP%20%2B%20STL%20PETG-22c55e?style=for-the-badge)](stl/printed_parts)
-[![Zero-Clash Verified](https://img.shields.io/badge/Verified-678%2F678%20%3D%200.00%20mm%C2%B3-10b981?style=for-the-badge)](media/diagrams/structural_collision_verification.png)
+[![Zero-Clash Verified](https://img.shields.io/badge/Verified-683%2F683%20%3D%200.00%20mm%C2%B3-10b981?style=for-the-badge)](media/diagrams/structural_collision_verification.png)
 [![Firmware](https://img.shields.io/badge/Firmware-ESP32--S3%20%7C%20TMC2209%20%7C%20AS5600-a855f7?style=for-the-badge)](firmware)
 [![Upstream Tripod](https://img.shields.io/badge/Meade%20Tripod-v3.1%20Direct--Hub-f97316?style=for-the-badge)](https://github.com/Chrishack13/meade-infinity70-modular-mount)
 [![License: MIT](https://img.shields.io/badge/License-MIT-94a3b8?style=for-the-badge)](LICENSE)
@@ -29,7 +29,7 @@ A full B-Rep geometry, bore-slice, manifold collision, and printability audit of
 | **Elevation cradle (`12`) & bull pulley (`06`) floated loose** with `42.55 mm` empty gaps on `Ø25` shaft | Integrated **split `M5` pinch-clamp bosses + `Ø5.2 mm` steel cross-pins** + `12b` centering spacers + `15` split `M6` clamps + `15b` preload sleeves tie the entire El stack into one zero-play unit |
 | **Stage-1 `07` `96T` slipped on smooth `Ø8` rod** (3× M3 holes missed `Ø22` pinion flange) | **Split `M4` pinch-clamp hub + `Ø8.06` D-flat bore (`7.20 mm` chord) + backup `M3` set screw** bearing directly on the ground shaft flat |
 | **`05_az_drive_pod` single-sided cantilever twisted** under `150–300 N` HTD-3M tension | **Dual rigid vertical pillars (`-X` and `-Y`)** directly opposing belt pull, bridged by bolted **`05b` top bearing cap** |
-| **PETG cold-flow creep relaxed `M12` bearing preload** | **`4× DIN 2093 M12` Belleville disc spring washers** (2× Az top recess in `08` + 2× El ends) maintain automatic constant zero-play preload |
+| **PETG cold-flow creep relaxed `M12` bearing preload** | **`8×` `DIN 2093` `25 × 12.2 × 1.5 mm` Belleville disc springs** (`4× ()()` opposing series per axis; buy `10 pcs` pack) maintain automatic constant zero-play preload (`M12×140` Az, `M12×280–285` El) |
 | **Polygonal OpenSCAD bores shrank bearing seats & flattened teeth** | **Exact OpenCASCADE B-Rep `.STEP` exports** (`step/printed_parts/*.step`) + high-density `0.05 mm` `.STL`s for true `G2/G3` arc slicing |
 
 ---
@@ -107,8 +107,8 @@ Every part in [`step/printed_parts/`](step/printed_parts) and [`stl/printed_part
 | `02` | `02_base_adapter_heavy_pier` | 1 | Heavy pier / surveyor tripod (`1.0 m` dish rated) |
 | `03` | `03_mast_clamp_50mm_collar` | 2 | Split clamp for `Ø48–50 mm` steel mast (chamfered ribs + teardrop M8) |
 | `04` | **`04_az_base_housing`** | 1 | **Straight-bore `Ø52.15` cartridge**, clear front jackscrew lug |
-| `04a` | `04a_az_top_retainer_ring` | 1 | Bolts into `04` top counterbore (`4× M4`) retaining upper `30205` |
-| `04b` | `04b_az_bottom_centering_cap` | 1 | Bolts flush at `Z=0` (`4× M4`), exact `Ø22.3×3.6` Meade `v3.1` pocket |
+| `04a` | `04a_az_top_retainer_ring` | 1 | Bolts into `04` top counterbore (`4× M4`), `1.0 mm` step for `NEU 30205` `C = 12 mm` |
+| `04b` | `04b_az_bottom_centering_cap` | 1 | Bolts flush at `Z=0` (`4× M4`), `19.25 mm` sleeve (`C = 12 mm`) + `Ø22.3×3.6` Meade `v3.1` pocket |
 | `04c` | `04c_az_outer_cup_spacer` | 1 | Rigid `28.50 mm` spacer between `30205` outer cups in O-arr |
 | `05` | **`05_az_drive_pod`** | 1 | **Dual rigid `-X`/`-Y` pillars**, `0.00 mm³` clear of `04` |
 | `05b` | `05b_az_pod_top_cap` | 1 | Flat bolted top `608-2RS` cap (`4× M4`), bridges both pillars |
@@ -134,6 +134,7 @@ Every part in [`step/printed_parts/`](step/printed_parts) and [`stl/printed_part
 
 ## Documentation, Firmware & Build Manuals
 
+- **[`docs/ORDER_LIST.md`](docs/ORDER_LIST.md)** — **Τελική Λίστα Παραγγελίας & Αγορών με επαληθευμένα links (AliExpress, `autopapa.gr` `NEU 30205`, `RS UK`, Βιδάδικο & Σιδεράδικο)!**
 - **[`docs/PARTS_AND_SHOPPING_GUIDE.md`](docs/PARTS_AND_SHOPPING_GUIDE.md)** — **Ελληνικός & Αγγλικός Οδηγός Αγορών ανά Κατάστημα (`v4.0`)!**
 - **[`docs/ENGINEERING_ANALYSIS.md`](docs/ENGINEERING_ANALYSIS.md)** — Belt kinematics, wind torque, deflection, `30205` `L10` life, counterweight math & thermal analysis
 - **[`docs/BOM.md`](docs/BOM.md)** — Complete itemized Bill of Materials (`v4.0` incl. Belleville springs, cross-pins, `6× 608-2RS`, `M4` cap bolts)
@@ -149,7 +150,7 @@ Every part in [`step/printed_parts/`](step/printed_parts) and [`stl/printed_part
 ```powershell
 # Using Python with build123d 0.12+, cadquery-ocp 7.9.3, trimesh, manifold3d, pyvista:
 python scripts/build_assets.py        # Rebuilds 26 STEP+STL parts, assembly STEP, 23 PBR, 3 showcase, 9 PNGs
-python scripts/verify_v4_complete.py  # Runs all 5 verification gates (B-Rep, printability, insertion, 678 boolean)
+python scripts/verify_v4_complete.py  # Runs all 5 verification gates (B-Rep, printability, insertion, 683 boolean)
 python scripts/generate_diagrams.py   # Rebuilds 4 engineering schematics & physics dashboard
 python scripts/serve_viewer.py        # Serves interactive Three.js simulator on http://127.0.0.1:8088
 ```

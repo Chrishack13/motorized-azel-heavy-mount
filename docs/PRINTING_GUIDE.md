@@ -15,7 +15,7 @@ Instead of slicing polygonal OpenSCAD `.STL` meshes, **drag the `.step` files fr
 
 ## 2. Mandatory Ender 3 V2 PETG Profile (`0.4 mm` Nozzle)
 
-1. **PRINT `18_fit_test_bearing_belt_gauge.step` FIRST!** Test `30205` stepped bores (`52.05 / 52.15 / 52.25`), `608` stepped bores (`22.10 / 22.20`), `Ø25` tube bores (`25.05 / 25.15`), **`Ø8.06` D-flat bore**, and exact `GT2` / `HTD-3M` belt-wrap teeth before printing large housings.
+1. **PRINT `18_fit_test_bearing_belt_gauge.step` FIRST!** Test `30205` stepped bores (`52.05 / 52.15 / 52.25`), `608` stepped bores (`22.10 / 22.20`), `Ø25` tube bores (`25.05 / 25.15`), **`Ø8.06` D-flat bore**, and exact `GT2` / `HTD-3M` belt-wrap teeth before printing large housings. *(Also measure your `NEU 30205` outer ring width `C` with calipers on arrival before printing `04a`/`04b` — they are tuned for `C = 12.0 mm`.)*
 2. **PETG ONLY — NO PLA!** Light gray/white **PETG** (`T_g = 80 °C`) survives Greek summer sun + `52 °C` motor case temps. Dry spools at `60–65 °C` for `4–6 h` before printing pulleys.
 3. **Temperatures & Cooling:** `235–245 °C` nozzle, `80 °C` bed layer 1 → `75 °C`, fan **`0%` layers 1–3, `20–35%` max**.
 4. **Layer Height & Line Width:** `0.20 mm` structural parts (**`0.16 mm` on pulleys `06` & `07`!**), `0.44 mm` line width, **`6–8 mm` outer brim** on large flat parts (`04`, `06`, `08`, `09`, `10`), **`-0.15 mm` elephant-foot compensation**.
@@ -28,8 +28,8 @@ Instead of slicing polygonal OpenSCAD `.STL` meshes, **drag the `.step` files fr
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **18** | **`18_fit_test_bearing_belt_gauge`** *(PRINT 1st!)* | `1` | `4` | `25%` | **None** | `0.20` | Stepped bores + `Ø8` D-flat + belt wrap arcs |
 | **04** | **`04_az_base_housing`** | `1` | `6` | `45%` | **None** | `0.20` | Straight-bore `Ø52.15` cartridge |
-| **04a** | `04a_az_top_retainer_ring` | `1` | `5` | `100%` | **None** | `0.20` | Flat ring, `0.00%` overhang |
-| **04b** | `04b_az_bottom_centering_cap` | `1` | `5` | `100%` | **None** | `0.20` | `45°` CSK + chamfered bridge (`0.03%` oh45!) |
+| **04a** | `04a_az_top_retainer_ring` | `1` | `5` | `100%` | **None** | `0.20` | Pre-flipped flange-down on `Z=0`, `1.0 mm` inner step for `C=12 mm` (`0.00%` oh45!) |
+| **04b** | `04b_az_bottom_centering_cap` | `1` | `5` | `100%` | **None** | `0.20` | `19.25 mm` sleeve for `C=12 mm`, `45°` CSK + chamfered bridge (`0.03%` oh45!) |
 | **04c** | `04c_az_outer_cup_spacer` | `1` | `5` | `100%` | **None** | `0.20` | Rigid `28.50 mm` cylinder (`0.00%` oh45!) |
 | **05** | **`05_az_drive_pod`** | `1` | `5` | `45%` | **None** | `0.20` | Dual-pillar rigid frame |
 | **05b** | `05b_az_pod_top_cap` | `1` | `5` | `100%` | **None** | `0.20` | Flat bolted cap (`0.00%` oh45!) |

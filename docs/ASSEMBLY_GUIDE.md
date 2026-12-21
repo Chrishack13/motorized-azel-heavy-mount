@@ -29,9 +29,9 @@
    - Lower `30205` bearing (**large cone face DOWN** toward `04b`!)
    - **`04c_az_outer_cup_spacer`** (`28.50 mm` cylinder)
    - Upper `30205` bearing (**large cone face UP** toward `06` bull pulley!)
-3. Drop **`04a_az_top_retainer_ring`** into the top counterbore (`Z = 72.75..75.0`) and secure with **`4× M4×16` screws** — locks the outer cups solid in true O-arrangement!
-4. Drop the **`M12×135` Grade 8.8** bolt upward from inside `04b` (heavy `DIN 9021` washer seated inside `04b` recess, hex head tucked cleanly inside `Z = 4.5..12.0`!), slide in **`Ø25×3×105.5` steel tube**, **`06_bull_pulley_176t_htd3m`**, and **`08_az_turret_deck`** (bolted together via `6× M6×40` @ `Ø68` BCD).
-5. Insert top `DIN 9021` washer + **`2× DIN 2093 M12` Belleville disc springs** (opposing `()` configuration!) + **`M12` Nyloc** inside `08`'s top recess. Tighten in **⅛-turn steps** until **zero rocking play** and smooth light drag (`~0.3–0.6 N·m`). Do NOT crush flat — leave ~25% spring compression to automatically absorb PETG settling!
+3. Drop **`04a_az_top_retainer_ring`** into the top counterbore (`Z = 71.75..75.0`, with **`1.0 mm` downward inner step** matching `NEU 30205` `C = 12 mm`; `04b` sleeve rises to `19.25 mm`!) and secure with **`4× M4×16` screws** — locks the outer cups solid in true O-arrangement with `0.00 mm` axial play! *(Measure actual `C` with calipers before printing `04a`/`04b`.)*
+4. Drop the **`M12×140` Grade 8.8** bolt upward from inside `04b` (heavy `DIN 9021` washer seated inside `04b` recess, hex head tucked cleanly inside `Z = 4.5..12.0`!), slide in **`Ø25×3×105.5` steel tube**, **`06_bull_pulley_176t_htd3m`**, and **`08_az_turret_deck`** (bolted together via `6× M6×40` @ `Ø68` BCD).
+5. Insert top `DIN 9021` washer + **`4×` `60Si2MnA` `25 × 12.2 × 1.5 mm` Belleville disc springs** (opposing series **`()()`** — **never parallel `(())`**!) + **`M12` Nyloc** inside `08`'s top recess. Tighten gently in small steps (**`~1/7` turn past zero play**) until **zero rocking play** and smooth light drag (`~0.3–0.6 N·m`). Do NOT crush flat — leave plenty of spring travel to automatically absorb PETG settling!
 6. Install the `Ø5.2` cross-pin (`M5×40`) through `08`'s collar locking turret & Az shaft together.
 7. Bolt `04` Universal Flange (`Z = 0`) to Meade **`v3.1 Direct-Hub`** (or `01`/`02`) with **`6× M8×30`**.
 
@@ -56,7 +56,7 @@
    - Press `2× 30205` outer cups into `09` and `10` outer pockets (large cone faces **OUTWARD**).
    - Assemble center group: **`06_bull_pulley_176t_htd3m`** + **`12_el_saddle_cradle`** (`6× M6×75` @ `Ø68` BCD) + **`2× 12b_el_shaft_spacer`** (`31.0 mm` each, `X = ±35.2..±66.2`).
    - Slip **`600-3M-15`** belt over `176T` & `16T` before locking shaft.
-   - Slide **`Ø25×3×234` steel tube** through the entire stack, add **`2× 15b_el_preload_sleeve`** (`15.0 mm`, `X = ±83..±98`) + **`2× 15_counterweight_arm_hub`** (`X = ±98..±118`) + `DIN 9021` washers + **`2× DIN 2093 M12` Belleville springs** + **`M12×265` Gr 8.8 rod & Nylocs**.
+   - Slide **`Ø25×3×234` steel tube** through the entire stack, add **`2× 15b_el_preload_sleeve`** (`15.0 mm`, `X = ±83..±98`) + **`2× 15_counterweight_arm_hub`** (`X = ±98..±118`) + `DIN 9021` washers + **`4×` `25 × 12.2 × 1.5 mm` Belleville springs (`2× ()` opposing series per end!)** + **`M12×280–285` Gr 8.8 `DIN 975` rod & Nylocs**.
 5. Tighten `M12` preload until zero rocking play with light smooth drag. **Now tighten `12` (`2× M5`) and `15` (`2× M6`) split pinch clamps and insert all 4 `Ø5.2` cross-pins!**
 6. Mount **`11c_el_belt_tensioner_arm`** on `11`'s `-X` boss (`2× M5×25`) with **`2× 608-2RS` stacked on an `M8×45` bolt** pressing gently inward against the back of the `-Y` `600-3M-15` belt span (`~2–3 mm` thumb deflection)!
 

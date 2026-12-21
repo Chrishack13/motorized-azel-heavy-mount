@@ -51,7 +51,7 @@ def _compound(shapes: list[bd.Shape]) -> bd.Compound:
 # Standard Hardware Helpers (for Visuals & Collision Checks)
 # ============================================================================
 def bearing_30205() -> bd.Part:
-    """30205 Tapered roller bearing: outer cup C=13 (back at Z=16.25), inner cone B=15 (back at Z=0)."""
+    """30205 Tapered roller bearing: outer cup C=P.B30205_C (12 mm for NEU 30205, back at Z=16.25), inner cone B=15 (back at Z=0)."""
     # Cone back at Z=0 (wide face facing -Z for O-arrangement), cup back at Z=16.25 (facing +Z)
     cup = _cyl(P.B30205_OD, P.B30205_C, z0=P.B30205_T - P.B30205_C)
     cone = _cyl(38.0, P.B30205_B, z0=0.0)
@@ -135,11 +135,11 @@ def az_hardware_steel() -> bd.Compound:
     # Lower M12 bolt head inside 04b recess (Z=4.5..12.0), DIN 9021 washer (Z=12..15.0)
     m12_head = _hex(19.0, 7.5, z0=4.5)
     m12_wash_lo = _cyl(37.0, 3.0, z0=12.0)
-    m12_rod = _cyl(12.0, 128.0, z0=12.0)
-    # Upper DIN 9021 washer + 2x DIN 2093 Belleville + M12 Nyloc inside 08 top recess (Z=121..136)
+    m12_rod = _cyl(12.0, P.M12_AZ_BOLT_LEN, z0=12.0)
+    # Upper DIN 9021 washer + 4x ()() DIN 2093 Belleville (25x12.2x1.5) + M12 Nyloc (Z=121..143.7)
     m12_wash_hi = _cyl(37.0, 3.0, z0=121.0)
-    belleville = _cyl(31.5, 2.5, z0=124.0)
-    m12_nut_hi = _hex(19.0, 11.0, z0=126.5)
+    belleville = _cyl(P.BELLEVILLE_OD, P.BELLEVILLE_STACK_AZ_H, z0=124.0)
+    m12_nut_hi = _hex(19.0, 12.0, z0=124.0 + P.BELLEVILLE_STACK_AZ_H)
 
     # 2x 30205 in O-arrangement: lower cone DOWN (Z=15.0), cup UP (Z=31.25);
     # upper cup DOWN (Z=59.75), cone UP (Z=76.00)
@@ -315,12 +315,13 @@ def el_cradle_petg_local() -> bd.Compound:
 def el_shaft_steel_local() -> bd.Compound:
     tube = (_cyl(P.SHAFT_MAIN_OD, P.SHAFT_EL_LEN, z0=-P.SHAFT_EL_LEN * 0.5)
             - _cyl(P.SHAFT_MAIN_ID, P.SHAFT_EL_LEN + 2.0, z0=-P.SHAFT_EL_LEN * 0.5 - 1.0)).rotate(bd.Axis.Y, 90.0)
-    rod = _cyl(12.0, 264.0, z0=-132.0).rotate(bd.Axis.Y, 90.0)
+    rod = _cyl(12.0, P.M12_EL_ROD_LEN, z0=-P.M12_EL_ROD_LEN * 0.5).rotate(bd.Axis.Y, 90.0)
+    bh = P.BELLEVILLE_STACK_EL_SIDE_H
     shapes: list[bd.Shape] = [tube, rod]
     for sx in (-1.0, 1.0):
-        shapes.append(_cyl(34.0, 3.0, z0=sx * 118.0 if sx > 0 else -121.0).rotate(bd.Axis.Y, 90.0))
-        shapes.append(_cyl(31.5, 2.5, z0=sx * 121.0 if sx > 0 else -123.5).rotate(bd.Axis.Y, 90.0))
-        shapes.append(_hex(19.0, 10.0, z0=123.5 if sx > 0 else -133.5).rotate(bd.Axis.Y, 90.0))
+        shapes.append(_cyl(37.0, 3.0, z0=118.0 if sx > 0 else -121.0).rotate(bd.Axis.Y, 90.0))
+        shapes.append(_cyl(P.BELLEVILLE_OD, bh, z0=121.0 if sx > 0 else -(121.0 + bh)).rotate(bd.Axis.Y, 90.0))
+        shapes.append(_hex(19.0, 12.0, z0=(121.0 + bh) if sx > 0 else -(121.0 + bh + 12.0)).rotate(bd.Axis.Y, 90.0))
     return _compound(shapes)
 
 

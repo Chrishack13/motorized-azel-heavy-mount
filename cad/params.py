@@ -73,13 +73,13 @@ MAST_CLAMP_GAP = 1.5
 # ============================================================================
 # Standard Bearings
 # ============================================================================
-# 4x 30205 Tapered Roller Bearings (ISO: d=25, D=52, T=16.25, B=15.0, C=13.0)
+# 4x 30205 Tapered Roller Bearings (NEU 30205: d=25, D=52, T=16.25, B=15.0, C=12.0)
 B30205_ID = 25.0
 B30205_OD = 52.0
 B30205_CUP_BORE = 52.15                                   # PETG snug press-fit bore
 B30205_T = 16.25
 B30205_B = 15.0
-B30205_C = 13.0
+B30205_C = 12.0
 
 # 6x 608-2RS Radial Ball Bearings (4 intermediate + 2 stacked Stage-2 El idler)
 B608_ID = 8.0
@@ -111,9 +111,9 @@ AZ_RETAINER_ANGLES = (45, 135, 225, 315)
 AZ_CAP_OD = 67.6
 AZ_CAP_CBORE_D = 68.0
 
-# Bottom centering cap (04b): flush Z=0..4, inner retainer sleeve Z=4..15.0 (touches lower cup C=13!)
+# Bottom centering cap (04b): flush Z=0..4, inner retainer sleeve Z=4..19.25 (touches lower cup C=12 at Z=19.25!)
 AZ_BOT_CAP_FLANGE_H = 4.0
-# Lower 30205 cup outer face sits at Z = 15.0..28.0 (cone projects up/down: T = 16.25!)
+# Lower 30205 cup outer face sits at Z = 19.25..31.25 (cone projects up/down: T = 16.25!)
 # O-arrangement (back-to-back): cone large faces OUTWARD (lower faces DOWN, upper faces UP)
 # Lower 30205: cone back at Z = 15.00, cup back at Z = 31.25 (T=16.25 -> Z=15.00..31.25)
 AZ_CUP_LOW_Z0 = 15.00                                     # Lower cone face (seats on steel washer + M12 head!)
@@ -128,10 +128,23 @@ AZ_CUP_HIGH_Z1 = AZ_CUP_HIGH_Z0 + B30205_T                # 76.00 (seats directl
 # Top retainer ring (04a): Z = 72.75 .. 75.00 (2.25 mm thick, recessed into top counterbore)
 AZ_TOP_RING_H = 2.25
 AZ_TOP_RING_Z0 = AZ_HOUSING_TOP_Z - AZ_TOP_RING_H         # 72.75
+# Upper 30205 cup open face sits at Z = AZ_CUP_HIGH_Z0 + B30205_C (71.75 for C=12, 72.75 for C=13).
+# 04a inner downward retainer step closes the gap so 04 main housing stays unchanged!
+AZ_TOP_CUP_Z1 = AZ_CUP_HIGH_Z0 + B30205_C                 # 71.75 (for C=12.0)
+AZ_TOP_RING_STEP_H = max(0.0, AZ_TOP_RING_Z0 - AZ_TOP_CUP_Z1)  # 1.00 mm (C=12.0) / 0.0 (C=13.0)
 # Az steel tube (Ø25x3): clamped between lower washer (Z=15.5) & upper turret shoulder (Z=121.0)
 # Slightly recessed 0.5 mm past Z=15.0 lower cone so M12 + Belleville preloads cones cleanly!
 SHAFT_AZ_Z0 = 15.50
 SHAFT_AZ_LEN = 105.50                                     # Z = 15.50 .. 121.00
+
+# Belleville Disc Springs (60Si2MnA DIN 2093 Series A: 25 x 12.2 x 1.5 mm, 4x ()() per axis)
+BELLEVILLE_OD = 25.0
+BELLEVILLE_ID = 12.2
+BELLEVILLE_T = 1.5
+BELLEVILLE_STACK_AZ_H = 7.7                               # 4x ()() preloaded (~8.2 mm free)
+BELLEVILLE_STACK_EL_SIDE_H = 3.85                         # 2x () per side (4x total)
+M12_AZ_BOLT_LEN = 140.0                                   # M12x140 DIN 933 Gr 8.8 (Z=12..152)
+M12_EL_ROD_LEN = 282.0                                    # M12x280-285 DIN 975 Gr 8.8 (X=-141..+141)
 
 # ============================================================================
 # Dual-Stage Zero-Backlash Belt Drive (EXACT 66.0 : 1 on both axes)

@@ -10,9 +10,9 @@
 | :--- | :--- | :--- |
 | **Universal Base Flange (`Z = 0`)** | Outer diameter × thickness | `Ø162 mm × 14 mm`, `6× M8` on `Ø136 mm` BCD |
 | **Center Alignment Pocket** | In bolted `04b_az_bottom_centering_cap` | **`Ø22.3 × 3.6 mm`** (exact fit for Meade `v3.1` `5_v3_az_centering_ring`!) |
-| **Azimuth Bearing Cartridge** | Straight-bore `Ø52.15` (`Z = 0..75`) + `04a/04b/04c` | `2× 30205` O-arr, drop-in serviceable from both ends! |
-| **Azimuth Main Shaft** | Seamless steel tube + Belleville preload | `Ø25 × 3 mm`, **`L = 105.5 mm`** (`Z = 15.5..121.0`), `M12×135` Gr 8.8 + `2× DIN 2093`, cross-pinned to `08` |
-| **Elevation Main Shaft** | Seamless steel tube + clamped/pinned stack | `Ø25 × 3 mm`, **`L = 234.0 mm`** at `Z_el = 298 mm`, `M12×265` Gr 8.8 + `2× DIN 2093`, split clamps + cross-pins on `12` & `15` |
+| **Azimuth Bearing Cartridge** | Straight-bore `Ø52.15` (`Z = 0..75`) + `04a/04b/04c` | `2× NEU 30205` (`C = 12 mm`) O-arr, stepped `04a` + `19.25 mm` `04b` sleeve! |
+| **Azimuth Main Shaft** | Seamless steel tube + Belleville preload | `Ø25 × 3 mm`, **`L = 105.5 mm`** (`Z = 15.5..121.0`), `M12×140` Gr 8.8 + `4× ()()` `25×12.2×1.5` Belleville, cross-pinned to `08` |
+| **Elevation Main Shaft** | Seamless steel tube + clamped/pinned stack | `Ø25 × 3 mm`, **`L = 234.0 mm`** at `Z_el = 298 mm`, `M12×280–285` Gr 8.8 + `2× ()` per side, split clamps + cross-pins on `12` & `15` |
 | **Intermediate Shafts (×2)** | Hardened `Ø8×72 mm` chrome rod **with D-flat** | `7.20 mm` chord flat, **`6× 608-2RS` total** (`2×` Az, `2×` El open-top saddles, `2×` El smooth idler) |
 | **Total Reduction (Both Axes)** | Dual-stage synchronous belt | **`66.0:1` exact** (`6.0:1 × 11.0:1`) |
 
@@ -38,7 +38,7 @@
   - `20 km/h`: `2.49 N·m` | `30 km/h`: `5.61 N·m` | **`40 km/h`: `9.98 N·m` (`56%` dyn)** | `50 km/h`: `15.59 N·m`.
   - **Stow flat (`El = 90°`) above `40 km/h` sustained wind.**
 - **Stiffness & Bearing Life:** `Ø25×3` steel tube bends only **`3.0 µm`** under `15 kg`; system torsional stiffness is belt-dominated at **`~78 N·m/deg`** (`~0.13°` @ `10 N·m` gust). `30205` `L10` fatigue life exceeds `55,000 M rev`.
-- **Automatic Preload Retention:** `4× DIN 2093 M12` Belleville disc springs maintain constant clamping force across PETG thermal expansion and settling.
+- **Automatic Preload Retention:** `8×` (`4× ()()` opposing series per axis) `60Si2MnA` `DIN 2093` Series A **`25 × 12.2 × 1.5 mm`** Belleville disc springs (`k_eff ≈ 1,900 N/mm`, `~2.2 mm` total travel) maintain constant clamping force across PETG thermal expansion and settling.
 
 ![Quantitative Physics & Operating Envelope](../media/diagrams/physics_wind_torque_envelope.png)
 
@@ -56,7 +56,7 @@ Run via `python scripts/verify_v4_complete.py`:
 - **Gate 1 (B-Rep & Watertightness):** `26 / 26` valid single solids, watertight `.STL` volumes.
 - **Gate 2 (Printability / Ender 3 V2):** Flat `Z = 0`, `≤ 200 × 200 × 200 mm`, support-free overhangs (`06`: `0.51%`, `07`: `0.75%`, `04b`: `0.03%`, `11c`: `0.00%`, `15`: `1.64%`).
 - **Gate 3 (Physical Bearing & Dowel Insertion):** `9 / 9 = 0.00 mm³` (zero trapped bearings!).
-- **Gate 4 (Exhaustive Boolean Collisions):** **`678 / 678 = 0.00 mm³`** (incl. `04` vs `05`, `16T` vs `608`, `11c` idler, Meade `v3.1`, `360° Az`, `0°–90° El`, `Az×El`).
+- **Gate 4 (Exhaustive Boolean Collisions):** **`683 / 683 = 0.00 mm³`** (incl. `04` vs `05`, `04a`/`04b` vs `NEU 30205` `C = 12 mm`, `Az M12×140 + 4× Belleville`, `16T` vs `608`, `11c` idler, Meade `v3.1`, `360° Az`, `0°–90° El`, `Az×El`).
 - **Gate 5 (`gemcad_check_step` FDM DFM):** Zero blatant defects across key structural `.STEP` parts.
 
 ---

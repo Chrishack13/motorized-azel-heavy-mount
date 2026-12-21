@@ -195,6 +195,23 @@ def main() -> None:
     m_el_idler = _shape_to_trimesh(
         AM._cyl(P.B608_OD, 14.0, z0=-7.0).rotate(bd.Axis.Y, 90.0).translate((0.0, PP.EL_IDLER_POS_Y, PP.EL_IDLER_POS_Z))
     )
+    # Azimuth 30205 bearings (C=12.0 mm NEU 30205) & M12x140 + 4x ()() Belleville stack
+    m_az_b30205_lo = _shape_to_trimesh(AM.bearing_30205().translate((0.0, 0.0, P.AZ_CUP_LOW_Z0)))
+    m_az_b30205_hi = _shape_to_trimesh(AM.bearing_30205().rotate(bd.Axis.X, 180.0).translate((0.0, 0.0, P.AZ_CUP_HIGH_Z1)))
+    m_az_m12_top = _shape_to_trimesh(
+        AM._cyl(12.0, P.M12_AZ_BOLT_LEN, z0=12.0)
+        + AM._cyl(P.BELLEVILLE_OD, P.BELLEVILLE_STACK_AZ_H, z0=124.0)
+        + AM._hex(19.0, 12.0, z0=124.0 + P.BELLEVILLE_STACK_AZ_H)
+    )
+
+    print("\n=== GATE 3b: AZIMUTH C=12.0 CARTRIDGE EXACT Z-STACK ===")
+    bb_04b = m04b.bounds
+    bb_lo_cup = (AM.bearing_30205().translate((0.0, 0.0, P.AZ_CUP_LOW_Z0))).bounding_box()
+    bb_04a = m04a.bounds
+    print(f"  04b sleeve top Z = {bb_04b[1][2]:.2f} mm  |  Lower cup open face Z = {P.AZ_CUP_LOW_Z1 - P.B30205_C:.2f} mm  (gap = {(P.AZ_CUP_LOW_Z1 - P.B30205_C) - bb_04b[1][2]:+.2f} mm)")
+    print(f"  Upper cup open Z = {P.AZ_CUP_HIGH_Z0 + P.B30205_C:.2f} mm  |  04a step bottom Z    = {bb_04a[0][2]:.2f} mm  (gap = {bb_04a[0][2] - (P.AZ_CUP_HIGH_Z0 + P.B30205_C):+.2f} mm)")
+    print(f"  04c spacer Z     = {P.AZ_SPACER_Z0:.2f}..{P.AZ_SPACER_Z1:.2f} mm  (len = {P.AZ_SPACER_LEN:.2f} mm)")
+    print(f"  Lower cone Z0    = {bb_lo_cup.min.Z:.2f} mm  |  Upper cone Z1        = {P.AZ_CUP_HIGH_Z1:.2f} mm")
 
     # ------------------------------------------------------------------
     # GATE 3: Bearing & Dowel Physical Insertion Sweeps (Zero Trapped Bearings!)
@@ -294,6 +311,11 @@ def main() -> None:
         ("Meade v3.1 Base vs 05 Drive Pod", M["base_meade_v2_adapter"], m05),
         ("Meade v3.1 HW vs 04 Housing", M["base_adapter_meade_sub"], m04),
         ("Meade v3.1 HW vs 04b Centering Cap", M["base_adapter_meade_sub"], m04b),
+        ("04a Top Retainer Ring vs Az Upper 30205 (C=12)", m04a, m_az_b30205_hi),
+        ("04b Bottom Cap vs Az Lower 30205 (C=12)", m04b, m_az_b30205_lo),
+        ("Az M12x140 + 4x Belleville vs 11 El Cradle", m_az_m12_top, m11),
+        ("Az M12x140 + 4x Belleville vs El Motor NEMA 17", m_az_m12_top, M["el_motor_nema17"]),
+        ("Az M12x140 + 4x Belleville vs El Belts", m_az_m12_top, M["el_belts_rubber"]),
     ]
     for lbl, a, b in static_pairs:
         v = chk(lbl, "Static/Mating", a, b)

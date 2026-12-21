@@ -1,6 +1,8 @@
 # Bill of Materials (BOM) — Motorized Az/El Heavy Mount `v4.0`
 
 > Complete itemized hardware, bearings, Belleville preload springs, cross-pins, belts, shafts, fasteners, electronics, wiring, and PETG filament BOM with **EU / Greece sourcing hints** and realistic EUR pricing.
+>
+> 🛒 **Verified Shopping Links (One-Click Order List):** See **[`ORDER_LIST.md`](./ORDER_LIST.md)** for the finalized CAD-verified AliExpress, `autopapa.gr` (`NEU 30205`), `RS UK`, and Greek local fastener/steel order list!
 
 **Estimated Total Build Cost (Option A — ESP32-S3 + TMC2209):** **`~€185 – €260`** *(excluding optional barbell counterweight plates, PSU mains plug, and dish/pier).*
 
@@ -10,12 +12,12 @@
 
 | Qty | Item | Exact Specification | Purpose / Location | EU / Greece Sourcing Hint | Est. EUR |
 | :---: | :--- | :--- | :--- | :--- | :---: |
-| **4** | Tapered Roller Bearing | **`30205`** (`25 × 52 × 16.25 mm`, `C = 13 mm`) | 2× Azimuth + 2× Elevation (O-arrangement) | SKF / FAG / NSK bearing shop | `€20–36` |
-| **6** | Deep-Groove Ball Bearing | **`608-2RS`** (`8 × 22 × 7 mm`, rubber sealed) | 2× Az inter + 2× El inter + **2× stacked on `11c` El smooth idler!** | Bearing / 3D-printer shop | `€6–12` |
-| **4** | Belleville Disc Springs | **`DIN 2093` M12** (`~31.5 × 12.2 × 1.25–1.5 mm`, spring steel) | 2× Az top recess (`08`) + 2× El ends (automatic constant preload!) | Industrial fastener / spring shop | `€4–8` |
-| **1** | Azimuth Main Shaft Tube | Seamless steel tube **`Ø25 × 3 mm`**, **`L = 105.5 mm`** (ID `19 mm`) | Azimuth spindle (`Z = 15.5..121.0`, recessed for M12 + Belleville) | Local steel yard (σίδερα) | `€5–8` |
-| **1** | Elevation Main Shaft Tube | Seamless steel tube **`Ø25 × 3 mm`**, **`L = 234.0 mm`** | Elevation spindle (`X = -117..+117`, cross-pinned & clamped!) | Same 1 m steel tube stock | `€6–10` |
-| **2** | Intermediate Shaft Rod | Hardened chrome rod **`Ø8 × 72 mm`** (h6) | **Grind `0.8 mm` D-flat (`7.2 mm` chord)** for `07` split D-hub! | 3D-printer 8 mm linear rod | `€5–8` |
+| **4** | Tapered Roller Bearing | **`NEU 30205`** (`25 × 52 × 16.25 mm`, **`C = 12 mm`**) | 2× Azimuth + 2× Elevation (O-arrangement); measure actual `C` with calipers before printing `04a`/`04b`! *(ISO `C = 13 mm` alt: [Koyo 30205 JR](https://krikellas.gr/%CF%80%CF%81%CE%BF%CF%8A%CF%8C%CE%BD%CF%84%CE%B1/%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD/%CE%BA%CF%89%CE%BD%CE%B9%CE%BA%CE%AC-%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD/%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD-koyo-30205-jr/))* | [autopapa.gr (`NEU 30205`)](https://autopapa.gr/99930205-neu-royleman-30205-neu-25x52x16-25-15-12) | `€19–36` |
+| **6** *(buy `10 pcs`)* | Deep-Groove Ball Bearing | **`608-2RS`** (`8 × 22 × 7 mm`, rubber sealed) | 2× Az inter + 2× El inter + **2× stacked on `11c` El smooth idler!** (`4` spare) | [AliExpress (`10 pcs`)](https://www.aliexpress.com/item/1005005083414639.html) | `€6–12` |
+| **8** *(buy `10 pcs`)* | Belleville Disc Springs | **`DIN 2093` Series A** (`60Si2MnA`, **`25 × 12.2 × 1.5 mm`**) | **`4× ()()` opposing series per axis** (`4× ()()` Az top recess `08` + `2× ()` each El end; **never parallel!**) | [AliExpress (`10 pcs`)](https://www.aliexpress.com/item/1005007632580481.html) | `€4–8` |
+| **1** | Azimuth Main Shaft Tube | Seamless steel tube **`Ø25 × 3 mm`**, **`L = 105.5 mm`** (ID `19 mm`) | Azimuth spindle (`Z = 15.5..121.0`, recessed for M12 + Belleville) | Local steel yard *(backup: [AliExpress 304 250 mm](https://www.aliexpress.com/item/1005008762206553.html))* | `€5–8` |
+| **1** | Elevation Main Shaft Tube | Seamless steel tube **`Ø25 × 3 mm`**, **`L = 234.0 mm`** | Elevation spindle (`X = -117..+117`, cross-pinned & clamped!) | Same steel tube stock | `€6–10` |
+| **2** | Intermediate Shaft Rod | Hardened chrome rod **`Ø8 × 72 mm`** (h6) | **Grind `0.8 mm` D-flat (`7.2 mm` chord)** for `07` split D-hub! *(cut from `100 mm`)* | [AliExpress (`Ø8×100 mm`, 2 pcs)](https://www.aliexpress.com/item/1005001628031225.html) | `€5–8` |
 | **2–3** | Counterweight Plates | Standard `1.25 kg` or `2.5 kg` gym plates (`Ø28–30 mm` bore) | Fits directly onto `15_counterweight_arm_hub` stubs | Decathlon GR / sports shop | `€10–25` |
 
 > **Zero-Creep Upgrade (Optional):** Replace printed `15b_el_preload_sleeve` (`15 mm` long ×2) with cut `Ø32 × 3 mm` (ID `26 mm`) steel or aluminum tube spacers so the entire Elevation preload loop is metal-on-metal!
@@ -26,10 +28,10 @@
 
 | Qty | Item | Exact Specification | Purpose | Est. EUR |
 | :---: | :--- | :--- | :--- | :---: |
-| **2** | Stage 1 GT2 Pinion | **`16T` GT2** Aluminum, `5 mm` bore, `6 mm` belt width | Direct on `17HS4401` shaft (`D_p = 10.19 mm`) | `€4–6` |
-| **2** | Stage 1 Closed Belt | **`240-2GT-6`** fiberglass-reinforced closed loop (`240 mm`) | Motor `16T` → `96T` (`C1 = 58.35 mm`) — buy 1 spare! | `€5–8` |
-| **2** | Stage 2 HTD-3M Pinion | **`16T` HTD-3M** Aluminum BF, **`8 mm` bore**, **`15 mm` belt** | On `Ø8 × 72 mm` rod (`D_p = 15.28 mm`) | `€10–16` |
-| **2** | Stage 2 Closed Belt | **`600-3M-15`** HTD-3M fiberglass-reinforced (`600 mm`, `15 mm`) | `16T` → `176T` (Az `C2 = 133.8 mm`, El `132.0 mm` + `11c` idler) | `€12–20` |
+| **2** | Stage 1 GT2 Pinion | **`16T` GT2** Aluminum, `5 mm` bore, `6 mm` belt width | Direct on `17HS4401` shaft (`D_p = 10.19 mm`) — [AliExpress](https://www.aliexpress.com/item/1005008534249669.html) | `€4–6` |
+| **2** | Stage 1 Closed Belt | **`240-2GT-6`** fiberglass-reinforced closed loop (`240 mm`) | Motor `16T` → `96T` (`C1 = 58.35 mm`) — [AliExpress](https://www.aliexpress.com/item/32866199015.html) | `€5–8` |
+| **2** | Stage 2 HTD-3M Pinion | **`16T` HTD-3M** Aluminum BF, **`8 mm` bore**, **`15 mm` belt** *(check total H `≤ 25 mm`!)* | On `Ø8 × 72 mm` rod (`D_p = 15.28 mm`) — [AliExpress](https://www.aliexpress.com/item/1005006478636325.html) | `€10–16` |
+| **2** | Stage 2 Closed Belt | **`600-3M-15`** HTD-3M fiberglass-reinforced (`600 mm`, `15 mm`) | `16T` → `176T` — [AliExpress](https://www.aliexpress.com/item/1005009656170585.html) / [RS UK OPTIBELT](https://uk.rs-online.com/web/p/timing-belts/0176478) | `€12–20` |
 
 ---
 
@@ -37,10 +39,10 @@
 
 | Qty | Thread & Length | Type / Grade | Exact Location | Est. EUR |
 | :---: | :--- | :--- | :--- | :---: |
-| **1** | **`M12 × 135 mm`** | Hex `DIN 933`, **Grade 8.8** | Azimuth main bearing axial preload (`04b` → `08`) | `€2–3` |
-| **1** | **`M12 × 265 mm`** | Threaded rod `DIN 975`, **Grade 8.8** | Elevation main bearing axial preload across `X = ±118` | `€3–5` |
+| **1** | **`M12 × 140 mm`** | Hex `DIN 933`, **Grade 8.8** | Azimuth main bearing axial preload (`04b` → `08`, sized for `4× ()()` Belleville!) | `€2–3` |
+| **1** | **`M12 × 280–285 mm`** | Threaded rod `DIN 975`, **Grade 8.8** *(cut from `1 m` bar)* | Elevation main bearing axial preload across `X = ±118` + `DIN 9021` + `2× ()` per side | `€3–5` |
 | **2** | **`M12 × 80 mm`** | Hex `DIN 933`, Grade 8.8 | Retains barbell plates onto `15` CW arm tips | `€2` |
-| **4** | **`M12`** | Nyloc `DIN 985` + **`6× DIN 9021`** heavy washers | Preload locking (with `4× DIN 2093` Belleville!) | `€2` |
+| **4** | **`M12`** | Nyloc `DIN 985` + **`6× DIN 9021`** heavy washers | Preload locking (with `8×` — `4× ()()` per axis — `DIN 2093` Belleville!) | `€2` |
 | **6** | **`M8 × 30–35 mm`** | SHCS `DIN 912`, A2-70 (+ 6 Nyloc + 12 washers) | Universal Flange (`04`) → Meade `v3.1` / `01` / `02` | `€4` |
 | **1** | **`M8 × 45 mm`** | SHCS / Hex, A2-70 (+ Nyloc + 2 washers) | **`11c` smooth idler axle (`2× 608-2RS` stacked!)** | `€1` |
 | **4** | **`M10 × 35–45 mm`** | Hex, A2-70 | Optional Adapter `02` heavy pier (`Ø148 mm` BCD) | `€3` |
@@ -66,4 +68,4 @@ Unchanged from `v3.0`: `2× 17HS4401` NEMA 17, `ESP32-S3-DevKitC-1`, `2× TMC220
 
 ---
 
-*Related Docs:* [PARTS_AND_SHOPPING_GUIDE.md](./PARTS_AND_SHOPPING_GUIDE.md) · [ASSEMBLY_GUIDE.md](./ASSEMBLY_GUIDE.md) · [PRINTING_GUIDE.md](./PRINTING_GUIDE.md) · [ENGINEERING_ANALYSIS.md](./ENGINEERING_ANALYSIS.md)
+*Related Docs:* [ORDER_LIST.md](./ORDER_LIST.md) · [PARTS_AND_SHOPPING_GUIDE.md](./PARTS_AND_SHOPPING_GUIDE.md) · [ASSEMBLY_GUIDE.md](./ASSEMBLY_GUIDE.md) · [PRINTING_GUIDE.md](./PRINTING_GUIDE.md) · [ENGINEERING_ANALYSIS.md](./ENGINEERING_ANALYSIS.md)

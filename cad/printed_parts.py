@@ -348,11 +348,15 @@ def p04_az_base_housing_print() -> bd.Part:
 
 
 # ============================================================================
-# 04a: Azimuth Top Bearing Cup Retainer Ring (Z = 72.75 .. 75.00)
+# 04a: Azimuth Top Bearing Cup Retainer Ring (Z = 72.75 .. 75.00 + inner step)
+#      For NEU 30205 (C=12.0 mm): 1.00 mm inner step extends down to Z = 71.75
 # ============================================================================
 def p04a_az_top_retainer_ring_assembled() -> bd.Part:
     h = P.AZ_TOP_RING_H  # 2.25
-    ring = _cyl(P.AZ_CAP_OD, h, z0=P.AZ_TOP_RING_Z0) - _cyl(44.0, h + 2.0, z0=P.AZ_TOP_RING_Z0 - 1.0)
+    ring = _cyl(P.AZ_CAP_OD, h, z0=P.AZ_TOP_RING_Z0)
+    if P.AZ_TOP_RING_STEP_H > 1e-6:
+        ring = ring + _cyl(51.90, P.AZ_TOP_RING_STEP_H + 0.1, z0=P.AZ_TOP_CUP_Z1)
+    ring = ring - _cyl(44.0, (P.AZ_HOUSING_TOP_Z - P.AZ_TOP_CUP_Z1) + 2.0, z0=P.AZ_TOP_CUP_Z1 - 1.0)
     for ang in P.AZ_RETAINER_ANGLES:
         rad = math.radians(ang)
         mx = P.AZ_RETAINER_BCD_R * math.cos(rad)
@@ -362,20 +366,20 @@ def p04a_az_top_retainer_ring_assembled() -> bd.Part:
 
 
 def p04a_az_top_retainer_ring_print() -> bd.Part:
-    return _orient_z0(p04a_az_top_retainer_ring_assembled())
+    # Flip upside down so wide Ø67.6 flange sits flat on Z=0 and Ø51.90 step rises UP (0.00% overhang!)
+    return _orient_z0(p04a_az_top_retainer_ring_assembled().rotate(bd.Axis.X, 180.0))
 
 
 # ============================================================================
-# 04b: Azimuth Bottom Centering Cap (flush Z=0..4 + retainer sleeve Z=4..15.0)
+# 04b: Azimuth Bottom Centering Cap (flush Z=0..4 + retainer sleeve Z=4..19.25)
 #      Preserves exact Ø22.3x3.6 bottom centering pocket for Meade v3.1 & 01/02!
 # ============================================================================
 def p04b_az_bottom_centering_cap_assembled() -> bd.Part:
     fh = P.AZ_BOT_CAP_FLANGE_H   # 4.0
-    sleeve_top = P.AZ_CUP_LOW_Z0 # 15.0 -> Wait: cup outer ring starts at Z=15.0 (thin edge) or 18.25 (C=13)!
-    # In O-arrangement back-to-back: lower cone large face at Z=15.0, cup C=13 spans Z=18.25..31.25!
-    # So retainer sleeve rises cleanly to Z=18.25 to support lower cup face axially!
-    sleeve_h = P.AZ_CUP_LOW_Z1 - P.B30205_C  # 31.25 - 13.0 = 18.25 mm!
-    body = _cyl(P.AZ_CAP_OD, fh, z0=0.0) + _cyl(51.90, sleeve_h - fh, z0=fh - 0.1)
+    # In O-arrangement back-to-back: lower cone large face at Z=15.0, cup C=12.0 spans Z=19.25..31.25!
+    # So retainer sleeve rises cleanly to Z=19.25 to support lower cup face axially with 0.00 mm gap!
+    sleeve_h = P.AZ_CUP_LOW_Z1 - P.B30205_C  # 31.25 - 12.0 = 19.25 mm!
+    body = _cyl(P.AZ_CAP_OD, fh, z0=0.0) + _cyl(51.90, (sleeve_h - fh) + 0.1, z0=fh - 0.1)
 
     # Bottom centering pocket Ø22.3 x 3.6 mm (Z = 0..3.6) mating Meade v3.1 5_v3_az_centering_ring!
     # 45° chamfered bridge transition up to Ø43.5 clears M12 bolt head cleanly with zero flat ceiling!
