@@ -10,7 +10,7 @@
 
 ![Heavy-Duty Motorized Az/El Mount v4.0 Showcase Banner](media/renders/showcase_banner.png)
 
-> **Launch the interactive 3D kinematics simulator:** **[chrishack13.github.io/motorized-azel-heavy-mount](https://chrishack13.github.io/motorized-azel-heavy-mount/)** — orbit the full assembly in Three.js, switch live between **Heavy Steel Pier (`1.0 m` dish)** and **Meade Infinity 70 Tripod (`v3.1 Direct-Hub`, no Y-fork!)**, swap payloads (**`1.0 m` offset parabolic dish** vs **Meade 70 mm refractor** vs **bare saddle**), drag the **Exploded Assembly slider (`0–100%`)**, simulate wind torque up to `50 km/h`, and replay a live `85°` **METEOR-M2-4** orbital pass!
+> **Launch the interactive 3D kinematics simulator:** **[chrishack13.github.io/motorized-azel-heavy-mount](https://chrishack13.github.io/motorized-azel-heavy-mount/)** — orbit the full assembly in Three.js, **click any 3D part or use the clickable `Parts & BOM` panel (X-Ray Isolate + direct shopping & `.STEP` links!)**, switch live between **Heavy Steel Pier (`1.0 m` dish)** and **Meade Infinity 70 Tripod (`v3.1 Direct-Hub`, no Y-fork!)**, swap payloads (**`1.0 m` offset parabolic dish** vs **Meade 70 mm refractor** vs **bare saddle**), drag the **Exploded Assembly slider (`0–100%`)**, simulate wind torque up to `50 km/h`, and replay a live `85°` **METEOR-M2-4** orbital pass!
 
 *(Integrates natively with [`Chrishack13/meade-infinity70-modular-mount`](https://github.com/Chrishack13/meade-infinity70-modular-mount) — the **`v3.1 Direct-Hub Triple-Lock`** base bolts straight onto `04_az_base_housing` via `6× M8×30` with **no extra adapter and no Y-fork!** — plus [`Chrishack13/MeteorTrack`](https://github.com/Chrishack13/MeteorTrack), **Gpredict**, **SatDump**, and **Stellarium**.)*
 
@@ -61,7 +61,7 @@ All 3D assemblies are generated parametrically from exact Build123d B-Rep solids
 | ![Universal Base Meade v3.1 Direct-Hub](media/renders/detail_universal_base_meade_adapter.png) | ![Zenith 90deg Clearance](media/renders/overview_zenith_90deg_clearance.png) |
 
 ### Exact Full-Assembly `.STEP` & Interactive Showcase `.STL`s
-- **[`step/azel_mount_v4_assembly.step`](step/azel_mount_v4_assembly.step)** — Color-tagged complete Build123d B-Rep assembly (`39.4 MB`)
+- **[`step/azel_mount_v4_assembly.step`](step/azel_mount_v4_assembly.step)** — Color-tagged complete Build123d B-Rep assembly (**`39.97 MB`**, **`88` individually named parts across `6` sub-assemblies — zero unnamed `"SOLID"`s!**)
 - [`stl/showcase/azel_mount_1m_dish_pier.stl`](stl/showcase/azel_mount_1m_dish_pier.stl) — `1.0 m` Dish + Heavy Pier + Electronics Box
 - [`stl/showcase/azel_mount_meade70_tripod.stl`](stl/showcase/azel_mount_meade70_tripod.stl) — Meade Infinity 70 Tripod + `v3.1 Direct-Hub` + Refractor
 - [`stl/showcase/azel_mount_exploded.stl`](stl/showcase/azel_mount_exploded.stl) — Full Exploded `v4.0` Assembly

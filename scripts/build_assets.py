@@ -107,56 +107,12 @@ def export_modular_pbr_models() -> tuple[dict[str, bd.Shape], list[str]]:
     return built, errors
 
 
-def export_full_assembly_step(built: dict[str, bd.Shape]) -> None:
+def export_full_assembly_step(built: dict[str, bd.Shape] | None = None) -> None:
     STEP_ROOT_DIR.mkdir(parents=True, exist_ok=True)
     out = STEP_ROOT_DIR / "azel_mount_v4_assembly.step"
-    print("\n=== Step 3/5: Exporting color-tagged v4.0 assembly STEP ===")
+    print("\n=== Step 3/5: Exporting individually named color-tagged v4.0 assembly STEP ===")
     t0 = time.perf_counter()
-    # Colored assembly in neutral assembled pose (Az = -28°, El = 32°, dish omitted or kept compact?
-    # Include complete mount + payload bracket + Meade/pier? Keep compact mechanical core + dish bracket
-    # so file stays fast & crisp in CAD Viewport!)
-    az_deg = -28.0
-    el_deg = 32.0
-    palette = {
-        "az_housing_petg": bd.Color(0.22, 0.30, 0.42),
-        "az_drive_pod_petg": bd.Color(0.08, 0.50, 0.82),
-        "az_hardware_steel": bd.Color(0.78, 0.81, 0.85),
-        "az_motor_nema17": bd.Color(0.16, 0.19, 0.23),
-        "az_belts_rubber": bd.Color(0.10, 0.11, 0.13),
-        "az_bull_pulley_petg": bd.Color(0.95, 0.46, 0.10),
-        "az_turret_deck_petg": bd.Color(0.24, 0.32, 0.44),
-        "el_yoke_cheeks_petg": bd.Color(0.90, 0.36, 0.08),
-        "el_rear_brace_petg": bd.Color(0.24, 0.32, 0.44),
-        "el_drive_hardware_steel": bd.Color(0.78, 0.81, 0.85),
-        "el_motor_nema17": bd.Color(0.16, 0.19, 0.23),
-        "el_belts_rubber": bd.Color(0.10, 0.11, 0.13),
-        "el_bull_pulley_local": bd.Color(0.95, 0.46, 0.10),
-        "el_cradle_petg_local": bd.Color(0.08, 0.65, 0.88),
-        "el_shaft_steel_local": bd.Color(0.84, 0.87, 0.91),
-        "el_counterweights_local": bd.Color(0.18, 0.21, 0.26),
-        "payload_dish_bracket_local": bd.Color(0.55, 0.62, 0.70),
-    }
-
-    az_rot = {"az_bull_pulley_petg", "az_turret_deck_petg", "el_yoke_cheeks_petg", "el_rear_brace_petg",
-              "el_drive_hardware_steel", "el_motor_nema17", "el_belts_rubber"}
-    el_rot = {"el_bull_pulley_local", "el_cradle_petg_local", "el_shaft_steel_local",
-              "el_counterweights_local", "payload_dish_bracket_local"}
-
-    children: list[bd.Shape] = []
-    for k, col in palette.items():
-        if k not in built:
-            continue
-        shp = built[k]
-        if k in az_rot:
-            shp = shp.rotate(bd.Axis.Z, az_deg)
-        elif k in el_rot:
-            shp = shp.rotate(bd.Axis.X, el_deg).translate((0.0, 0.0, P.EL_Z)).rotate(bd.Axis.Z, az_deg)
-        shp = bd.Compound(children=list(shp.solids()))
-        shp.label = k
-        shp.color = col
-        children.append(shp)
-
-    asm = bd.Compound(label="azel_mount_v4", children=children)
+    asm = AM.build_named_assembly_step(az_deg=-28.0, el_deg=32.0)
     bd.export_step(asm, str(out))
     print(f"  [OK] {out.name} ({time.perf_counter()-t0:.2f}s, {out.stat().st_size/1e6:.2f} MB)")
 

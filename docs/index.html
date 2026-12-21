@@ -130,9 +130,150 @@
       box-shadow: 0 14px 38px rgba(0, 0, 0, 0.48);
     }
     .panel-left { left: 12px; width: 320px; }
-    .panel-right { right: 12px; width: 274px; }
+    .panel-right { right: 12px; width: 316px; }
     .panel::-webkit-scrollbar { width: 5px; }
     .panel::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 3px; }
+
+    /* Right Panel Tab Switcher & Clickable BOM Inspector */
+    .tab-row {
+      display: flex; gap: 4px; align-items: center;
+    }
+    .tab-btn {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 9.8px; font-weight: 700; letter-spacing: 0.45px;
+      text-transform: uppercase;
+      padding: 4.5px 8px; border-radius: 7px;
+      cursor: pointer; transition: 0.15s ease;
+    }
+    .tab-btn:hover { color: #fff; border-color: var(--border-strong); }
+    .tab-btn.active {
+      color: #fff;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .bom-filters {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      margin-bottom: 7px;
+    }
+    .bom-filter-btn {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 9.8px; font-weight: 700;
+      padding: 5px 4px; border-radius: 7px;
+      cursor: pointer; transition: 0.14s ease;
+    }
+    .bom-filter-btn:hover { color: #fff; border-color: var(--border-strong); }
+    .bom-filter-btn.active {
+      color: #fff; border-color: var(--accent); background: var(--accent-soft);
+    }
+    .bom-toolbar {
+      display: flex; align-items: center; gap: 5px;
+      margin-bottom: 8px;
+    }
+    .bom-toolbar .chk-pill { flex: 1; padding: 5px 7px; font-size: 9.8px; }
+    .bom-toolbar .btn-ghost { padding: 5px 8px; font-size: 9.8px; }
+
+    .bom-detail {
+      background: rgba(15, 23, 42, 0.84);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+      font-size: 10.4px;
+      line-height: 1.38;
+    }
+    .bom-detail.buy { border-color: rgba(245, 158, 11, 0.48); }
+    .bom-detail-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;
+      margin-bottom: 4px;
+    }
+    .bom-detail-title { font-size: 11.4px; font-weight: 700; color: #f8fafc; }
+    .bom-detail-spec {
+      font-family: var(--mono); font-size: 9.6px; color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+    .bom-detail-note { font-size: 9.9px; color: var(--muted); margin-bottom: 6px; }
+    .bom-links {
+      display: flex; flex-wrap: wrap; gap: 4px;
+    }
+    .bom-link {
+      display: inline-flex; align-items: center; gap: 3px;
+      text-decoration: none;
+      font-size: 9.5px; font-weight: 700;
+      padding: 3.5px 7px; border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+      transition: 0.14s ease;
+    }
+    .bom-link:hover { background: rgba(56, 189, 248, 0.28); color: #fff; }
+    .bom-link.buy {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fef3c7;
+    }
+    .bom-link.buy:hover { background: rgba(245, 158, 11, 0.28); color: #fff; }
+    .bom-siblings {
+      display: flex; flex-wrap: wrap; gap: 4px;
+      margin-top: 6px; padding-top: 6px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .bom-sib-lbl { font-size: 9px; color: var(--muted); width: 100%; }
+    .bom-sib-btn {
+      font-size: 9.2px; font-weight: 600;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      border-radius: 5px; padding: 2px 6px; cursor: pointer;
+    }
+    .bom-sib-btn:hover { border-color: var(--accent); color: #fff; }
+
+    .bom-list {
+      display: flex; flex-direction: column; gap: 4px;
+      max-height: calc(100vh - 395px);
+      min-height: 150px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .bom-list::-webkit-scrollbar { width: 4px; }
+    .bom-list::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 3px; }
+
+    .bom-item {
+      width: 100%; text-align: left;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6.5px 8px;
+      color: var(--text);
+      cursor: pointer; transition: 0.14s ease;
+    }
+    .bom-item:hover { border-color: rgba(56, 189, 248, 0.45); background: rgba(30, 41, 59, 0.72); }
+    .bom-item.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.2);
+    }
+    .bom-item.buy.active {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.2);
+    }
+    .bom-item-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 5px;
+    }
+    .bom-item-name { font-size: 10.7px; font-weight: 700; color: #f1f5f9; }
+    .bom-item-sub { font-size: 9.4px; color: var(--muted); margin-top: 2px; font-family: var(--mono); }
+    .bom-footer {
+      display: flex; gap: 5px; margin-top: 8px; padding-top: 7px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .bom-footer .bom-link { flex: 1; justify-content: center; padding: 5px 6px; }
 
     .panel-header {
       display: flex; align-items: center; justify-content: space-between;
@@ -407,7 +548,7 @@
     }
 
     @media (max-width: 1080px) {
-      .panel-right { width: 246px; }
+      .panel-right { width: 276px; }
       .panel-left { width: 288px; }
       #skyplot { width: 168px; height: 168px; }
     }
@@ -437,7 +578,7 @@
       <div class="brand-dot"></div>
       <div>
         <h1>Heavy-Duty 2-Axis Motorized Az/El Mount &mdash; v4.0</h1>
-        <p>66:1 Belt Drive &bull; 30205 Straight-Bore Cartridge &bull; Belleville Preload &bull; Build123d Exact B-Rep CAD</p>
+        <p>66:1 Belt Drive &bull; NEU 30205 (C=12) &bull; 4&times; Belleville &bull; Click Any Part for BOM</p>
       </div>
     </div>
 
@@ -449,6 +590,7 @@
         <button class="btn-sm" data-cam="exploded">Exploded</button>
         <button class="btn-sm" data-cam="top">Top</button>
         <button class="btn-sm" data-cam="zenith">Zenith 90&deg;</button>
+        <button class="btn-sm" id="btn-open-bom">Parts &amp; BOM</button>
       </nav>
       <a class="pill-link" href="https://github.com/Chrishack13/motorized-azel-heavy-mount" target="_blank" rel="noopener">
         GitHub Repo &rarr;
@@ -473,7 +615,7 @@
           <div class="choice-sub">Steel pier + flange adapter</div>
         </button>
         <button class="choice-btn" data-base="meade">
-          <div class="choice-name">Meade Tripod <span class="tag tag-orange">v3.0 Direct</span></div>
+          <div class="choice-name">Meade Tripod <span class="tag tag-orange">v3.1 Direct</span></div>
           <div class="choice-sub">Infinity 70 Direct-Hub &middot; no Y-fork (&le;5 kg)</div>
         </button>
       </div>
@@ -560,13 +702,17 @@
     </div>
   </aside>
 
-  <!-- Right Live Telemetry Panel -->
+  <!-- Right Live Telemetry & Clickable BOM Panel -->
   <aside class="panel panel-right" id="telem-panel">
     <div class="panel-header">
-      <span class="panel-title">Live Telemetry HUD</span>
+      <div class="tab-row">
+        <button class="tab-btn active" data-rtab="telemetry">Telemetry</button>
+        <button class="tab-btn" data-rtab="bom">Parts &amp; BOM</button>
+      </div>
       <span class="tag tag-green" id="status-badge">NOMINAL</span>
     </div>
     <div class="panel-body">
+      <div class="tab-pane active" id="tab-telemetry">
       <div class="skyplot-wrap">
         <canvas id="skyplot" width="392" height="392"></canvas>
         <div class="skyplot-caption">
@@ -633,6 +779,31 @@
           </div>
         </div>
       </div>
+      </div><!-- /tab-telemetry -->
+
+      <div class="tab-pane" id="tab-bom">
+        <div class="bom-filters">
+          <button class="bom-filter-btn active" data-bfilter="all">All (24)</button>
+          <button class="bom-filter-btn" data-bfilter="buy">Buy (10)</button>
+          <button class="bom-filter-btn" data-bfilter="print">3D Print (14)</button>
+        </div>
+        <div class="bom-toolbar">
+          <label class="chk-pill"><input type="checkbox" id="chk-xray" checked /> X-Ray Isolate</label>
+          <button class="btn-ghost" id="btn-focus-part">Focus</button>
+          <button class="btn-ghost" id="btn-clear-sel">Clear</button>
+        </div>
+        <div class="bom-detail" id="bom-detail">
+          <div class="bom-detail-title">Click any part in 3D or below</div>
+          <div class="bom-detail-note" style="margin:4px 0 0;">
+            Highlights exact location in X-Ray mode and shows sourced buy links or downloadable <code>.STEP</code> files for <code>v4.0</code>.
+          </div>
+        </div>
+        <div class="bom-list" id="bom-list"></div>
+        <div class="bom-footer">
+          <a class="bom-link buy" href="https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md" target="_blank" rel="noopener">Order List &rarr;</a>
+          <a class="bom-link" href="https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/azel_mount_v4_assembly.step" target="_blank" rel="noopener">Full .STEP &rarr;</a>
+        </div>
+      </div><!-- /tab-bom -->
     </div>
   </aside>
 
@@ -649,7 +820,7 @@
     <ul id="missing-list"></ul>
   </div>
 
-  <div class="hint-bar">Left-Drag: Orbit &bull; Scroll: Zoom &bull; Right-Drag: Pan</div>
+  <div class="hint-bar">Left-Drag: Orbit &bull; Click Part: Inspect BOM &bull; Scroll: Zoom &bull; Right-Drag: Pan</div>
 
   <script type="module">
     import * as THREE from 'three';
@@ -1001,12 +1172,289 @@
     }
 
     // ------------------------------------------------------------------
+    // Clickable BOM & 3D Parts Catalog (Synced with docs/ORDER_LIST.md)
+    // ------------------------------------------------------------------
+    const GH_STEP = 'https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/';
+    const GH_ORDER = 'https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md';
+    const BOM_CATALOG = [
+      // --- 10 Sourced / Purchased Items ---
+      {
+        id: 'buy_30205', kind: 'buy', qty: '4 pcs',
+        name: 'NEU 30205 Tapered Roller (C=12)',
+        spec: '25 × 52 × 16.25 mm, C = 12 mm',
+        note: '2× Azimuth cartridge (04a/04b tuned for C=12 mm) + 2× Elevation cheeks (O-arr). Measure actual C with calipers before printing 04a/04b!',
+        files: ['az_hardware_steel.stl', 'el_drive_hardware_steel.stl'],
+        links: [
+          { label: 'autopapa.gr (€4.79)', url: 'https://autopapa.gr/99930205-neu-royleman-30205-neu-25x52x16-25-15-12', buy: true },
+          { label: 'Koyo C=13 alt', url: 'https://krikellas.gr/%CF%80%CF%81%CE%BF%CF%8A%CF%8C%CE%BD%CF%84%CE%B1/%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD/%CE%BA%CF%89%CE%BD%CE%B9%CE%BA%CE%AC-%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD/%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD-koyo-30205-jr/', buy: true },
+        ],
+      },
+      {
+        id: 'buy_belleville', kind: 'buy', qty: '10 pcs',
+        name: 'Belleville Springs 60Si2MnA',
+        spec: '25 × 12.2 × 1.5 mm (DIN 2093 A)',
+        note: 'Buy 10 pcs pack. Stack 4× ()() opposing series per axis (4× Az top recess 08, 2× () per El end). Never parallel (())!',
+        files: ['az_hardware_steel.stl', 'el_shaft_steel_local.stl'],
+        links: [
+          { label: 'AliExpress (10 pcs)', url: 'https://www.aliexpress.com/item/1005007632580481.html', buy: true },
+        ],
+      },
+      {
+        id: 'buy_608', kind: 'buy', qty: '10 pcs',
+        name: '608-2RS Deep-Groove Bearings',
+        spec: '8 × 22 × 7 mm, rubber sealed',
+        note: '6 used (2× Az inter, 2× El open-top saddles, 2× stacked on 11c smooth idler) + 4 spare.',
+        files: ['az_hardware_steel.stl', 'el_drive_hardware_steel.stl'],
+        links: [
+          { label: 'AliExpress (10 pcs)', url: 'https://www.aliexpress.com/item/1005005083414639.html', buy: true },
+        ],
+      },
+      {
+        id: 'buy_gt2', kind: 'buy', qty: '2+2 pcs',
+        name: 'Stage 1: 240-2GT-6 + 16T GT2',
+        spec: '240 mm belt + 16T Alu (5mm bore, 6mm)',
+        note: 'Exact 6.0:1 reduction from NEMA 17 shaft to 07 (96T GT2) pulley (C1 = 58.35 mm).',
+        files: ['az_belts_rubber.stl', 'el_belts_rubber.stl', 'az_hardware_steel.stl', 'el_drive_hardware_steel.stl'],
+        links: [
+          { label: '240-2GT-6 Belt', url: 'https://www.aliexpress.com/item/32866199015.html', buy: true },
+          { label: '16T GT2 Pinion', url: 'https://www.aliexpress.com/item/1005008534249669.html', buy: true },
+        ],
+      },
+      {
+        id: 'buy_htd3m', kind: 'buy', qty: '2+2 pcs',
+        name: 'Stage 2: 600-3M-15 + 16T HTD-3M',
+        spec: '600 mm × 15 mm belt + 16T (8mm bore)',
+        note: 'Exact 11.0:1 reduction (66.0:1 total!). Check 16T HTD-3M total height ≤ 25 mm.',
+        files: ['az_belts_rubber.stl', 'el_belts_rubber.stl', 'az_hardware_steel.stl', 'el_drive_hardware_steel.stl'],
+        links: [
+          { label: '600-3M-15 Belt', url: 'https://www.aliexpress.com/item/1005009656170585.html', buy: true },
+          { label: 'RS UK OPTIBELT', url: 'https://uk.rs-online.com/web/p/timing-belts/0176478', buy: true },
+          { label: '16T HTD-3M Pinion', url: 'https://www.aliexpress.com/item/1005006478636325.html', buy: true },
+        ],
+      },
+      {
+        id: 'buy_rod8', kind: 'buy', qty: '2 pcs',
+        name: 'Ø8×100→72 mm Chrome Rods (D-flat)',
+        spec: 'Hardened h6 Ø8 mm, cut to 72 mm',
+        note: 'Grind 0.8 mm D-flat (7.20 mm chord) for 07 split D-hub clamp + backup M3 set screw.',
+        files: ['az_hardware_steel.stl', 'el_drive_hardware_steel.stl'],
+        links: [
+          { label: 'AliExpress (2 pcs)', url: 'https://www.aliexpress.com/item/1005001628031225.html', buy: true },
+        ],
+      },
+      {
+        id: 'buy_tubes', kind: 'buy', qty: '2 cuts',
+        name: 'Ø25×3 mm Seamless Steel Tubes',
+        spec: 'ID 19 mm: Az 105.5 mm / El 234.0 mm',
+        note: 'Source locally from steel yard (one ~45 cm piece yields both shafts). Drill Ø5.2 cross-pin holes after dry-fit.',
+        files: ['az_hardware_steel.stl', 'el_shaft_steel_local.stl'],
+        links: [
+          { label: '304 Backup (250mm)', url: 'https://www.aliexpress.com/item/1005008762206553.html', buy: true },
+          { label: 'Order List', url: GH_ORDER, buy: true },
+        ],
+      },
+      {
+        id: 'buy_m12', kind: 'buy', qty: 'Gr 8.8',
+        name: 'M12×140 & M12×280–285 Fasteners',
+        spec: 'DIN 933 + DIN 975 + 4× Nyloc + 6× DIN 9021',
+        note: 'Updated lengths for 4× ()() Belleville! Azimuth: M12×140 mm bolt. Elevation: cut Gr 8.8 rod to 280–285 mm.',
+        files: ['az_hardware_steel.stl', 'el_shaft_steel_local.stl'],
+        links: [
+          { label: 'Full Fastener List', url: GH_ORDER, buy: true },
+        ],
+      },
+      {
+        id: 'buy_nema17', kind: 'buy', qty: '2 pcs',
+        name: 'NEMA 17 Stepper (17HS4401)',
+        spec: '42×42×40 mm, 1.8°, 0.42 N·m',
+        note: 'Run 1.2 A RMS / Hold 0.55 A RMS via TMC2209 UART to keep motor case well below PETG Tg (80 °C).',
+        files: ['az_motor_nema17.stl', 'el_motor_nema17.stl'],
+        links: [
+          { label: 'BOM Section 4', url: 'https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/BOM.md', buy: true },
+        ],
+      },
+      {
+        id: 'buy_cw', kind: 'buy', qty: '2–3 pcs',
+        name: 'Counterweight Plates (Decathlon)',
+        spec: '1.25 kg or 2.5 kg, Ø28–30 mm bore',
+        note: 'Mounts directly onto 15 counterweight arm stubs with M12×80 Gr 8.8 bolts.',
+        files: ['el_counterweights_local.stl'],
+        requiresPayload: 'dish',
+        links: [
+          { label: 'Order List', url: GH_ORDER, buy: true },
+        ],
+      },
+
+      // --- 14 Printable PETG Part Groups (All 26 STEP files linked) ---
+      {
+        id: 'prt_04', kind: 'print', qty: '1 set',
+        name: '04 / 04a / 04b / 04c — Az Cartridge',
+        spec: 'PETG · 5–6 walls · Support-free',
+        note: 'Straight-bore Ø52.15 cartridge. 04a has 1.0 mm step & 04b is 19.25 mm for NEU 30205 (C=12 mm).',
+        files: ['az_housing_petg.stl'],
+        links: [
+          { label: '04.step', url: GH_STEP + '04_az_base_housing.step' },
+          { label: '04a.step', url: GH_STEP + '04a_az_top_retainer_ring.step' },
+          { label: '04b.step', url: GH_STEP + '04b_az_bottom_centering_cap.step' },
+          { label: '04c.step', url: GH_STEP + '04c_az_outer_cup_spacer.step' },
+        ],
+      },
+      {
+        id: 'prt_05', kind: 'print', qty: '1 set',
+        name: '05 / 05b — Dual-Pillar Az Pod',
+        spec: 'PETG · 5 walls · 45% Gyroid',
+        note: 'Dual pillars opposing HTD-3M pull with flat bolted 05b top cap (4× M4). Zero cantilever flex.',
+        files: ['az_drive_pod_petg.stl'],
+        links: [
+          { label: '05.step', url: GH_STEP + '05_az_drive_pod.step' },
+          { label: '05b.step', url: GH_STEP + '05b_az_pod_top_cap.step' },
+        ],
+      },
+      {
+        id: 'prt_06', kind: 'print', qty: '×2',
+        name: '06 — 176T HTD-3M Bull Pulley',
+        spec: 'PETG · 0.16 mm layer · 5 walls',
+        note: 'Exact B-Rep curvilinear teeth, 44° conical top flange (0.51% oh45). Slice .STEP with Arc Fitting G2/G3!',
+        files: ['az_bull_pulley_petg.stl', 'el_bull_pulley_local.stl'],
+        links: [
+          { label: '06.step', url: GH_STEP + '06_bull_pulley_176t_htd3m.step' },
+        ],
+      },
+      {
+        id: 'prt_07', kind: 'print', qty: '×2',
+        name: '07 — 96T GT2 Inter Pulley',
+        spec: 'PETG · 0.16 mm · 100% infill',
+        note: '43° ramp + split M4 pinch-clamp D-flat hub + backup M3 set screw. Zero slip on Ø8 rod.',
+        files: ['az_hardware_steel.stl', 'el_drive_hardware_steel.stl'],
+        links: [
+          { label: '07.step', url: GH_STEP + '07_inter_pulley_96t_gt2.step' },
+        ],
+      },
+      {
+        id: 'prt_08', kind: 'print', qty: '1 pc',
+        name: '08 — Azimuth Turret Deck',
+        spec: 'PETG · 6 walls · 45% Gyroid',
+        note: 'Top Ø44×7 mm recess for DIN 9021 + 4× ()() Belleville + M12 Nyloc. Radial Ø5.2 cross-pin locks tube.',
+        files: ['az_turret_deck_petg.stl'],
+        links: [
+          { label: '08.step', url: GH_STEP + '08_az_turret_deck.step' },
+        ],
+      },
+      {
+        id: 'prt_09_10', kind: 'print', qty: 'L + R',
+        name: '09 / 10 — Elevation Yoke Cheeks',
+        spec: 'PETG · 6 walls · 45% Gyroid',
+        note: 'Pre-oriented flat on inner face (0.78%–1.76% oh45). 10 includes AS5600 encoder tab cleared past 30205.',
+        files: ['el_yoke_cheeks_petg.stl'],
+        links: [
+          { label: '09_left.step', url: GH_STEP + '09_el_yoke_cheek_left.step' },
+          { label: '10_right.step', url: GH_STEP + '10_el_yoke_cheek_right.step' },
+        ],
+      },
+      {
+        id: 'prt_11', kind: 'print', qty: '1 set',
+        name: '11 / 11b×2 / 11c — El Drive Cradle',
+        spec: 'PETG · 5 walls · Support-free',
+        note: 'Rigid box frame with open-top 608-2RS saddles + bolt-on 11b caps + 11c smooth back-idler arm.',
+        files: ['el_rear_brace_petg.stl'],
+        links: [
+          { label: '11.step', url: GH_STEP + '11_el_yoke_rear_drive_brace.step' },
+          { label: '11b.step', url: GH_STEP + '11b_el_bearing_cap_608.step' },
+          { label: '11c.step', url: GH_STEP + '11c_el_belt_tensioner_arm.step' },
+        ],
+      },
+      {
+        id: 'prt_12', kind: 'print', qty: '1 + ×2',
+        name: '12 / 12b×2 — El Saddle Cradle',
+        spec: 'PETG · 6 walls · 45% Gyroid',
+        note: 'Split M5 pinch clamps + Ø5.2 cross-pins on Ø25 shaft + twin 31.0 mm 12b centering spacers.',
+        files: ['el_cradle_petg_local.stl'],
+        links: [
+          { label: '12.step', url: GH_STEP + '12_el_saddle_cradle.step' },
+          { label: '12b.step', url: GH_STEP + '12b_el_shaft_spacer.step' },
+        ],
+      },
+      {
+        id: 'prt_15', kind: 'print', qty: '×2 + ×2',
+        name: '15 / 15b — Counterweight Arm Hubs',
+        spec: 'PETG · 5 walls · Dead-flat Z=0',
+        note: 'M6 split clamp + Ø5.2 pin + Ø28 barbell stub. Optional zero-creep upgrade: Ø32×3×15 mm steel tube for 15b.',
+        files: ['el_counterweights_local.stl'],
+        requiresPayload: 'dish',
+        links: [
+          { label: '15.step', url: GH_STEP + '15_counterweight_arm_hub.step' },
+          { label: '15b.step', url: GH_STEP + '15b_el_preload_sleeve.step' },
+        ],
+      },
+      {
+        id: 'prt_14', kind: 'print', qty: '1 pc',
+        name: '14 — Dish Mast Bracket (opt.)',
+        spec: 'PETG · 6 walls · 50% Gyroid',
+        note: '42° gusseted bracket for 1.0 m offset parabolic dish with teardrop M8/mast bores.',
+        files: ['payload_dish_bracket_local.stl'],
+        requiresPayload: 'dish',
+        links: [
+          { label: '14.step', url: GH_STEP + '14_payload_dish_mast_bracket.step' },
+        ],
+      },
+      {
+        id: 'prt_13', kind: 'print', qty: '1 pc',
+        name: '13 — Vixen Dovetail Saddle (opt.)',
+        spec: 'PETG · 5 walls · 45% Gyroid',
+        note: '75° Vixen dovetail saddle for Meade Infinity 70 OTA & small telescopes.',
+        files: ['payload_vixen_saddle_local.stl'],
+        requiresPayload: 'telescope',
+        links: [
+          { label: '13.step', url: GH_STEP + '13_payload_vixen_saddle.step' },
+        ],
+      },
+      {
+        id: 'prt_16_17', kind: 'print', qty: '1 set',
+        name: '16 / 17 — Electronics Enclosure',
+        spec: 'PETG · 4 walls · 25% Gyroid',
+        note: 'Houses ESP32-S3, 2× TMC2209, Buck 24→5V, 3× GX16, 40 mm fan & 0.96" OLED lid.',
+        files: ['electronics_box_petg.stl'],
+        links: [
+          { label: '16_body.step', url: GH_STEP + '16_electronics_enclosure_body.step' },
+          { label: '17_lid.step', url: GH_STEP + '17_electronics_enclosure_lid.step' },
+        ],
+      },
+      {
+        id: 'prt_02', kind: 'print', qty: '1 pc',
+        name: '02 — Heavy Pier Adapter (opt.)',
+        spec: 'PETG · 6 walls · 50% Gyroid',
+        note: 'Optional adapter for heavy steel pier / surveyor tripod (skip for Meade v3.1 Direct-Hub!).',
+        files: ['base_adapter_pier_sub.stl'],
+        requiresBase: 'pier',
+        links: [
+          { label: '02_pier.step', url: GH_STEP + '02_base_adapter_heavy_pier.step' },
+          { label: '03_mast.step', url: GH_STEP + '03_mast_clamp_50mm_collar.step' },
+          { label: '01_meade_v2.step', url: GH_STEP + '01_base_adapter_meade_v2.step' },
+        ],
+      },
+      {
+        id: 'prt_18', kind: 'print', qty: 'PRINT 1st',
+        name: '18 — Fit-Test Calibration Gauge',
+        spec: 'PETG · 4 walls · 25% Gyroid',
+        note: 'Print FIRST! Stepped 30205, 608, Ø25, Ø8 D-flat bores & GT2/HTD-3M belt wrap test arcs.',
+        files: [],
+        links: [
+          { label: '18_gauge.step', url: GH_STEP + '18_fit_test_bearing_belt_gauge.step' },
+        ],
+      },
+    ];
+
+    // ------------------------------------------------------------------
     // State & Mesh Tracking
     // ------------------------------------------------------------------
     const loadedObjects = new Map(); // filename -> { object, explode, split?, left?, right? }
+    const pickableMeshes = [];       // all THREE.Mesh instances with userData.file & userData.orig
     const missingFiles = [];
     let loadedCount = 0;
     let attemptedCount = 0;
+    let selectedBomId = null;
+    let bomFilter = 'all';
+    let lastSiblings = [];
 
     let activeBase = 'pier';
     let activePayload = 'dish';
@@ -1089,12 +1537,25 @@
             geometry.computeVertexNormals();
 
             const split = item.splitBilateralX ? trySplitBilateralX(geometry, 6.0) : null;
+            const registerMesh = (m) => {
+              m.material = item.mat.clone();
+              m.userData.file = item.file;
+              m.userData.orig = {
+                emissive: m.material.emissive.getHex(),
+                emissiveIntensity: m.material.emissiveIntensity,
+                opacity: m.material.opacity,
+                transparent: m.material.transparent,
+                depthWrite: m.material.depthWrite,
+              };
+              m.castShadow = m.receiveShadow = true;
+              pickableMeshes.push(m);
+            };
             if (split) {
               const g = new THREE.Group();
               const mLeft = new THREE.Mesh(split.left, item.mat);
               const mRight = new THREE.Mesh(split.right, item.mat);
-              mLeft.castShadow = mLeft.receiveShadow = true;
-              mRight.castShadow = mRight.receiveShadow = true;
+              registerMesh(mLeft);
+              registerMesh(mRight);
               g.add(mLeft, mRight);
               item.parent.add(g);
               loadedObjects.set(item.file, {
@@ -1106,8 +1567,7 @@
               });
             } else {
               const mesh = new THREE.Mesh(geometry, item.mat);
-              mesh.castShadow = true;
-              mesh.receiveShadow = true;
+              registerMesh(mesh);
               item.parent.add(mesh);
               loadedObjects.set(item.file, {
                 object: mesh,
@@ -1604,7 +2064,239 @@
       renderer.render(scene, camera);
     }
 
+    // ------------------------------------------------------------------
+    // Interactive BOM Panel, X-Ray Highlighting & 3D Raycasting
+    // ------------------------------------------------------------------
+    function isVisibleInHierarchy(obj) {
+      let cur = obj;
+      while (cur) {
+        if (!cur.visible) return false;
+        cur = cur.parent;
+      }
+      return true;
+    }
+
+    function setRightTab(tabName) {
+      document.querySelectorAll('[data-rtab]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.rtab === tabName);
+      });
+      document.getElementById('tab-telemetry').classList.toggle('active', tabName === 'telemetry');
+      document.getElementById('tab-bom').classList.toggle('active', tabName === 'bom');
+      document.getElementById('btn-open-bom').classList.toggle('active', tabName === 'bom');
+    }
+
+    function applyHighlight() {
+      const item = BOM_CATALOG.find((x) => x.id === selectedBomId);
+      const xray = document.getElementById('chk-xray').checked;
+      const targetFiles = item ? new Set(item.files) : null;
+      const hiColor = (item && item.kind === 'buy') ? 0xf59e0b : 0x38bdf8;
+
+      for (const m of pickableMeshes) {
+        const orig = m.userData.orig;
+        const mat = m.material;
+        if (!targetFiles || targetFiles.size === 0) {
+          mat.emissive.setHex(orig.emissive);
+          mat.emissiveIntensity = orig.emissiveIntensity;
+          mat.opacity = orig.opacity;
+          mat.transparent = orig.transparent;
+          mat.depthWrite = orig.depthWrite;
+        } else if (targetFiles.has(m.userData.file)) {
+          mat.emissive.setHex(hiColor);
+          mat.emissiveIntensity = 0.42;
+          mat.opacity = 1.0;
+          mat.transparent = false;
+          mat.depthWrite = true;
+        } else if (xray) {
+          mat.emissive.setHex(orig.emissive);
+          mat.emissiveIntensity = orig.emissiveIntensity;
+          mat.opacity = 0.14;
+          mat.transparent = true;
+          mat.depthWrite = false;
+        } else {
+          mat.emissive.setHex(orig.emissive);
+          mat.emissiveIntensity = orig.emissiveIntensity;
+          mat.opacity = orig.opacity;
+          mat.transparent = orig.transparent;
+          mat.depthWrite = orig.depthWrite;
+        }
+        mat.needsUpdate = true;
+      }
+    }
+
+    function focusSelectedMeshes() {
+      const item = BOM_CATALOG.find((x) => x.id === selectedBomId);
+      if (!item || !item.files.length) return;
+      const targetFiles = new Set(item.files);
+      const box = new THREE.Box3();
+      let any = false;
+      for (const m of pickableMeshes) {
+        if (targetFiles.has(m.userData.file) && isVisibleInHierarchy(m)) {
+          box.expandByObject(m);
+          any = true;
+        }
+      }
+      if (!any || box.isEmpty()) return;
+      const center = box.getCenter(new THREE.Vector3());
+      const sphere = box.getBoundingSphere(new THREE.Sphere());
+      const dist = Math.max(360, sphere.radius * 3.1);
+      const dir = camera.position.clone().sub(controls.target).normalize();
+      if (dir.lengthSq() < 0.01) dir.set(1, 0.5, 1).normalize();
+      camLerpTarget = {
+        pos: center.clone().add(dir.multiplyScalar(dist)),
+        target: center,
+      };
+    }
+
+    function renderBomList() {
+      const listEl = document.getElementById('bom-list');
+      const items = BOM_CATALOG.filter((it) => bomFilter === 'all' || it.kind === bomFilter);
+      listEl.innerHTML = items.map((it) => {
+        const cls = ['bom-item', it.kind === 'buy' ? 'buy' : '', it.id === selectedBomId ? 'active' : ''].filter(Boolean).join(' ');
+        const tagCls = it.kind === 'buy' ? 'tag-amber' : 'tag-blue';
+        return `<button class="${cls}" data-bomid="${it.id}">
+          <div class="bom-item-row">
+            <span class="bom-item-name">${it.name}</span>
+            <span class="tag ${tagCls}">${it.qty}</span>
+          </div>
+          <div class="bom-item-sub">${it.spec}</div>
+        </button>`;
+      }).join('');
+      listEl.querySelectorAll('[data-bomid]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectBomItem(btn.dataset.bomid, { focus: true, siblings: [] });
+        });
+      });
+    }
+
+    function renderBomDetail() {
+      const el = document.getElementById('bom-detail');
+      const item = BOM_CATALOG.find((x) => x.id === selectedBomId);
+      if (!item) {
+        el.className = 'bom-detail';
+        el.innerHTML = `<div class="bom-detail-title">Click any part in 3D or below</div>
+          <div class="bom-detail-note" style="margin:4px 0 0;">
+            Highlights exact location in X-Ray mode and shows sourced buy links or downloadable <code>.STEP</code> files for <code>v4.0</code>.
+          </div>`;
+        return;
+      }
+      el.className = `bom-detail${item.kind === 'buy' ? ' buy' : ''}`;
+      const tagCls = item.kind === 'buy' ? 'tag-amber' : 'tag-blue';
+      const kindLbl = item.kind === 'buy' ? `BUY · ${item.qty}` : `PRINT · ${item.qty}`;
+      const linksHtml = (item.links || []).map((lk) =>
+        `<a class="bom-link${lk.buy ? ' buy' : ''}" href="${lk.url}" target="_blank" rel="noopener">${lk.label} &rarr;</a>`
+      ).join('');
+      let sibHtml = '';
+      if (lastSiblings.length > 1) {
+        sibHtml = `<div class="bom-siblings"><span class="bom-sib-lbl">Also in this mesh group:</span>` +
+          lastSiblings.filter((s) => s.id !== item.id).map((s) =>
+            `<button class="bom-sib-btn" data-sib="${s.id}">${s.name}</button>`
+          ).join('') + `</div>`;
+      }
+      el.innerHTML = `
+        <div class="bom-detail-head">
+          <span class="bom-detail-title">${item.name}</span>
+          <span class="tag ${tagCls}">${kindLbl}</span>
+        </div>
+        <div class="bom-detail-spec">${item.spec}</div>
+        <div class="bom-detail-note">${item.note}</div>
+        <div class="bom-links">${linksHtml}</div>
+        ${sibHtml}
+      `;
+      el.querySelectorAll('[data-sib]').forEach((b) => {
+        b.addEventListener('click', () => selectBomItem(b.dataset.sib, { focus: false, siblings: lastSiblings }));
+      });
+    }
+
+    function selectBomItem(id, { focus = false, siblings = [], scrollIntoView = false } = {}) {
+      selectedBomId = id;
+      lastSiblings = siblings;
+      const item = BOM_CATALOG.find((x) => x.id === id);
+      if (item) {
+        if (item.requiresBase && activeBase !== item.requiresBase) {
+          activeBase = item.requiresBase;
+          document.querySelectorAll('[data-base]').forEach((b) => b.classList.toggle('active', b.dataset.base === activeBase));
+          snapFloorToActiveBase();
+        }
+        if (item.requiresPayload && activePayload !== item.requiresPayload) {
+          activePayload = item.requiresPayload;
+          document.querySelectorAll('[data-payload]').forEach((b) => b.classList.toggle('active', b.dataset.payload === activePayload));
+        }
+        if (item.files && item.files.includes('el_counterweights_local.stl')) {
+          document.getElementById('chk-cw').checked = true;
+        }
+        applyState();
+      }
+      renderBomDetail();
+      renderBomList();
+      applyHighlight();
+      if (focus) focusSelectedMeshes();
+      if (scrollIntoView && id) {
+        const row = document.querySelector(`#bom-list [data-bomid="${id}"]`);
+        if (row) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+
+    function clearBomSelection() {
+      selectedBomId = null;
+      lastSiblings = [];
+      renderBomDetail();
+      renderBomList();
+      applyHighlight();
+    }
+
+    // Wire right-panel tabs, filters & toolbar
+    document.querySelectorAll('[data-rtab]').forEach((btn) => {
+      btn.addEventListener('click', () => setRightTab(btn.dataset.rtab));
+    });
+    document.getElementById('btn-open-bom').addEventListener('click', () => setRightTab('bom'));
+    document.querySelectorAll('[data-bfilter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        bomFilter = btn.dataset.bfilter;
+        document.querySelectorAll('[data-bfilter]').forEach((b) => b.classList.toggle('active', b.dataset.bfilter === bomFilter));
+        renderBomList();
+      });
+    });
+    document.getElementById('chk-xray').addEventListener('change', () => applyHighlight());
+    document.getElementById('btn-focus-part').addEventListener('click', () => focusSelectedMeshes());
+    document.getElementById('btn-clear-sel').addEventListener('click', () => clearBomSelection());
+
+    // 3D Click-to-Inspect Raycasting (ignores orbit drags >= 5 px)
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    let downPt = null;
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      if (e.button === 0) downPt = { x: e.clientX, y: e.clientY };
+    });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (!downPt || e.button !== 0) return;
+      const dist = Math.hypot(e.clientX - downPt.x, e.clientY - downPt.y);
+      downPt = null;
+      if (dist >= 5) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+      const visMeshes = pickableMeshes.filter(isVisibleInHierarchy);
+      const hits = raycaster.intersectObjects(visMeshes, false);
+      if (hits.length === 0) {
+        if (selectedBomId) clearBomSelection();
+        return;
+      }
+      const hitFile = hits[0].object.userData.file;
+      const matches = BOM_CATALOG.filter((it) => it.files.includes(hitFile));
+      if (matches.length > 0) {
+        setRightTab('bom');
+        if (bomFilter !== 'all' && !matches.some((m) => m.kind === bomFilter)) {
+          bomFilter = 'all';
+          document.querySelectorAll('[data-bfilter]').forEach((b) => b.classList.toggle('active', b.dataset.bfilter === 'all'));
+        }
+        selectBomItem(matches[0].id, { focus: false, siblings: matches, scrollIntoView: true });
+      }
+    });
+
     // Initialize immediately (non-blocking) so UI & Skyplot work even before STLs arrive
+    renderBomList();
+    renderBomDetail();
     updateLoadingPill();
     applyState();
     loadAllSTLs();

@@ -66,14 +66,14 @@ def bearing_608() -> bd.Part:
 def nema17_body() -> bd.Compound:
     """42x42x40 mm NEMA 17 body Z=0..40, boss Z=40..42, shaft Z=40..62."""
     body = _rrect(P.NEMA_W, P.NEMA_W, P.NEMA_H, r=3.8, z0=0.0)
-    boss = _cyl(P.NEMA_BOSS_D, 2.0, z0=P.NEMA_H)
-    shaft = _cyl(P.NEMA_SHAFT_D, P.NEMA_SHAFT_LEN, z0=P.NEMA_H)
+    boss = _cyl(P.NEMA_BOSS_D, 2.1, z0=P.NEMA_H - 0.1)
+    shaft = _cyl(P.NEMA_SHAFT_D, P.NEMA_SHAFT_LEN + 0.1, z0=P.NEMA_H - 0.1)
     return _compound([body + boss + shaft])
 
 
 def hex_bolt(d: float = 8.0, length: float = 25.0) -> bd.Part:
     head = _hex(d * 1.5, d * 0.65, z0=0.0)
-    shank = _cyl(d, length, z0=-length)
+    shank = _cyl(d, length + 0.1, z0=-length)
     return head + shank
 
 
@@ -421,6 +421,320 @@ def payload_telescope_meade70_local() -> bd.Compound:
     dew = _cyl(92.0, 100.0, z0=380.0).rotate(bd.Axis.X, -90.0).translate((0.0, 45.0, ota_z))
     foc = _cyl(46.0, 80.0, z0=-225.0).rotate(bd.Axis.X, -90.0).translate((0.0, 45.0, ota_z))
     return _compound([bar, *rings, ota, dew, foc])
+
+
+# ============================================================================
+# Individually Named & Color-Coded STEP Assembly Builder (6 Sub-Assemblies)
+# ============================================================================
+def _named_part(shape: bd.Shape, label: str, color: bd.Color) -> list[bd.Shape]:
+    """Attach STEP label & XCAF color AFTER transforms (transforms drop labels)."""
+    sols = list(shape.solids())
+    if not sols:
+        return []
+    out: list[bd.Shape] = []
+    if len(sols) == 1:
+        s = sols[0]
+        s.label = label
+        s.color = color
+        out.append(s)
+    else:
+        for i, s in enumerate(sols):
+            s.label = f"{label}_{i + 1}"
+            s.color = color
+            out.append(s)
+    return out
+
+
+def build_named_assembly_step(az_deg: float = -28.0, el_deg: float = 32.0) -> bd.Compound:
+    """Build complete v4.0 STEP assembly with every printed & purchased part named."""
+    c_petg_slate = bd.Color(0.22, 0.30, 0.42)
+    c_petg_dark = bd.Color(0.16, 0.21, 0.28)
+    c_petg_blue = bd.Color(0.08, 0.50, 0.82)
+    c_petg_cyan = bd.Color(0.08, 0.65, 0.88)
+    c_petg_orange = bd.Color(0.95, 0.46, 0.10)
+    c_petg_yoke = bd.Color(0.90, 0.36, 0.08)
+    c_steel = bd.Color(0.78, 0.81, 0.85)
+    c_bearing = bd.Color(0.68, 0.74, 0.82)
+    c_alu = bd.Color(0.86, 0.89, 0.93)
+    c_spring = bd.Color(0.88, 0.68, 0.22)
+    c_bolt = bd.Color(0.58, 0.63, 0.70)
+    c_motor = bd.Color(0.16, 0.19, 0.23)
+    c_belt = bd.Color(0.10, 0.11, 0.13)
+    c_iron = bd.Color(0.20, 0.23, 0.28)
+    c_bracket = bd.Color(0.55, 0.62, 0.70)
+
+    def tf_az(s: bd.Shape) -> bd.Shape:
+        return s.rotate(bd.Axis.Z, az_deg)
+
+    def tf_el(s: bd.Shape) -> bd.Shape:
+        return s.rotate(bd.Axis.X, el_deg).translate((0.0, 0.0, P.EL_Z)).rotate(bd.Axis.Z, az_deg)
+
+    # 1. Azimuth Base & Bearings (static)
+    sub_01: list[bd.Shape] = []
+    sub_01 += _named_part(PP.p04_az_base_housing_assembled(), "04_az_base_housing [PETG]", c_petg_slate)
+    sub_01 += _named_part(PP.p04a_az_top_retainer_ring_assembled(), "04a_az_top_retainer_ring_C12 [PETG]", c_petg_cyan)
+    sub_01 += _named_part(PP.p04b_az_bottom_centering_cap_assembled(), "04b_az_bottom_centering_cap_C12 [PETG]", c_petg_cyan)
+    sub_01 += _named_part(PP.p04c_az_outer_cup_spacer_assembled(), "04c_az_outer_cup_spacer [PETG]", c_petg_blue)
+    sub_01 += _named_part(
+        bearing_30205().translate((0.0, 0.0, P.AZ_CUP_LOW_Z0)),
+        "NEU_30205_Bearing_Az_Lower_25x52x16.25_C12", c_bearing,
+    )
+    sub_01 += _named_part(
+        bearing_30205().rotate(bd.Axis.X, 180.0).translate((0.0, 0.0, P.AZ_CUP_HIGH_Z1)),
+        "NEU_30205_Bearing_Az_Upper_25x52x16.25_C12", c_bearing,
+    )
+    az_tube = _cyl(P.SHAFT_MAIN_OD, P.SHAFT_AZ_LEN, z0=P.SHAFT_AZ_Z0) - _cyl(
+        P.SHAFT_MAIN_ID, P.SHAFT_AZ_LEN + 2.0, z0=P.SHAFT_AZ_Z0 - 1.0
+    )
+    sub_01 += _named_part(az_tube, "Steel_Tube_25x3_L105.5mm_Az_Shaft", c_steel)
+    az_bolt = _hex(19.0, 7.6, z0=4.5) + _cyl(12.0, P.M12_AZ_BOLT_LEN, z0=12.0)
+    sub_01 += _named_part(az_bolt, "M12x140_Gr8.8_Bolt_DIN933_Az_Preload", c_bolt)
+    sub_01 += _named_part(
+        _cyl(37.0, 3.0, z0=12.0) - _cyl(12.6, 5.0, z0=11.0),
+        "M12_DIN9021_Washer_Az_Lower", c_steel,
+    )
+    sub_01 += _named_part(
+        _cyl(37.0, 3.0, z0=121.0) - _cyl(12.6, 5.0, z0=120.0),
+        "M12_DIN9021_Washer_Az_Upper", c_steel,
+    )
+    sub_01 += _named_part(
+        _cyl(P.BELLEVILLE_OD, P.BELLEVILLE_STACK_AZ_H, z0=124.0)
+        - _cyl(P.BELLEVILLE_ID, P.BELLEVILLE_STACK_AZ_H + 2.0, z0=123.0),
+        "Belleville_4x_25x12.2x1.5_Opposing_Az", c_spring,
+    )
+    sub_01 += _named_part(
+        _hex(19.0, 12.0, z0=124.0 + P.BELLEVILLE_STACK_AZ_H)
+        - _cyl(11.0, 14.0, z0=123.0 + P.BELLEVILLE_STACK_AZ_H),
+        "M12_DIN985_Nyloc_Az_Top", c_bolt,
+    )
+    for idx, ang in enumerate(P.UNIV_BOLT_ANGLES, start=1):
+        rad = math.radians(ang)
+        bx, by = P.UNIV_BOLT_R * math.cos(rad), P.UNIV_BOLT_R * math.sin(rad)
+        sub_01 += _named_part(
+            hex_bolt(8.0, 28.0).translate((bx, by, P.UNIV_FLANGE_H)),
+            f"M8x30_Universal_Flange_Bolt_{idx}", c_bolt,
+        )
+    sub_01 += _named_part(
+        hex_bolt(6.0, 20.0).rotate(bd.Axis.X, -90.0).translate((0.0, -70.0, 22.0)),
+        "M6_Jackscrew_Az_Belt_Tensioner", c_bolt,
+    )
+
+    # 2. Azimuth Drive Pod 66:1 (static)
+    ix, iy = P.AZ_INTER_X, P.AZ_INTER_Y
+    sub_02: list[bd.Shape] = []
+    sub_02 += _named_part(PP.p05_az_drive_pod_assembled(), "05_az_drive_pod [PETG]", c_petg_blue)
+    sub_02 += _named_part(PP.p05b_az_pod_top_cap_assembled(), "05b_az_pod_top_cap [PETG]", c_petg_cyan)
+    sub_02 += _named_part(
+        inter_pulley_96t_gt2().rotate(bd.Axis.X, 180.0).translate((ix, iy, P.AZ_GT2_BELT_Z + 5.3)),
+        "07_inter_pulley_96t_gt2_Az [PETG]", c_petg_orange,
+    )
+    sub_02 += _named_part(
+        _cyl(P.SHAFT_INTER_D, P.SHAFT_INTER_LEN, z0=P.AZ_INTER_Z0, x=ix, y=iy),
+        "Chrome_Rod_8x72mm_Dflat_Az_Inter", c_steel,
+    )
+    sub_02 += _named_part(
+        bearing_608().translate((ix, iy, P.AZ_INTER_LOW_608_Z0)),
+        "608-2RS_Bearing_Az_Lower_8x22x7", c_bearing,
+    )
+    sub_02 += _named_part(
+        bearing_608().translate((ix, iy, P.AZ_INTER_HIGH_608_Z0)),
+        "608-2RS_Bearing_Az_Upper_8x22x7", c_bearing,
+    )
+    sub_02 += _named_part(
+        pinion_16t_gt2(centered=True).translate((P.AZ_MOTOR_X, P.AZ_MOTOR_Y, P.AZ_GT2_BELT_Z)),
+        "16T_GT2_Alu_Pinion_5mm_6mm_Az", c_alu,
+    )
+    sub_02 += _named_part(
+        pinion_16t_htd3m(centered=True).translate((ix, iy, P.AZ_HTD_BELT_Z)),
+        "16T_HTD3M_Alu_Pinion_8mm_15mm_Az", c_alu,
+    )
+    sub_02 += _named_part(
+        nema17_body().translate((P.AZ_MOTOR_X, P.AZ_MOTOR_Y, P.AZ_MOTOR_Z0)),
+        "NEMA17_17HS4401_Motor_Az", c_motor,
+    )
+    sub_02 += _named_part(
+        belt_loop_3d(
+            P.GT2_DP_LARGE * 0.5, P.C1_DIST, 0.0, P.GT2_DP_SMALL * 0.5, P.GT2_BELT_W, P.GT2_BELT_H
+        ).translate((ix, iy, P.AZ_GT2_BELT_Z)),
+        "240-2GT-6_Belt_Az_Stage1", c_belt,
+    )
+    sub_02 += _named_part(
+        belt_loop_3d(
+            P.HTD_DP_LARGE * 0.5, 0.0, -P.C2_DIST_AZ, P.HTD_DP_SMALL * 0.5, P.HTD_BELT_W, P.HTD_BELT_H
+        ).translate((0.0, 0.0, P.AZ_HTD_BELT_Z)),
+        "600-3M-15_Belt_Az_Stage2", c_belt,
+    )
+
+    # 3. Azimuth Turret & Yoke (rotates by Az)
+    sub_03: list[bd.Shape] = []
+    sub_03 += _named_part(tf_az(bull_pulley_176t_htd3m().translate((0.0, 0.0, P.AZ_BULL_Z0))), "06_bull_pulley_176t_htd3m_Az [PETG]", c_petg_orange)
+    sub_03 += _named_part(tf_az(PP.p08_az_turret_deck_assembled()), "08_az_turret_deck [PETG]", c_petg_slate)
+    sub_03 += _named_part(tf_az(PP.p09_el_yoke_cheek_left_assembled()), "09_el_yoke_cheek_left [PETG]", c_petg_yoke)
+    sub_03 += _named_part(tf_az(PP.p10_el_yoke_cheek_right_assembled()), "10_el_yoke_cheek_right [PETG]", c_petg_yoke)
+    sub_03 += _named_part(tf_az(PP.p11_el_rear_brace_assembled()), "11_el_yoke_rear_drive_brace [PETG]", c_petg_slate)
+    sub_03 += _named_part(tf_az(PP._p11b_cap_at(-26.5, 11.5)), "11b_el_bearing_cap_608_Left [PETG]", c_petg_cyan)
+    sub_03 += _named_part(tf_az(PP._p11b_cap_at(38.0, 9.0)), "11b_el_bearing_cap_608_Right [PETG]", c_petg_cyan)
+    sub_03 += _named_part(tf_az(PP.p11c_el_belt_tensioner_arm_assembled()), "11c_el_belt_tensioner_arm [PETG]", c_petg_blue)
+    for idx, ang in enumerate(P.HTD_BOLT_ANGLES, start=1):
+        rad = math.radians(ang)
+        bx, by = P.HTD_BOLT_R * math.cos(rad), P.HTD_BOLT_R * math.sin(rad)
+        sub_03 += _named_part(
+            tf_az(hex_bolt(6.0, 36.0).translate((bx, by, P.TURRET_Z1 - 6.5))),
+            f"M6x40_Az_Bull_Pulley_Bolt_{idx}", c_bolt,
+        )
+
+    # 4. Elevation Drive & Bearings (rotates by Az)
+    eiy, eiz = P.EL_INTER_Y, P.EL_INTER_Z
+    id_y, id_z = PP.EL_IDLER_POS_Y, PP.EL_IDLER_POS_Z
+    sub_04: list[bd.Shape] = []
+    sub_04 += _named_part(
+        tf_az(bearing_30205().rotate(bd.Axis.Y, -90.0).translate((-P.EL_CUP_INNER_X, 0.0, P.EL_Z))),
+        "NEU_30205_Bearing_El_Left_25x52x16.25_C12", c_bearing,
+    )
+    sub_04 += _named_part(
+        tf_az(bearing_30205().rotate(bd.Axis.Y, 90.0).translate((P.EL_CUP_INNER_X, 0.0, P.EL_Z))),
+        "NEU_30205_Bearing_El_Right_25x52x16.25_C12", c_bearing,
+    )
+    sub_04 += _named_part(
+        tf_az(_cyl(P.SHAFT_INTER_D, P.SHAFT_INTER_LEN, z0=P.EL_INTER_X0).rotate(bd.Axis.Y, 90.0).translate((0.0, eiy, eiz))),
+        "Chrome_Rod_8x72mm_Dflat_El_Inter", c_steel,
+    )
+    sub_04 += _named_part(
+        tf_az(bearing_608().rotate(bd.Axis.Y, 90.0).translate((P.EL_BRG_L_X0, eiy, eiz))),
+        "608-2RS_Bearing_El_Left_8x22x7", c_bearing,
+    )
+    sub_04 += _named_part(
+        tf_az(bearing_608().rotate(bd.Axis.Y, 90.0).translate((P.EL_BRG_R_X0, eiy, eiz))),
+        "608-2RS_Bearing_El_Right_8x22x7", c_bearing,
+    )
+    sub_04 += _named_part(
+        tf_az(bearing_608().rotate(bd.Axis.Y, 90.0).translate((-7.0, id_y, id_z))),
+        "608-2RS_Bearing_El_Idler_1_8x22x7", c_bearing,
+    )
+    sub_04 += _named_part(
+        tf_az(bearing_608().rotate(bd.Axis.Y, 90.0).translate((0.0, id_y, id_z))),
+        "608-2RS_Bearing_El_Idler_2_8x22x7", c_bearing,
+    )
+    sub_04 += _named_part(
+        tf_az(_cyl(8.0, 48.0, z0=-40.0).rotate(bd.Axis.Y, 90.0).translate((0.0, id_y, id_z))),
+        "M8x45_Idler_Axle_Bolt_11c", c_bolt,
+    )
+    sub_04 += _named_part(
+        tf_az(inter_pulley_96t_gt2().rotate(bd.Axis.Y, -90.0).translate((P.EL_GT2_X + 5.3, eiy, eiz))),
+        "07_inter_pulley_96t_gt2_El [PETG]", c_petg_orange,
+    )
+    sub_04 += _named_part(
+        tf_az(pinion_16t_gt2(centered=True).rotate(bd.Axis.Y, 90.0).translate((P.EL_GT2_X, P.EL_MOTOR_Y, P.EL_MOTOR_Z))),
+        "16T_GT2_Alu_Pinion_5mm_6mm_El", c_alu,
+    )
+    sub_04 += _named_part(
+        tf_az(pinion_16t_htd3m(centered=True).rotate(bd.Axis.Y, 90.0).translate((P.EL_HTD_X, eiy, eiz))),
+        "16T_HTD3M_Alu_Pinion_8mm_15mm_El", c_alu,
+    )
+    sub_04 += _named_part(
+        tf_az(nema17_body().rotate(bd.Axis.Y, 90.0).translate((-20.0, P.EL_MOTOR_Y, P.EL_MOTOR_Z))),
+        "NEMA17_17HS4401_Motor_El", c_motor,
+    )
+    sub_04 += _named_part(
+        tf_az(
+            belt_loop_3d(
+                P.GT2_DP_LARGE * 0.5, P.EL_MOTOR_Z - P.EL_INTER_Z, P.EL_MOTOR_Y - P.EL_INTER_Y,
+                P.GT2_DP_SMALL * 0.5, P.GT2_BELT_W, P.GT2_BELT_H,
+            ).rotate(bd.Axis.Y, -90.0).translate((P.EL_GT2_X, eiy, eiz))
+        ),
+        "240-2GT-6_Belt_El_Stage1", c_belt,
+    )
+    sub_04 += _named_part(
+        tf_az(
+            belt_loop_3d(
+                P.HTD_DP_LARGE * 0.5, P.EL_INTER_Z - P.EL_Z, P.EL_INTER_Y,
+                P.HTD_DP_SMALL * 0.5, P.HTD_BELT_W, P.HTD_BELT_H,
+            ).rotate(bd.Axis.Y, -90.0).translate((P.EL_HTD_X, 0.0, P.EL_Z))
+        ),
+        "600-3M-15_Belt_El_Stage2", c_belt,
+    )
+
+    # 5. Elevation Cradle, Shaft & Counterweights (rotates by El then Az)
+    ang = math.radians(P.CW_ARM_ANGLE_DEG)
+    tip_y = P.CW_ARM_R * math.cos(ang)
+    tip_z = P.CW_ARM_R * math.sin(ang)
+    bh = P.BELLEVILLE_STACK_EL_SIDE_H
+    sub_05: list[bd.Shape] = []
+    sub_05 += _named_part(
+        tf_el(bull_pulley_176t_htd3m().translate((0.0, 0.0, -P.HTD_BULL_H * 0.5)).rotate(bd.Axis.Y, 90.0)),
+        "06_bull_pulley_176t_htd3m_El [PETG]", c_petg_orange,
+    )
+    sub_05 += _named_part(tf_el(PP.p12_el_saddle_cradle_local()), "12_el_saddle_cradle [PETG]", c_petg_cyan)
+    sub_05 += _named_part(tf_el(PP.p12b_el_shaft_spacer_local(side=-1)), "12b_el_shaft_spacer_Left [PETG]", c_petg_blue)
+    sub_05 += _named_part(tf_el(PP.p12b_el_shaft_spacer_local(side=1)), "12b_el_shaft_spacer_Right [PETG]", c_petg_blue)
+    el_tube = (
+        _cyl(P.SHAFT_MAIN_OD, P.SHAFT_EL_LEN, z0=-P.SHAFT_EL_LEN * 0.5)
+        - _cyl(P.SHAFT_MAIN_ID, P.SHAFT_EL_LEN + 2.0, z0=-P.SHAFT_EL_LEN * 0.5 - 1.0)
+    ).rotate(bd.Axis.Y, 90.0)
+    sub_05 += _named_part(tf_el(el_tube), "Steel_Tube_25x3_L234.0mm_El_Shaft", c_steel)
+    sub_05 += _named_part(
+        tf_el(_cyl(12.0, P.M12_EL_ROD_LEN, z0=-P.M12_EL_ROD_LEN * 0.5).rotate(bd.Axis.Y, 90.0)),
+        "M12x282_Gr8.8_Threaded_Rod_DIN975_El", c_bolt,
+    )
+    for side_i, side_lbl in ((-1, "Left"), (1, "Right")):
+        sub_05 += _named_part(
+            tf_el(PP.p15b_el_preload_sleeve_local(side=side_i)),
+            f"15b_el_preload_sleeve_{side_lbl} [PETG_or_Steel_32x3]", c_petg_blue,
+        )
+        sub_05 += _named_part(
+            tf_el(PP.p15_counterweight_arm_hub_local(side=side_i)),
+            f"15_counterweight_arm_hub_{side_lbl} [PETG]", c_petg_slate,
+        )
+        wz0 = 118.0 if side_i > 0 else -121.0
+        sub_05 += _named_part(
+            tf_el((_cyl(37.0, 3.0, z0=wz0) - _cyl(12.6, 5.0, z0=wz0 - 1.0)).rotate(bd.Axis.Y, 90.0)),
+            f"M12_DIN9021_Washer_El_{side_lbl}", c_steel,
+        )
+        bz0 = 121.0 if side_i > 0 else -(121.0 + bh)
+        sub_05 += _named_part(
+            tf_el((_cyl(P.BELLEVILLE_OD, bh, z0=bz0) - _cyl(P.BELLEVILLE_ID, bh + 2.0, z0=bz0 - 1.0)).rotate(bd.Axis.Y, 90.0)),
+            f"Belleville_2x_25x12.2x1.5_Opposing_El_{side_lbl}", c_spring,
+        )
+        nz0 = (121.0 + bh) if side_i > 0 else -(121.0 + bh + 12.0)
+        sub_05 += _named_part(
+            tf_el((_hex(19.0, 12.0, z0=nz0) - _cyl(11.0, 14.0, z0=nz0 - 1.0)).rotate(bd.Axis.Y, 90.0)),
+            f"M12_DIN985_Nyloc_El_{side_lbl}", c_bolt,
+        )
+        px0 = P.CW_HUB_X1 if side_i > 0 else -(P.CW_HUB_X1 + P.CW_PLATE_T)
+        plate = (
+            _cyl(P.CW_PLATE_D, P.CW_PLATE_T, z0=px0) - _cyl(29.0, P.CW_PLATE_T + 2.0, z0=px0 - 1.0)
+        ).rotate(bd.Axis.Y, 90.0).translate((0.0, tip_y, tip_z))
+        sub_05 += _named_part(tf_el(plate), f"Decathlon_1.25kg_CW_Plate_{side_lbl}", c_iron)
+        cw_bolt = (
+            hex_bolt(12.0, 44.0).translate((0.0, 0.0, 142.0)).rotate(bd.Axis.Y, 90.0 if side_i > 0 else -90.0)
+            + _cyl(38.0, 6.0, z0=(P.CW_HUB_X1 + P.CW_PLATE_T) if side_i > 0 else -(P.CW_HUB_X1 + P.CW_PLATE_T + 6.0)).rotate(bd.Axis.Y, 90.0)
+        ).translate((0.0, tip_y, tip_z))
+        sub_05 += _named_part(tf_el(cw_bolt), f"M12x80_Gr8.8_CW_Retainer_{side_lbl}", c_bolt)
+
+    # 6. Payload Bracket & Electronics Enclosure (clear beside mount)
+    sub_06: list[bd.Shape] = []
+    sub_06 += _named_part(
+        tf_el(PP.p14_payload_dish_mast_bracket_local().translate((0.0, 0.0, P.DECK_TOP_Z_LOCAL))),
+        "14_payload_dish_mast_bracket [PETG]", c_bracket,
+    )
+    sub_06 += _named_part(
+        PP.p16_elec_body_local().translate((195.0, 0.0, 0.0)),
+        "16_electronics_enclosure_body [PETG]", c_petg_dark,
+    )
+    sub_06 += _named_part(
+        PP.p17_elec_lid_local().rotate(bd.Axis.X, 180.0).translate((195.0, 0.0, P.ELEC_BODY_H + P.ELEC_LID_H - 4.0)),
+        "17_electronics_enclosure_lid [PETG]", c_petg_slate,
+    )
+
+    groups = [
+        bd.Compound(label="01_Azimuth_Base_and_Bearings", children=sub_01),
+        bd.Compound(label="02_Azimuth_Drive_Pod_66to1", children=sub_02),
+        bd.Compound(label="03_Azimuth_Turret_and_Yoke", children=sub_03),
+        bd.Compound(label="04_Elevation_Drive_and_Bearings", children=sub_04),
+        bd.Compound(label="05_Elevation_Cradle_Shaft_and_CW", children=sub_05),
+        bd.Compound(label="06_Payload_and_Electronics", children=sub_06),
+    ]
+    return bd.Compound(label="azel_mount_v4", children=groups)
 
 
 # ============================================================================
