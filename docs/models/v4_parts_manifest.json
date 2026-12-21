@@ -1,0 +1,2404 @@
+{
+  "version": "4.0",
+  "groups": [
+    {
+      "id": "01_az_base",
+      "label": "01 Azimuth Base & Bearings"
+    },
+    {
+      "id": "02_az_drive",
+      "label": "02 Azimuth Drive Pod (66:1)"
+    },
+    {
+      "id": "03_turret_yoke",
+      "label": "03 Azimuth Turret & Yoke"
+    },
+    {
+      "id": "04_el_drive",
+      "label": "04 Elevation Drive & Bearings"
+    },
+    {
+      "id": "05_el_cradle_cw",
+      "label": "05 El Cradle, Shaft & CW"
+    },
+    {
+      "id": "06_base_payload_elec",
+      "label": "06 Base, Payloads & Electronics"
+    }
+  ],
+  "parts": [
+    {
+      "id": "p04_az_base_housing",
+      "title": "04 Az Base Housing",
+      "group": "01_az_base",
+      "kind": "print",
+      "typeKey": "p04",
+      "qty": "1 pc",
+      "spec": "PETG · 6 walls · Ø52.15 straight bore",
+      "note": "Drop-in serviceable straight-bore 30205 cartridge with clear front jackscrew lug & M4 pilot bores.",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        0,
+        0
+      ],
+      "links": [
+        {
+          "label": "04.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/04_az_base_housing.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p04a_top_retainer_ring",
+      "title": "04a Top Retainer Ring (C=12)",
+      "group": "01_az_base",
+      "kind": "print",
+      "typeKey": "p04a",
+      "qty": "1 pc",
+      "spec": "PETG · 100% infill · 1.0 mm inner step",
+      "note": "Locks upper NEU 30205 outer cup at Z=71.75 mm (0.00 mm axial gap). Pre-flipped flange-down for printing (0.00% oh45).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        0,
+        72
+      ],
+      "links": [
+        {
+          "label": "04a.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/04a_az_top_retainer_ring.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p04b_bottom_centering_cap",
+      "title": "04b Bottom Centering Cap (C=12)",
+      "group": "01_az_base",
+      "kind": "print",
+      "typeKey": "p04b",
+      "qty": "1 pc",
+      "spec": "PETG · 100% infill · 19.25 mm sleeve",
+      "note": "Supports lower NEU 30205 outer cup at Z=19.25 mm (0.00 mm gap) & keeps Ø22.3×3.6 Meade v3.1 dowel pocket.",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        0,
+        -58
+      ],
+      "links": [
+        {
+          "label": "04b.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/04b_az_bottom_centering_cap.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p04c_outer_cup_spacer",
+      "title": "04c Outer Cup Spacer",
+      "group": "01_az_base",
+      "kind": "print",
+      "typeKey": "p04c",
+      "qty": "1 pc",
+      "spec": "PETG · 100% infill · L = 28.50 mm",
+      "note": "Rigid spacer separating lower & upper 30205 outer cups in O-arrangement (Z=31.25..59.75).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        0,
+        32
+      ],
+      "links": [
+        {
+          "label": "04c.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/04c_az_outer_cup_spacer.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "hw_30205_az_lower",
+      "title": "NEU 30205 — Az Lower (C=12)",
+      "group": "01_az_base",
+      "kind": "buy",
+      "typeKey": "30205",
+      "qty": "1 of 4",
+      "spec": "25 × 52 × 16.25 mm (C = 12 mm)",
+      "note": "Large cone face DOWN toward 04b washer. Measure actual C with calipers before printing 04a/04b!",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        0,
+        -24
+      ],
+      "links": [
+        {
+          "label": "autopapa.gr (€4.79)",
+          "url": "https://autopapa.gr/99930205-neu-royleman-30205-neu-25x52x16-25-15-12",
+          "buy": true
+        },
+        {
+          "label": "Koyo C=13 alt",
+          "url": "https://krikellas.gr/%CF%80%CF%81%CE%BF%CF%8A%CF%8C%CE%BD%CF%84%CE%B1/%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD/%CE%BA%CF%89%CE%BD%CE%B9%CE%BA%CE%AC-%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD/%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD-koyo-30205-jr/",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_30205_az_upper",
+      "title": "NEU 30205 — Az Upper (C=12)",
+      "group": "01_az_base",
+      "kind": "buy",
+      "typeKey": "30205",
+      "qty": "1 of 4",
+      "spec": "25 × 52 × 16.25 mm (C = 12 mm)",
+      "note": "Large cone face UP toward 06 Az bull pulley (O-arrangement back-to-back).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        0,
+        56
+      ],
+      "links": [
+        {
+          "label": "autopapa.gr (€4.79)",
+          "url": "https://autopapa.gr/99930205-neu-royleman-30205-neu-25x52x16-25-15-12",
+          "buy": true
+        },
+        {
+          "label": "Koyo C=13 alt",
+          "url": "https://krikellas.gr/%CF%80%CF%81%CE%BF%CF%8A%CF%8C%CE%BD%CF%84%CE%B1/%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD/%CE%BA%CF%89%CE%BD%CE%B9%CE%BA%CE%AC-%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD/%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD-koyo-30205-jr/",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_tube_az_105_5",
+      "title": "Steel Tube Ø25×3 — Az Shaft",
+      "group": "01_az_base",
+      "kind": "buy",
+      "typeKey": "tube25",
+      "qty": "L = 105.5 mm",
+      "spec": "Seamless steel Ø25 × 3 mm (ID 19 mm)",
+      "note": "Cut locally from steel yard (~45 cm yields both Az & El tubes). File 2.3 mm groove for 08 tangential M5×45 lock!",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        0,
+        96
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        },
+        {
+          "label": "304 Backup (250mm)",
+          "url": "https://www.aliexpress.com/item/1005008762206553.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m12x140_bolt_az",
+      "title": "M12 × 140 Bolt Gr 8.8 (Az)",
+      "group": "01_az_base",
+      "kind": "buy",
+      "typeKey": "m12_az",
+      "qty": "1 pc",
+      "spec": "Hex DIN 933, Grade 8.8",
+      "note": "Upgraded from 135 mm to fit 4× ()() Belleville stack in 08 top recess. Clears El motor/belts (0.00 mm³).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        0,
+        -96
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m12_washer_az_lower",
+      "title": "DIN 9021 Washer — Az Lower",
+      "group": "01_az_base",
+      "kind": "buy",
+      "typeKey": "din9021",
+      "qty": "1 of 6",
+      "spec": "M12 heavy flat washer (Ø37 × 3 mm)",
+      "note": "Seats inside 04b recess under lower 30205 cone.",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        0,
+        -76
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m12_washer_az_upper",
+      "title": "DIN 9021 Washer — Az Upper",
+      "group": "01_az_base",
+      "kind": "buy",
+      "typeKey": "din9021",
+      "qty": "1 of 6",
+      "spec": "M12 heavy flat washer (Ø37 × 3 mm)",
+      "note": "Spreads Belleville load across Ø37 mm inside 08 recess — never put disc springs directly on PETG!",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        0,
+        128
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_belleville_4x_az",
+      "title": "Belleville 4× ()() — Az Stack",
+      "group": "01_az_base",
+      "kind": "buy",
+      "typeKey": "belleville",
+      "qty": "4 of 10 pcs",
+      "spec": "60Si2MnA 25 × 12.2 × 1.5 mm (Series A)",
+      "note": "Stack in opposing series ()() — NEVER parallel (()). Tighten gently ~1/7 turn past zero play.",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        0,
+        146
+      ],
+      "links": [
+        {
+          "label": "AliExpress (10 pcs)",
+          "url": "https://www.aliexpress.com/item/1005007632580481.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m12_nyloc_az",
+      "title": "M12 Nyloc Nut — Az Top",
+      "group": "01_az_base",
+      "kind": "buy",
+      "typeKey": "m12_nyloc",
+      "qty": "1 of 4",
+      "spec": "DIN 985 Nyloc",
+      "note": "Locks Azimuth bearing preload inside 08 top recess.",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        0,
+        166
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m8x30_flange_1",
+      "title": "M8×30 Flange Bolt #1",
+      "group": "01_az_base",
+      "kind": "buy",
+      "typeKey": "m8_flange",
+      "qty": "1 of 6",
+      "spec": "M8 × 30–35 mm + Nyloc",
+      "note": "Clamps Universal Flange (04) directly onto Meade v3.1 Direct-Hub or Heavy Pier Adapter (02).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        17.0,
+        0.0,
+        28
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m8x30_flange_2",
+      "title": "M8×30 Flange Bolt #2",
+      "group": "01_az_base",
+      "kind": "buy",
+      "typeKey": "m8_flange",
+      "qty": "1 of 6",
+      "spec": "M8 × 30–35 mm + Nyloc",
+      "note": "Clamps Universal Flange (04) directly onto Meade v3.1 Direct-Hub or Heavy Pier Adapter (02).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        8.500000000000002,
+        14.722431864335457,
+        28
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m8x30_flange_3",
+      "title": "M8×30 Flange Bolt #3",
+      "group": "01_az_base",
+      "kind": "buy",
+      "typeKey": "m8_flange",
+      "qty": "1 of 6",
+      "spec": "M8 × 30–35 mm + Nyloc",
+      "note": "Clamps Universal Flange (04) directly onto Meade v3.1 Direct-Hub or Heavy Pier Adapter (02).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        -8.499999999999996,
+        14.722431864335459,
+        28
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m8x30_flange_4",
+      "title": "M8×30 Flange Bolt #4",
+      "group": "01_az_base",
+      "kind": "buy",
+      "typeKey": "m8_flange",
+      "qty": "1 of 6",
+      "spec": "M8 × 30–35 mm + Nyloc",
+      "note": "Clamps Universal Flange (04) directly onto Meade v3.1 Direct-Hub or Heavy Pier Adapter (02).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        -17.0,
+        2.0818995585505003e-15,
+        28
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m8x30_flange_5",
+      "title": "M8×30 Flange Bolt #5",
+      "group": "01_az_base",
+      "kind": "buy",
+      "typeKey": "m8_flange",
+      "qty": "1 of 6",
+      "spec": "M8 × 30–35 mm + Nyloc",
+      "note": "Clamps Universal Flange (04) directly onto Meade v3.1 Direct-Hub or Heavy Pier Adapter (02).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        -8.500000000000007,
+        -14.722431864335455,
+        28
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m8x30_flange_6",
+      "title": "M8×30 Flange Bolt #6",
+      "group": "01_az_base",
+      "kind": "buy",
+      "typeKey": "m8_flange",
+      "qty": "1 of 6",
+      "spec": "M8 × 30–35 mm + Nyloc",
+      "note": "Clamps Universal Flange (04) directly onto Meade v3.1 Direct-Hub or Heavy Pier Adapter (02).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        8.500000000000002,
+        -14.722431864335457,
+        28
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m6_jackscrew_az",
+      "title": "M6 Jackscrew — Az Belt Tension",
+      "group": "01_az_base",
+      "kind": "buy",
+      "typeKey": "m6_jack",
+      "qty": "1 pc",
+      "spec": "M6 × 25–30 mm + captive hex nut",
+      "note": "Pushes dual-pillar pod (05) rearward to tension 600-3M-15 belt before locking 4× vertical M6 bolts.",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        -45,
+        0
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "p05_az_drive_pod",
+      "title": "05 Az Drive Pod (Dual-Pillar)",
+      "group": "02_az_drive",
+      "kind": "print",
+      "typeKey": "p05",
+      "qty": "1 pc",
+      "spec": "PETG · 5 walls · 12 mm sliding flange",
+      "note": "Dual vertical pillars opposing HTD-3M pull with open-upward lower 608 pocket & 2.0 mm air gap to 04 lug.",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        -140,
+        0
+      ],
+      "links": [
+        {
+          "label": "05.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/05_az_drive_pod.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p05b_az_pod_top_cap",
+      "title": "05b Az Pod Top Bearing Cap",
+      "group": "02_az_drive",
+      "kind": "print",
+      "typeKey": "p05b",
+      "qty": "1 pc",
+      "spec": "PETG · 100% infill · 4× M4",
+      "note": "Bolts flat across both -X/-Y pillars eliminating cantilever flex (0.00% oh45).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        -140,
+        74
+      ],
+      "links": [
+        {
+          "label": "05b.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/05b_az_pod_top_cap.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p07_96t_gt2_az",
+      "title": "07 96T GT2 Pulley — Az",
+      "group": "02_az_drive",
+      "kind": "print",
+      "typeKey": "p07",
+      "qty": "1 of 2",
+      "spec": "PETG · 0.16 mm · Split M4 D-flat hub",
+      "note": "Mounted HUB-DOWN. 43° conical ramp + M4 pinch clamp + M3 backup screw on Ø8 D-flat.",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        -175,
+        20
+      ],
+      "links": [
+        {
+          "label": "07.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/07_inter_pulley_96t_gt2.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "hw_rod_8x72_az",
+      "title": "Chrome Rod Ø8×72 (D-flat) — Az",
+      "group": "02_az_drive",
+      "kind": "buy",
+      "typeKey": "rod8",
+      "qty": "1 of 2",
+      "spec": "Hardened h6 Ø8×100 cut to 72 mm",
+      "note": "Grind 0.8 mm D-flat (7.20 mm chord) where 07 clamps + small flat for 16T HTD-3M grub screws.",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        -175,
+        -18
+      ],
+      "links": [
+        {
+          "label": "AliExpress (2 pcs)",
+          "url": "https://www.aliexpress.com/item/1005001628031225.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_608_az_lower",
+      "title": "608-2RS — Az Lower",
+      "group": "02_az_drive",
+      "kind": "buy",
+      "typeKey": "608",
+      "qty": "1 of 6",
+      "spec": "8 × 22 × 7 mm, rubber sealed",
+      "note": "Drops straight down into 05 open-upward pocket (Z=34..41).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        -175,
+        4
+      ],
+      "links": [
+        {
+          "label": "AliExpress (10 pcs)",
+          "url": "https://www.aliexpress.com/item/1005005083414639.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_608_az_upper",
+      "title": "608-2RS — Az Upper",
+      "group": "02_az_drive",
+      "kind": "buy",
+      "typeKey": "608",
+      "qty": "1 of 6",
+      "spec": "8 × 22 × 7 mm, rubber sealed",
+      "note": "Housed inside bolted 05b top cap (Z=96..103).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        -175,
+        62
+      ],
+      "links": [
+        {
+          "label": "AliExpress (10 pcs)",
+          "url": "https://www.aliexpress.com/item/1005005083414639.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_16t_gt2_az",
+      "title": "16T GT2 Alu Pinion — Az",
+      "group": "02_az_drive",
+      "kind": "buy",
+      "typeKey": "p16_gt2",
+      "qty": "1 of 2",
+      "spec": "16T GT2 · 5 mm bore · 6 mm belt",
+      "note": "Mounts direct on Az NEMA 17 shaft (Z=63.3 mm belt plane). Blue Loctite 243 on grub screws.",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        45,
+        -180,
+        12
+      ],
+      "links": [
+        {
+          "label": "AliExpress",
+          "url": "https://www.aliexpress.com/item/1005008534249669.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_16t_htd3m_az",
+      "title": "16T HTD-3M Alu Pinion — Az",
+      "group": "02_az_drive",
+      "kind": "buy",
+      "typeKey": "p16_htd",
+      "qty": "1 of 2",
+      "spec": "16T HTD-3M · 8 mm bore · 15 mm belt",
+      "note": "Confirm seller total height ≤ 25 mm! Drives 176T bull pulley (11.0:1).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        -175,
+        42
+      ],
+      "links": [
+        {
+          "label": "AliExpress",
+          "url": "https://www.aliexpress.com/item/1005006478636325.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_nema17_az",
+      "title": "NEMA 17 (17HS4401) — Az",
+      "group": "02_az_drive",
+      "kind": "buy",
+      "typeKey": "nema17",
+      "qty": "1 of 2",
+      "spec": "42×42×40 mm · 1.8° · 0.42 N·m",
+      "note": "Run 1.2 A RMS / Hold 0.55 A RMS via TMC2209 UART (safe PETG temp margin!).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        45,
+        -180,
+        -45
+      ],
+      "links": [
+        {
+          "label": "BOM Section 4",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/BOM.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_belt_240gt2_az",
+      "title": "240-2GT-6 Belt — Az Stage 1",
+      "group": "02_az_drive",
+      "kind": "buy",
+      "typeKey": "belt_gt2",
+      "qty": "1 of 2",
+      "spec": "240 mm closed loop, 6 mm wide",
+      "note": "Stage 1 (16T→96T = 6.0:1, C1 = 58.35 mm).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        25,
+        -165,
+        22
+      ],
+      "links": [
+        {
+          "label": "AliExpress",
+          "url": "https://www.aliexpress.com/item/32866199015.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_belt_600htd3m_az",
+      "title": "600-3M-15 Belt — Az Stage 2",
+      "group": "02_az_drive",
+      "kind": "buy",
+      "typeKey": "belt_htd",
+      "qty": "1 of 2",
+      "spec": "600 mm closed loop, 15 mm wide",
+      "note": "Stage 2 (16T→176T = 11.0:1, total 66.0:1!).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        0,
+        -90,
+        48
+      ],
+      "links": [
+        {
+          "label": "AliExpress",
+          "url": "https://www.aliexpress.com/item/1005009656170585.html",
+          "buy": true
+        },
+        {
+          "label": "RS UK OPTIBELT",
+          "url": "https://uk.rs-online.com/web/p/timing-belts/0176478",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "elec_pier_bracket",
+      "title": "Electronics Pier Clamp Bracket",
+      "group": "06_base_payload_elec",
+      "kind": "ref",
+      "typeKey": "elec_brkt",
+      "qty": "Pier mount",
+      "spec": "Clamps electronics enclosure to Ø114.3 mm pier",
+      "note": "Shown on heavy pier configuration (hidden on Meade tripod).",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        150,
+        -95,
+        0
+      ],
+      "links": [
+        {
+          "label": "BOM Section 4",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/BOM.md",
+          "buy": true
+        }
+      ],
+      "requiresBase": "pier"
+    },
+    {
+      "id": "p16_elec_body",
+      "title": "16 Electronics Enclosure Body",
+      "group": "06_base_payload_elec",
+      "kind": "print",
+      "typeKey": "p16",
+      "qty": "1 pc",
+      "spec": "PETG · 4 walls · 25% Gyroid",
+      "note": "Houses ESP32-S3, 2× TMC2209, Buck 24→5V, 3× GX16 aviation plugs & 40 mm fan.",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        175,
+        -115,
+        0
+      ],
+      "links": [
+        {
+          "label": "16_body.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/16_electronics_enclosure_body.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p17_elec_lid",
+      "title": "17 Electronics Enclosure Lid",
+      "group": "06_base_payload_elec",
+      "kind": "print",
+      "typeKey": "p17",
+      "qty": "1 pc",
+      "spec": "PETG · 4 walls · 4× M4×14",
+      "note": "Ventilated lid with 0.96\" SSD1306 OLED cutout.",
+      "source": "glb",
+      "file": "v4_az_static.glb",
+      "explode": [
+        175,
+        -185,
+        0
+      ],
+      "links": [
+        {
+          "label": "17_lid.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/17_electronics_enclosure_lid.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p06_176t_htd3m_az",
+      "title": "06 176T HTD-3M Bull Pulley — Az",
+      "group": "03_turret_yoke",
+      "kind": "print",
+      "typeKey": "p06",
+      "qty": "1 of 2",
+      "spec": "PETG · 0.16 mm · 44° conical flange",
+      "note": "Slice .STEP with Arc Fitting G2/G3 & Random Z-seam! 6× captive M6 pockets @ Ø68 BCD.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        0,
+        0,
+        108
+      ],
+      "links": [
+        {
+          "label": "06.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/06_bull_pulley_176t_htd3m.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p08_az_turret_deck",
+      "title": "08 Azimuth Turret Deck",
+      "group": "03_turret_yoke",
+      "kind": "print",
+      "typeKey": "p08",
+      "qty": "1 pc",
+      "spec": "PETG · 6 walls · Deep 11 mm M6 cbore",
+      "note": "Top Ø44×7 mm Belleville recess + tangential M5×45 collar lock (10.2 mm offset) + M5/M6 bolt grids.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        0,
+        0,
+        185
+      ],
+      "links": [
+        {
+          "label": "08.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/08_az_turret_deck.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "hw_m5x45_lock_08_az",
+      "title": "M5×45 Tangential Lock — 08 Az",
+      "group": "03_turret_yoke",
+      "kind": "buy",
+      "typeKey": "m5_lock",
+      "qty": "1 of 5",
+      "spec": "M5 × 45 mm + Nyloc (10.2 mm offset)",
+      "note": "Clears M12×140 by 1.7 mm & bites 2.3 mm into filed groove on Az Ø25×3 tube — 100% mechanical lock!",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        0,
+        68,
+        180
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m6x40_az_bull_1",
+      "title": "M6×40 Az Bull Bolt #1",
+      "group": "03_turret_yoke",
+      "kind": "buy",
+      "typeKey": "m6x40",
+      "qty": "1 of 6",
+      "spec": "M6 × 40 mm SHCS DIN 912",
+      "note": "Clamps 08 turret deck to 06 Az bull pulley (Ø68 BCD) engaging 4.6 mm of captive M6 nuts.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        6.800000000000001,
+        0.0,
+        215
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m6x40_az_bull_2",
+      "title": "M6×40 Az Bull Bolt #2",
+      "group": "03_turret_yoke",
+      "kind": "buy",
+      "typeKey": "m6x40",
+      "qty": "1 of 6",
+      "spec": "M6 × 40 mm SHCS DIN 912",
+      "note": "Clamps 08 turret deck to 06 Az bull pulley (Ø68 BCD) engaging 4.6 mm of captive M6 nuts.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        3.400000000000001,
+        5.888972745734183,
+        215
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m6x40_az_bull_3",
+      "title": "M6×40 Az Bull Bolt #3",
+      "group": "03_turret_yoke",
+      "kind": "buy",
+      "typeKey": "m6x40",
+      "qty": "1 of 6",
+      "spec": "M6 × 40 mm SHCS DIN 912",
+      "note": "Clamps 08 turret deck to 06 Az bull pulley (Ø68 BCD) engaging 4.6 mm of captive M6 nuts.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        -3.3999999999999986,
+        5.888972745734184,
+        215
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m6x40_az_bull_4",
+      "title": "M6×40 Az Bull Bolt #4",
+      "group": "03_turret_yoke",
+      "kind": "buy",
+      "typeKey": "m6x40",
+      "qty": "1 of 6",
+      "spec": "M6 × 40 mm SHCS DIN 912",
+      "note": "Clamps 08 turret deck to 06 Az bull pulley (Ø68 BCD) engaging 4.6 mm of captive M6 nuts.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        -6.800000000000001,
+        8.327598234202001e-16,
+        215
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m6x40_az_bull_5",
+      "title": "M6×40 Az Bull Bolt #5",
+      "group": "03_turret_yoke",
+      "kind": "buy",
+      "typeKey": "m6x40",
+      "qty": "1 of 6",
+      "spec": "M6 × 40 mm SHCS DIN 912",
+      "note": "Clamps 08 turret deck to 06 Az bull pulley (Ø68 BCD) engaging 4.6 mm of captive M6 nuts.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        -3.400000000000003,
+        -5.888972745734183,
+        215
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m6x40_az_bull_6",
+      "title": "M6×40 Az Bull Bolt #6",
+      "group": "03_turret_yoke",
+      "kind": "buy",
+      "typeKey": "m6x40",
+      "qty": "1 of 6",
+      "spec": "M6 × 40 mm SHCS DIN 912",
+      "note": "Clamps 08 turret deck to 06 Az bull pulley (Ø68 BCD) engaging 4.6 mm of captive M6 nuts.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        3.400000000000001,
+        -5.888972745734183,
+        215
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "p09_cheek_left",
+      "title": "09 El Yoke Cheek — Left",
+      "group": "03_turret_yoke",
+      "kind": "print",
+      "typeKey": "p09",
+      "qty": "1 pc",
+      "spec": "PETG · 6 walls · Outer side-entry M6",
+      "note": "Prints flat on inner face (0.56% oh45). Outer side-entry M6 pockets (Z=141..146.6) & 7 mm cbore @ Y=-44,+54.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        -115,
+        0,
+        235
+      ],
+      "links": [
+        {
+          "label": "09_left.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/09_el_yoke_cheek_left.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p10_cheek_right",
+      "title": "10 El Yoke Cheek — Right",
+      "group": "03_turret_yoke",
+      "kind": "print",
+      "typeKey": "p10",
+      "qty": "1 pc",
+      "spec": "PETG · 6 walls · AS5600 encoder tab",
+      "note": "Includes AS5600 mount cleared past 30205 bore + outer side-entry M6 pockets (1.53% oh45).",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        115,
+        0,
+        235
+      ],
+      "links": [
+        {
+          "label": "10_right.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/10_el_yoke_cheek_right.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p11_el_drive_cradle",
+      "title": "11 El Under-Axis Drive Cradle",
+      "group": "03_turret_yoke",
+      "kind": "print",
+      "typeKey": "p11",
+      "qty": "1 pc",
+      "spec": "PETG · 5 walls · Side-entry M4 slots",
+      "note": "Rigid bolted box frame, open-top 608 saddles, shifted -X idler boss (2 mm clear of motor) & rear M6 @ Y=+54.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        0,
+        68,
+        215
+      ],
+      "links": [
+        {
+          "label": "11.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/11_el_yoke_rear_drive_brace.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p11b_cap_608_left",
+      "title": "11b 608 Bearing Cap — Left",
+      "group": "03_turret_yoke",
+      "kind": "print",
+      "typeKey": "p11b",
+      "qty": "1 of 2",
+      "spec": "PETG · 100% infill · 42.4 mm wide",
+      "note": "Bolts down onto 11 left open-top saddle (2× M4×20 into side-entry slots).",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        -45,
+        78,
+        265
+      ],
+      "links": [
+        {
+          "label": "11b.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/11b_el_bearing_cap_608.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p11b_cap_608_right",
+      "title": "11b 608 Bearing Cap — Right",
+      "group": "03_turret_yoke",
+      "kind": "print",
+      "typeKey": "p11b",
+      "qty": "1 of 2",
+      "spec": "PETG · 100% infill · 42.4 mm wide",
+      "note": "Bolts down onto 11 right open-top saddle (2× M4×20 into side-entry slots).",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        45,
+        78,
+        265
+      ],
+      "links": [
+        {
+          "label": "11b.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/11b_el_bearing_cap_608.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p11c_idler_arm",
+      "title": "11c El Belt Tensioner Arm",
+      "group": "03_turret_yoke",
+      "kind": "print",
+      "typeKey": "p11c",
+      "qty": "1 pc",
+      "spec": "PETG · 100% infill · 0.00% oh45",
+      "note": "Mounts with 2× M5×20 (stops 1.0 mm clear of NEMA 17 motor!). Carries 2× 608-2RS smooth idler.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        -95,
+        -20,
+        255
+      ],
+      "links": [
+        {
+          "label": "11c.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/11c_el_belt_tensioner_arm.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "hw_30205_el_left",
+      "title": "NEU 30205 — El Left (C=12)",
+      "group": "04_el_drive",
+      "kind": "buy",
+      "typeKey": "30205",
+      "qty": "1 of 4",
+      "spec": "25 × 52 × 16.25 mm (C = 12 mm)",
+      "note": "Cup seats inward at X=-66.75; cone proud 1.0 mm at X=-83.0. Direct GO for C=12 mm!",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        -185,
+        0,
+        260
+      ],
+      "links": [
+        {
+          "label": "autopapa.gr (€4.79)",
+          "url": "https://autopapa.gr/99930205-neu-royleman-30205-neu-25x52x16-25-15-12",
+          "buy": true
+        },
+        {
+          "label": "Koyo C=13 alt",
+          "url": "https://krikellas.gr/%CF%80%CF%81%CE%BF%CF%8A%CF%8C%CE%BD%CF%84%CE%B1/%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD/%CE%BA%CF%89%CE%BD%CE%B9%CE%BA%CE%AC-%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD/%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD-koyo-30205-jr/",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_30205_el_right",
+      "title": "NEU 30205 — El Right (C=12)",
+      "group": "04_el_drive",
+      "kind": "buy",
+      "typeKey": "30205",
+      "qty": "1 of 4",
+      "spec": "25 × 52 × 16.25 mm (C = 12 mm)",
+      "note": "Cup seats inward at X=+66.75; cone proud 1.0 mm at X=+83.0. Direct GO for C=12 mm!",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        185,
+        0,
+        260
+      ],
+      "links": [
+        {
+          "label": "autopapa.gr (€4.79)",
+          "url": "https://autopapa.gr/99930205-neu-royleman-30205-neu-25x52x16-25-15-12",
+          "buy": true
+        },
+        {
+          "label": "Koyo C=13 alt",
+          "url": "https://krikellas.gr/%CF%80%CF%81%CE%BF%CF%8A%CF%8C%CE%BD%CF%84%CE%B1/%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD/%CE%BA%CF%89%CE%BD%CE%B9%CE%BA%CE%AC-%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD/%CF%81%CE%BF%CF%85%CE%BB%CE%B5%CE%BC%CE%AC%CE%BD-koyo-30205-jr/",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_rod_8x72_el",
+      "title": "Chrome Rod Ø8×72 (D-flat) — El",
+      "group": "04_el_drive",
+      "kind": "buy",
+      "typeKey": "rod8",
+      "qty": "1 of 2",
+      "spec": "Hardened h6 Ø8×100 cut to 72 mm",
+      "note": "Grind 0.8 mm D-flat (7.20 mm chord) for 07 (96T GT2) + small flat for 16T HTD-3M.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        0,
+        118,
+        250
+      ],
+      "links": [
+        {
+          "label": "AliExpress (2 pcs)",
+          "url": "https://www.aliexpress.com/item/1005001628031225.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_608_el_left",
+      "title": "608-2RS — El Left Saddle",
+      "group": "04_el_drive",
+      "kind": "buy",
+      "typeKey": "608",
+      "qty": "1 of 6",
+      "spec": "8 × 22 × 7 mm, rubber sealed",
+      "note": "Drops straight down into 11 left open-top saddle under 11b cap.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        -32,
+        118,
+        250
+      ],
+      "links": [
+        {
+          "label": "AliExpress (10 pcs)",
+          "url": "https://www.aliexpress.com/item/1005005083414639.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_608_el_right",
+      "title": "608-2RS — El Right Saddle",
+      "group": "04_el_drive",
+      "kind": "buy",
+      "typeKey": "608",
+      "qty": "1 of 6",
+      "spec": "8 × 22 × 7 mm, rubber sealed",
+      "note": "Drops straight down into 11 right open-top saddle under 11b cap.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        52,
+        118,
+        250
+      ],
+      "links": [
+        {
+          "label": "AliExpress (10 pcs)",
+          "url": "https://www.aliexpress.com/item/1005005083414639.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_608_el_idler_1",
+      "title": "608-2RS — El Idler #1",
+      "group": "04_el_drive",
+      "kind": "buy",
+      "typeKey": "608",
+      "qty": "1 of 6",
+      "spec": "8 × 22 × 7 mm, stacked pair",
+      "note": "Back-to-back smooth idler roller on 11c tensioning 600-3M-15 belt.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        -95,
+        -55,
+        280
+      ],
+      "links": [
+        {
+          "label": "AliExpress (10 pcs)",
+          "url": "https://www.aliexpress.com/item/1005005083414639.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_608_el_idler_2",
+      "title": "608-2RS — El Idler #2",
+      "group": "04_el_drive",
+      "kind": "buy",
+      "typeKey": "608",
+      "qty": "1 of 6",
+      "spec": "8 × 22 × 7 mm, stacked pair",
+      "note": "Second 608-2RS forming 14 mm wide smooth roller for 15 mm belt.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        -75,
+        -55,
+        280
+      ],
+      "links": [
+        {
+          "label": "AliExpress (10 pcs)",
+          "url": "https://www.aliexpress.com/item/1005005083414639.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m8x45_idler_bolt",
+      "title": "M8×45 Idler Axle Bolt",
+      "group": "04_el_drive",
+      "kind": "buy",
+      "typeKey": "m8_idler",
+      "qty": "1 pc",
+      "spec": "M8 × 45 mm + Nyloc + 2 washers",
+      "note": "Supports stacked 608-2RS idler bearings on 11c arm.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        -120,
+        -55,
+        280
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "p07_96t_gt2_el",
+      "title": "07 96T GT2 Pulley — El",
+      "group": "04_el_drive",
+      "kind": "print",
+      "typeKey": "p07",
+      "qty": "1 of 2",
+      "spec": "PETG · 0.16 mm · Split M4 D-flat hub",
+      "note": "Hub faces -X toward motor (X=+15..+25). Teeth centered at X=+31.30 mm.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        35,
+        138,
+        255
+      ],
+      "links": [
+        {
+          "label": "07.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/07_inter_pulley_96t_gt2.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "hw_16t_gt2_el",
+      "title": "16T GT2 Alu Pinion — El",
+      "group": "04_el_drive",
+      "kind": "buy",
+      "typeKey": "p16_gt2",
+      "qty": "1 of 2",
+      "spec": "16T GT2 · 5 mm bore · 6 mm belt",
+      "note": "Mounts on El NEMA 17 shaft (X=+31.30 mm belt plane).",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        35,
+        -75,
+        250
+      ],
+      "links": [
+        {
+          "label": "AliExpress",
+          "url": "https://www.aliexpress.com/item/1005008534249669.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_16t_htd3m_el",
+      "title": "16T HTD-3M Alu Pinion — El",
+      "group": "04_el_drive",
+      "kind": "buy",
+      "typeKey": "p16_htd",
+      "qty": "1 of 2",
+      "spec": "16T HTD-3M · 8 mm bore · 15 mm belt",
+      "note": "Centered at X=0 mm. Confirm seller total height ≤ 25 mm!",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        0,
+        140,
+        260
+      ],
+      "links": [
+        {
+          "label": "AliExpress",
+          "url": "https://www.aliexpress.com/item/1005006478636325.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_nema17_el",
+      "title": "NEMA 17 (17HS4401) — El",
+      "group": "04_el_drive",
+      "kind": "buy",
+      "typeKey": "nema17",
+      "qty": "1 of 2",
+      "spec": "42×42×40 mm · 1.8° · 0.42 N·m",
+      "note": "1.0 mm clear of 11c M5×20 bolts! Run 1.2 A RMS / Hold 0.55 A RMS.",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        -50,
+        -95,
+        240
+      ],
+      "links": [
+        {
+          "label": "BOM Section 4",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/BOM.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_belt_240gt2_el",
+      "title": "240-2GT-6 Belt — El Stage 1",
+      "group": "04_el_drive",
+      "kind": "buy",
+      "typeKey": "belt_gt2",
+      "qty": "1 of 2",
+      "spec": "240 mm closed loop, 6 mm wide",
+      "note": "Stage 1 (16T→96T = 6.0:1, C1 = 58.35 mm).",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        75,
+        0,
+        265
+      ],
+      "links": [
+        {
+          "label": "AliExpress",
+          "url": "https://www.aliexpress.com/item/32866199015.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_belt_600htd3m_el",
+      "title": "600-3M-15 Belt — El Stage 2",
+      "group": "04_el_drive",
+      "kind": "buy",
+      "typeKey": "belt_htd",
+      "qty": "1 of 2",
+      "spec": "600 mm closed loop, 15 mm wide",
+      "note": "Stage 2 tensioned by 11c dual 608-2RS smooth back-idler (total 66.0:1!).",
+      "source": "glb",
+      "file": "v4_az_rotating.glb",
+      "explode": [
+        0,
+        35,
+        295
+      ],
+      "links": [
+        {
+          "label": "AliExpress",
+          "url": "https://www.aliexpress.com/item/1005009656170585.html",
+          "buy": true
+        },
+        {
+          "label": "RS UK OPTIBELT",
+          "url": "https://uk.rs-online.com/web/p/timing-belts/0176478",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "p06_176t_htd3m_el",
+      "title": "06 176T HTD-3M Bull Pulley — El",
+      "group": "05_el_cradle_cw",
+      "kind": "print",
+      "typeKey": "p06",
+      "qty": "1 of 2",
+      "spec": "PETG · 0.16 mm · 44° conical flange",
+      "note": "Bolted through 12 straddle arms (6× M6×75 @ Ø68 BCD).",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        0,
+        0,
+        -40
+      ],
+      "links": [
+        {
+          "label": "06.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/06_bull_pulley_176t_htd3m.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p12_el_saddle_cradle",
+      "title": "12 El Saddle Cradle",
+      "group": "05_el_cradle_cw",
+      "kind": "print",
+      "typeKey": "p12",
+      "qty": "1 pc",
+      "spec": "PETG · 6 walls · Split M5 + M5×45 locks",
+      "note": "108×104 universal 80×80 M6 deck with split clamps & tangential M5×45 lock bolts at Z=+10.2 mm.",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        0,
+        0,
+        92
+      ],
+      "links": [
+        {
+          "label": "12.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/12_el_saddle_cradle.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p12b_spacer_left",
+      "title": "12b Shaft Spacer — Left",
+      "group": "05_el_cradle_cw",
+      "kind": "print",
+      "typeKey": "p12b",
+      "qty": "1 of 2",
+      "spec": "PETG · 100% infill · L = 31.0 mm",
+      "note": "Centers 12 cradle rigidly between clamp boss (±35.2) & 30205 inner cone (±66.2).",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        -55,
+        0,
+        0
+      ],
+      "links": [
+        {
+          "label": "12b.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/12b_el_shaft_spacer.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "hw_m5x45_lock_12_left",
+      "title": "M5×45 Tangential Lock — 12 Left",
+      "group": "05_el_cradle_cw",
+      "kind": "buy",
+      "typeKey": "m5_lock",
+      "qty": "1 of 5",
+      "spec": "M5 × 45 mm + Nyloc (10.2 mm offset)",
+      "note": "Clears M12×282 rod by 1.7 mm & bites 2.3 mm into filed groove on El Ø25×3 tube.",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        -32,
+        65,
+        22
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "p12b_spacer_right",
+      "title": "12b Shaft Spacer — Right",
+      "group": "05_el_cradle_cw",
+      "kind": "print",
+      "typeKey": "p12b",
+      "qty": "1 of 2",
+      "spec": "PETG · 100% infill · L = 31.0 mm",
+      "note": "Centers 12 cradle rigidly between clamp boss (±35.2) & 30205 inner cone (±66.2).",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        55,
+        0,
+        0
+      ],
+      "links": [
+        {
+          "label": "12b.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/12b_el_shaft_spacer.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "hw_m5x45_lock_12_right",
+      "title": "M5×45 Tangential Lock — 12 Right",
+      "group": "05_el_cradle_cw",
+      "kind": "buy",
+      "typeKey": "m5_lock",
+      "qty": "1 of 5",
+      "spec": "M5 × 45 mm + Nyloc (10.2 mm offset)",
+      "note": "Clears M12×282 rod by 1.7 mm & bites 2.3 mm into filed groove on El Ø25×3 tube.",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        32,
+        65,
+        22
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_tube_el_234",
+      "title": "Steel Tube Ø25×3 — El Shaft",
+      "group": "05_el_cradle_cw",
+      "kind": "buy",
+      "typeKey": "tube25",
+      "qty": "L = 234.0 mm",
+      "spec": "Seamless steel Ø25 × 3 mm (ID 19 mm)",
+      "note": "Spans X=-117..+117 mm. Clamped & tangentially locked to 12 & both 15 CW hubs.",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        0,
+        -45,
+        0
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        },
+        {
+          "label": "304 Backup (250mm)",
+          "url": "https://www.aliexpress.com/item/1005008762206553.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m12x282_rod_el",
+      "title": "M12×282 Threaded Rod Gr 8.8",
+      "group": "05_el_cradle_cw",
+      "kind": "buy",
+      "typeKey": "m12_el",
+      "qty": "1 pc",
+      "spec": "DIN 975 Gr 8.8 (cut 280–285 mm from 1 m)",
+      "note": "Upgraded from 265 mm so both M12 Nylocs fully engage with DIN 9021 + 2× () Belleville per side!",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        0,
+        -90,
+        0
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "p15b_preload_sleeve_left",
+      "title": "15b Preload Sleeve — Left",
+      "group": "05_el_cradle_cw",
+      "kind": "print",
+      "typeKey": "p15b",
+      "qty": "1 of 2",
+      "spec": "PETG · 100% · L = 15 mm (or steel Ø32×3)",
+      "note": "Bridges 30205 inner cone (±83) to 15 CW arm hub (±98). Optional steel ring upgrade for 0% creep!",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        -95,
+        0,
+        0
+      ],
+      "links": [
+        {
+          "label": "15b.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/15b_el_preload_sleeve.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p15_cw_arm_left",
+      "title": "15 CW Arm Hub — Left",
+      "group": "05_el_cradle_cw",
+      "kind": "print",
+      "typeKey": "p15",
+      "qty": "1 of 2",
+      "spec": "PETG · 5 walls · M6 clamp + M5×45 lock",
+      "note": "Dead-flat inner face prints on Z=0 (1.90% oh45). Mechanically locked at -135° via tangential M5×45!",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        -140,
+        -15,
+        -15
+      ],
+      "links": [
+        {
+          "label": "15.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/15_counterweight_arm_hub.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "hw_m5x45_lock_15_left",
+      "title": "M5×45 Tangential Lock — 15 Left",
+      "group": "05_el_cradle_cw",
+      "kind": "buy",
+      "typeKey": "m5_lock",
+      "qty": "1 of 5",
+      "spec": "M5 × 45 mm + Nyloc (10.2 mm offset)",
+      "note": "Exact perpendicular cotter-bolt: clears M12 rod by 1.7 mm & bites 2.3 mm into El Ø25×3 tube!",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        -140,
+        -52,
+        -52
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m12_washer_el_left",
+      "title": "DIN 9021 Washer — El Left",
+      "group": "05_el_cradle_cw",
+      "kind": "buy",
+      "typeKey": "din9021",
+      "qty": "1 of 6",
+      "spec": "M12 heavy flat washer (Ø37 × 3 mm)",
+      "note": "Protects 15 outer face under Belleville springs.",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        -185,
+        0,
+        0
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_belleville_2x_el_left",
+      "title": "Belleville 2× () — El Left",
+      "group": "05_el_cradle_cw",
+      "kind": "buy",
+      "typeKey": "belleville",
+      "qty": "2 of 10 pcs",
+      "spec": "60Si2MnA 25 × 12.2 × 1.5 mm (opposing ())",
+      "note": "Total 4× ()() across El axis (2× () per side). NEVER stack parallel (()).",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        -212,
+        0,
+        0
+      ],
+      "links": [
+        {
+          "label": "AliExpress (10 pcs)",
+          "url": "https://www.aliexpress.com/item/1005007632580481.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m12_nyloc_el_left",
+      "title": "M12 Nyloc Nut — El Left",
+      "group": "05_el_cradle_cw",
+      "kind": "buy",
+      "typeKey": "m12_nyloc",
+      "qty": "1 of 4",
+      "spec": "DIN 985 Nyloc",
+      "note": "Fully engages M12×280–285 Gr 8.8 threaded rod.",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        -238,
+        0,
+        0
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_cw_plate_left",
+      "title": "1.25 kg CW Plate — Left",
+      "group": "05_el_cradle_cw",
+      "kind": "buy",
+      "typeKey": "cw_plate",
+      "qty": "1 of 2–3",
+      "spec": "Decathlon Ø28–30 mm cast-iron plate",
+      "note": "Balances 1.0 m offset parabolic dish neutrally around El pivot.",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        -195,
+        -55,
+        -55
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ],
+      "cwOptional": true
+    },
+    {
+      "id": "hw_m12x80_cw_bolt_left",
+      "title": "M12×80 CW Bolt — Left",
+      "group": "05_el_cradle_cw",
+      "kind": "buy",
+      "typeKey": "m12_cw",
+      "qty": "1 of 2",
+      "spec": "M12 × 80 mm DIN 933 Gr 8.8",
+      "note": "Secures Decathlon barbell plate into captive M12 nut inside 15 tip.",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        -245,
+        -55,
+        -55
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ],
+      "cwOptional": true
+    },
+    {
+      "id": "p15b_preload_sleeve_right",
+      "title": "15b Preload Sleeve — Right",
+      "group": "05_el_cradle_cw",
+      "kind": "print",
+      "typeKey": "p15b",
+      "qty": "1 of 2",
+      "spec": "PETG · 100% · L = 15 mm (or steel Ø32×3)",
+      "note": "Bridges 30205 inner cone (±83) to 15 CW arm hub (±98). Optional steel ring upgrade for 0% creep!",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        95,
+        0,
+        0
+      ],
+      "links": [
+        {
+          "label": "15b.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/15b_el_preload_sleeve.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "p15_cw_arm_right",
+      "title": "15 CW Arm Hub — Right",
+      "group": "05_el_cradle_cw",
+      "kind": "print",
+      "typeKey": "p15",
+      "qty": "1 of 2",
+      "spec": "PETG · 5 walls · M6 clamp + M5×45 lock",
+      "note": "Dead-flat inner face prints on Z=0 (1.90% oh45). Mechanically locked at -135° via tangential M5×45!",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        140,
+        -15,
+        -15
+      ],
+      "links": [
+        {
+          "label": "15.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/15_counterweight_arm_hub.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "hw_m5x45_lock_15_right",
+      "title": "M5×45 Tangential Lock — 15 Right",
+      "group": "05_el_cradle_cw",
+      "kind": "buy",
+      "typeKey": "m5_lock",
+      "qty": "1 of 5",
+      "spec": "M5 × 45 mm + Nyloc (10.2 mm offset)",
+      "note": "Exact perpendicular cotter-bolt: clears M12 rod by 1.7 mm & bites 2.3 mm into El Ø25×3 tube!",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        140,
+        -52,
+        -52
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m12_washer_el_right",
+      "title": "DIN 9021 Washer — El Right",
+      "group": "05_el_cradle_cw",
+      "kind": "buy",
+      "typeKey": "din9021",
+      "qty": "1 of 6",
+      "spec": "M12 heavy flat washer (Ø37 × 3 mm)",
+      "note": "Protects 15 outer face under Belleville springs.",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        185,
+        0,
+        0
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_belleville_2x_el_right",
+      "title": "Belleville 2× () — El Right",
+      "group": "05_el_cradle_cw",
+      "kind": "buy",
+      "typeKey": "belleville",
+      "qty": "2 of 10 pcs",
+      "spec": "60Si2MnA 25 × 12.2 × 1.5 mm (opposing ())",
+      "note": "Total 4× ()() across El axis (2× () per side). NEVER stack parallel (()).",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        212,
+        0,
+        0
+      ],
+      "links": [
+        {
+          "label": "AliExpress (10 pcs)",
+          "url": "https://www.aliexpress.com/item/1005007632580481.html",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_m12_nyloc_el_right",
+      "title": "M12 Nyloc Nut — El Right",
+      "group": "05_el_cradle_cw",
+      "kind": "buy",
+      "typeKey": "m12_nyloc",
+      "qty": "1 of 4",
+      "spec": "DIN 985 Nyloc",
+      "note": "Fully engages M12×280–285 Gr 8.8 threaded rod.",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        238,
+        0,
+        0
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "hw_cw_plate_right",
+      "title": "1.25 kg CW Plate — Right",
+      "group": "05_el_cradle_cw",
+      "kind": "buy",
+      "typeKey": "cw_plate",
+      "qty": "1 of 2–3",
+      "spec": "Decathlon Ø28–30 mm cast-iron plate",
+      "note": "Balances 1.0 m offset parabolic dish neutrally around El pivot.",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        195,
+        -55,
+        -55
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ],
+      "cwOptional": true
+    },
+    {
+      "id": "hw_m12x80_cw_bolt_right",
+      "title": "M12×80 CW Bolt — Right",
+      "group": "05_el_cradle_cw",
+      "kind": "buy",
+      "typeKey": "m12_cw",
+      "qty": "1 of 2",
+      "spec": "M12 × 80 mm DIN 933 Gr 8.8",
+      "note": "Secures Decathlon barbell plate into captive M12 nut inside 15 tip.",
+      "source": "glb",
+      "file": "v4_el_rotating.glb",
+      "explode": [
+        245,
+        -55,
+        -55
+      ],
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ],
+      "cwOptional": true
+    },
+    {
+      "id": "base_heavy_pier_steel",
+      "title": "Heavy Steel Pier (Ref)",
+      "group": "06_base_payload_elec",
+      "kind": "ref",
+      "typeKey": "pier",
+      "qty": "Ref",
+      "spec": "Ø114.3 mm steel tripod pier",
+      "note": "Heavy base rated for 1.0 m offset dish & 40 km/h winds.",
+      "source": "stl",
+      "file": "base_heavy_pier_steel.stl",
+      "parentGroup": "pier",
+      "explode": [
+        0,
+        0,
+        0
+      ],
+      "requiresBase": "pier",
+      "links": [
+        {
+          "label": "Order List",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/docs/ORDER_LIST.md",
+          "buy": true
+        }
+      ]
+    },
+    {
+      "id": "p02_base_adapter_pier",
+      "title": "02 Heavy Pier Adapter (opt.)",
+      "group": "06_base_payload_elec",
+      "kind": "print",
+      "typeKey": "p02",
+      "qty": "1 pc",
+      "spec": "PETG · 6 walls · 50% Gyroid",
+      "note": "Universal Flange → Heavy Pier adapter (skip on Meade v3.1 Direct-Hub!).",
+      "source": "stl",
+      "file": "base_adapter_pier_sub.stl",
+      "parentGroup": "pier",
+      "explode": [
+        0,
+        0,
+        85
+      ],
+      "requiresBase": "pier",
+      "links": [
+        {
+          "label": "02.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/02_base_adapter_heavy_pier.step",
+          "buy": false
+        },
+        {
+          "label": "03_mast.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/03_mast_clamp_50mm_collar.step",
+          "buy": false
+        },
+        {
+          "label": "01_v2.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/01_base_adapter_meade_v2.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "meade_tripod_alu",
+      "title": "Meade Tripod Legs (Alu Ref)",
+      "group": "06_base_payload_elec",
+      "kind": "ref",
+      "typeKey": "meade",
+      "qty": "Ref",
+      "spec": "Meade Infinity 70 aluminum legs",
+      "note": "Preserved v3.1 tripod model (≤ 5 kg payloads).",
+      "source": "stl",
+      "file": "base_meade_tripod_alu.stl",
+      "parentGroup": "meade",
+      "explode": [
+        0,
+        0,
+        0
+      ],
+      "requiresBase": "meade",
+      "links": []
+    },
+    {
+      "id": "meade_tripod_black",
+      "title": "Meade Tripod Hubs (Ref)",
+      "group": "06_base_payload_elec",
+      "kind": "ref",
+      "typeKey": "meade",
+      "qty": "Ref",
+      "spec": "Meade Infinity 70 collars",
+      "note": "Preserved v3.1 tripod hubs.",
+      "source": "stl",
+      "file": "base_meade_tripod_black.stl",
+      "parentGroup": "meade",
+      "explode": [
+        0,
+        0,
+        15
+      ],
+      "requiresBase": "meade",
+      "links": []
+    },
+    {
+      "id": "meade_v31_direct_hub",
+      "title": "Meade v3.1 Direct-Hub Base",
+      "group": "06_base_payload_elec",
+      "kind": "ref",
+      "typeKey": "meade_hub",
+      "qty": "Ref",
+      "spec": "Direct-Hub Triple-Lock (no Y-fork)",
+      "note": "Bolts straight onto 04 Universal Flange via 6× M8×30 with exact Ø22.3×3.6 dowel pocket!",
+      "source": "stl",
+      "file": "base_meade_v2_adapter.stl",
+      "parentGroup": "meade",
+      "explode": [
+        0,
+        0,
+        90
+      ],
+      "requiresBase": "meade",
+      "links": [
+        {
+          "label": "Meade v3.1 Repo",
+          "url": "https://github.com/Chrishack13/meade-infinity70-modular-mount",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "meade_v31_hw",
+      "title": "Meade v3.1 Hardware (Ref)",
+      "group": "06_base_payload_elec",
+      "kind": "ref",
+      "typeKey": "meade_hub",
+      "qty": "Ref",
+      "spec": "Tripod mounting hardware",
+      "note": "Mating bolts & centering hardware for Meade v3.1 Direct-Hub.",
+      "source": "stl",
+      "file": "base_adapter_meade_sub.stl",
+      "parentGroup": "meade",
+      "explode": [
+        0,
+        0,
+        155
+      ],
+      "requiresBase": "meade",
+      "links": []
+    },
+    {
+      "id": "p14_dish_mast_bracket",
+      "title": "14 Dish Mast Bracket (opt.)",
+      "group": "06_base_payload_elec",
+      "kind": "print",
+      "typeKey": "p14",
+      "qty": "1 pc",
+      "spec": "PETG · 6 walls · 50% Gyroid",
+      "note": "42° gusseted bracket for 1.0 m offset dish with teardrop bores (support-free).",
+      "source": "stl",
+      "file": "payload_dish_bracket_local.stl",
+      "parentGroup": "elPivot",
+      "explode": [
+        0,
+        75,
+        145
+      ],
+      "requiresPayload": "dish",
+      "links": [
+        {
+          "label": "14.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/14_payload_dish_mast_bracket.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "payload_dish_1m",
+      "title": "1.0 m Offset Dish (Ref)",
+      "group": "06_base_payload_elec",
+      "kind": "ref",
+      "typeKey": "dish",
+      "qty": "Ref",
+      "spec": "Ø1.0 m parabolic offset dish",
+      "note": "Reference RF payload; stow El=90° above 40 km/h sustained wind.",
+      "source": "stl",
+      "file": "payload_dish_1m_local.stl",
+      "parentGroup": "elPivot",
+      "explode": [
+        0,
+        145,
+        210
+      ],
+      "requiresPayload": "dish",
+      "links": []
+    },
+    {
+      "id": "p13_vixen_saddle",
+      "title": "13 Vixen Dovetail Saddle (opt.)",
+      "group": "06_base_payload_elec",
+      "kind": "print",
+      "typeKey": "p13",
+      "qty": "1 pc",
+      "spec": "PETG · 5 walls · 45% Gyroid",
+      "note": "75° Vixen dovetail saddle for Meade Infinity 70 OTA & small telescopes.",
+      "source": "stl",
+      "file": "payload_vixen_saddle_local.stl",
+      "parentGroup": "elPivot",
+      "explode": [
+        0,
+        50,
+        125
+      ],
+      "requiresPayload": "telescope",
+      "links": [
+        {
+          "label": "13.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/13_payload_vixen_saddle.step",
+          "buy": false
+        }
+      ]
+    },
+    {
+      "id": "payload_meade70",
+      "title": "Meade Infinity 70 OTA (Ref)",
+      "group": "06_base_payload_elec",
+      "kind": "ref",
+      "typeKey": "telescope",
+      "qty": "Ref",
+      "spec": "70 mm refractor OTA",
+      "note": "Shifted forward along dovetail for balance & 0.00 mm³ El=90° clearance above 05b.",
+      "source": "stl",
+      "file": "payload_telescope_meade70_local.stl",
+      "parentGroup": "elPivot",
+      "explode": [
+        0,
+        125,
+        195
+      ],
+      "requiresPayload": "telescope",
+      "links": []
+    },
+    {
+      "id": "p18_fit_test_gauge",
+      "title": "18 Fit-Test Gauge (PRINT 1st!)",
+      "group": "06_base_payload_elec",
+      "kind": "print",
+      "typeKey": "p18",
+      "qty": "1 pc",
+      "spec": "PETG · 4 walls · 25% Gyroid",
+      "note": "Print FIRST! Stepped 30205, 608, Ø25, Ø8 D-flat bores & GT2/HTD-3M belt wrap test arcs.",
+      "source": "catalog",
+      "file": "",
+      "explode": [
+        0,
+        0,
+        0
+      ],
+      "links": [
+        {
+          "label": "18_gauge.step",
+          "url": "https://github.com/Chrishack13/motorized-azel-heavy-mount/blob/main/step/printed_parts/18_fit_test_bearing_belt_gauge.step",
+          "buy": false
+        }
+      ]
+    }
+  ]
+}

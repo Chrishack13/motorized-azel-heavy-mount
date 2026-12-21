@@ -19,6 +19,7 @@ from pathlib import Path
 
 def register_mime_types() -> None:
     mimetypes.add_type("model/stl", ".stl")
+    mimetypes.add_type("model/gltf-binary", ".glb")
     mimetypes.add_type("application/javascript", ".js")
     mimetypes.add_type("application/javascript", ".mjs")
     mimetypes.add_type("text/css", ".css")
@@ -30,6 +31,7 @@ class ViewerHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
     extensions_map = {
         **http.server.SimpleHTTPRequestHandler.extensions_map,
         ".stl": "model/stl",
+        ".glb": "model/gltf-binary",
         ".js": "application/javascript",
         ".mjs": "application/javascript",
         ".css": "text/css",

@@ -104,6 +104,8 @@ def export_modular_pbr_models() -> tuple[dict[str, bd.Shape], list[str]]:
         except Exception as exc:
             errors.append(f"model:{name}: {exc}")
             print(f"  [FAIL] model:{name}: {exc}")
+    print(f"\n=== Step 2b/5: Exporting 3 individually named PBR GLBs + v4_parts_manifest.json ===")
+    AM.export_named_viewer_glbs(MODELS_DIR)
     return built, errors
 
 
