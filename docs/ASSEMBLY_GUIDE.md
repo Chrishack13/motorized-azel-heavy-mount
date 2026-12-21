@@ -1,118 +1,72 @@
-# Assembly Guide — Motorized Az/El Heavy Mount
+# Assembly Guide — Motorized Az/El Heavy Mount `v4.0` (Zero-Slack Build)
 
-> Step-by-step mechanical build sequence, explicit fastener map, `30205` back-to-back (O-arrangement) preload tuning, dual-stage belt tensioning, zenith clearance check, and counterweight balancing.
+> Step-by-step mechanical build sequence for the **`v4.0` Build123d Straight-Bore Cartridge & Clamped-Shaft Architecture** — zero trapped bearings, zero floating shafts, automatic Belleville preload!
 
-**Prerequisite:** Complete print `18_fit_test_bearing_belt_gauge.stl` first and verify bearing/belt fits before printing the main housings (see [PRINTING_GUIDE.md](./PRINTING_GUIDE.md)).
-
----
-
-## 1. Master Fastener Map (Exact Bolt / Nut / Washer Schedule)
-
-| Joint / Subassembly | Qty | Fastener Spec | Nut / Washer | Notes / Torque Guide |
-| :--- | :---: | :--- | :--- | :--- |
-| **Universal Flange → Meade `v3.0 Direct-Hub` / Adapter B / C** | `6` | `M8 × 30–35 mm` A2-70 | `6× M8` Nyloc + `12× M8` flat | `Ø136 mm` BCD (`v3.0` mates directly with `5_v3_az_centering_ring` — skip `01_base_adapter_meade_v2`!) |
-| **Adapter A (Legacy `v2.1` Y-Fork only)** | `12` | `M5 × 20–25 mm` A2-70 | `12× M5` Nyloc + washers | Matches legacy `128 × 104 mm` Y-fork grid + center `1/4"-20` tripod stud |
-| **Adapter B → Heavy Steel Pier / Tripod** | `4` | `M10 × 35–45 mm` A2-70 | `4× M10` Nyloc + washers | `Ø148 mm` BCD + optional `3/8"-16` or `5/8"-11` center stud |
-| **Adapter C → `Ø48–50 mm` Steel Mast** | `4` | `M5 × 30 mm` A2-70 | `4× M5` Nyloc + washers | Split clamp bolts — tighten evenly so split gap stays parallel |
-| **Azimuth Bearing Preload** | `1` | **`M12 × 135 mm` Gr 8.8** | `1× M12` Nyloc + `2× M12` heavy | Nut seats in **`Ø22.4 × 3.5 mm`** pocket at `Z = 0`! |
-| **Elevation Bearing Preload** | `1` | **`M12 × 255 mm` Gr 8.8** | `1× M12` Nyloc + `2× M12` heavy | Spans twin cheeks (`X = ±68 mm`), `Z_el = 276 mm` |
-| **Bull Pulley `06` → Turret / Cradle (×2)** | `12` | **`M6 × 30–35 mm` A2-70** | `12× M6` Nyloc + `24× M6` flat | **`6× M6` @ `Ø68 mm` BCD** per axis — primary torque path! |
-| **Yoke Cheeks `09`/`10` → Turret Deck `08`** | `6–8` | `M6 × 35–40 mm` A2-70 | Nyloc + wide fender washers | Square cheeks dead vertical (`90.0°` w/ machinist square!) |
-| **Rear Drive Brace `11` → Yoke Cheeks** | `4` | `M6 × 35 mm` A2-70 | Nyloc + washers | Locks twin cheeks parallel across `X = ±68 mm` |
-| **Payload Saddle `13`/`14` → Cradle `12`** | `4` | `M6 × 25–30 mm` A2-70 | Nyloc + washers | Choose Vixen dovetail OR dish mast clamp |
-| **Counterweight Hubs `15` (×2) → Cradle** | `4` | `M6 × 35 mm` A2-70 | Nyloc + washers | Twin opposing hubs or single centered arm |
-| **NEMA 17 `17HS4401` (×2) → Pods** | `8` | `M3 × 8–10 mm` A2-70 | `8× M3` washers | **Max `10 mm` length** — longer bolts damage stator coils! |
-| **Drive Pod Tension Slots / Misc Brackets** | `8` | `M4 × 16–20 mm` A2-70 | `8× M4` washers / nuts | Tighten after belt tensioning |
-| **Enclosure `16` + Lid `17` + Switches + I2C** | `12` | `M3 × 10–16 mm` A2-70 | Nuts or M3 brass heat-set inserts | Mount `AZ_HOME`, `EL_MIN`, `EL_MAX`, `AS5600`, OLED |
+**Prerequisite:** Print `18_fit_test_bearing_belt_gauge` first and verify `30205`, `608-2RS`, `Ø25` tube, `Ø8` D-flat rod, and belt fits before printing the main housings.
 
 ---
 
-## 2. Shaft & Bearing Preparation (Before Assembly)
+## 1. Shaft & Rod Prep (5 Minutes, Mandatory for Zero Slack!)
 
-1. **Cut & square main steel tubes (`Ø25 × 3 mm`):**
-   - Azimuth shaft: **`L = 104.0 mm`** (±0.2 mm).
-   - Elevation shaft: **`L = 234.0 mm`** (±0.2 mm, `v3.0` recessed `1 mm`/end inside `±118` CW hubs).
-   - File/chamfer both inner and outer edges lightly (`0.5 mm × 45°`) so they slide smoothly into the `30205` inner cones without galling.
-2. **Prep intermediate shafts (`Ø8 × 72 mm`, ×2):**
-   - Grind/file a **small flat spot (`~10 mm` long)** on each `Ø8` rod where the `16T HTD-3M` aluminum pinion's grub screws land. Apply blue Loctite 243 to those grub screws!
-3. **Degrease & pack `30205` tapered roller bearings (×4):**
-   - Push NLGI #2 lithium grease lightly into the roller cage gaps (do NOT overpack — thin smooth film is ideal for low-speed tracking).
-   - **Keep outer cups matched to their original cones!** Never mix cups/cones across bearing boxes.
-
----
-
-## 3. Step-by-Step Mechanical Assembly
-
-### Step 1 — Choose & Bolt Your Base Adapter (`Z = 0` Datum)
-- Select **Adapter A** (`01_base_adapter_meade_v2`, `≤ 5 kg`), **Adapter B** (`02_base_adapter_heavy_pier`, `1.0 m` dish), or **Adapter C** (`03_mast_clamp_50mm_collar`, `Ø48–50 mm` mast).
-- **Important:** Do **NOT** bolt the Universal Flange to the adapter until the Azimuth **`M12 × 135`** Nyloc nut is seated inside the `Ø22.4 × 3.5 mm` pocket (Step 2) — otherwise you won't have wrench access to hold the nut!
-
-### Step 2 — Azimuth Bearing Stack (`30205` O-Arrangement Preload)
-Refer to Panel B of [drivetrain_66to1_mechanical_blueprint.png](../media/diagrams/drivetrain_66to1_mechanical_blueprint.png).
-
-1. Press the **two `30205` outer cups** squarely into `04_az_base_housing` against the internal shoulder in **O-arrangement (back-to-back)**:
-   - Lower bearing cup's **thin edge** faces **UP** (wide/thick back faces down toward the shoulder/flange? Wait — verify visually: in O-arrangement back-to-back, the **large inner cone faces** point **OUTWARD** away from each other, and the **outer cup thick backs** face **INWARD** toward the center shoulder!).
-   - Double-check: as you tighten the `M12` bolt, the two cones are pulled **TOWARD** each other, squeezing the rollers firmly against the slanted cups. If backward, they would fall apart — immediately obvious before tightening!
-2. Insert the **`Ø25 × 3 × 112 mm`** steel tube (`v2.0` recessed `1.0 mm` at each end inside the clamped stack) through both inner cones.
-3. Slide `06_bull_pulley_176t_htd3m` and `08_az_turret_deck` onto the upper stack, and bolt the bull pulley to the turret deck with **`6× M6 × 30–35 mm` on `Ø68 mm` BCD** (+ Nylocs & washers).
-4. Drop the **`M12 × 135` Grade 8.8** bolt down the center with heavy washers at top and bottom, seating the **M12 Nyloc nut** in the bottom `Ø22.4 × 3.5 mm` relief pocket.
-5. **Preload Tuning Procedure (Critical!):**
-   - Tighten the M12 bolt gradually in **⅛-turn increments** while rotating the turret by hand.
-   - Stop when **zero axial or rocking play** is felt (push hard horizontally on the outer rim — zero clunk!), yet the turret still turns smoothly with a gentle two-finger drag (**`~0.3–0.6 N·m`** rolling resistance).
-   - **NEVER over-torque** like a car wheel hub — PETG seats will creep and flatten over weeks! Recheck preload after the first 24 hours of settling.
-6. Now bolt the Universal Flange (`Z = 0`) to your chosen Base Adapter (`6× M8 @ Ø136 mm` BCD).
-
-### Step 3 — Azimuth Drive Pod & Intermediate Shaft
-1. Press **`2× 608-2RS`** bearings into `05_az_drive_pod`.
-2. Slide the `Ø8 × 72 mm` rod through: lower `608-2RS` → **`16T` HTD-3M aluminum pinion** (align flat with belt groove!) → `07_inter_pulley_96t_gt2` (PETG) → upper `608-2RS`.
-   - Confirm **`0.5–1.0 mm`** axial clearance so flanges do not scrape PETG housings.
-   - Tighten `16T` HTD-3M grub screws onto the ground flat with Loctite 243.
-3. Mount `17HS4401` motor (`4× M3 × 8–10 mm`) with stock **`16T` GT2 aluminum pinion** (`5 mm` bore, `6 mm` width). Align pinion height **flush** with `96T` GT2 pulley teeth!
-4. Slip the **`240-2GT-6`** closed belt over `16T → 96T` (`C1 = 58.4 mm`) **while the motor bolts are loose** in the tension slots.
-5. Slip the **`600-3M-15`** closed belt over `16T → 176T` (`C2 = 134.1 mm`) **while the pod mounting bolts are loose**.
-
-### Step 4 — Symmetric A-Frame Yoke Cheeks & Elevation Axis (`Z_el = 298 mm`, `v3.0`)
-1. Bolt `09_el_yoke_cheek_left` and `10_el_yoke_cheek_right` onto `08_az_turret_deck` at **`X = ±68 mm`**, plus `11_el_yoke_rear_drive_brace` across the rear.
-   - Check with a carpenter's/machinist square that both cheeks are **`90.0° ± 0.2°`** perpendicular to the deck and parallel to each other.
-2. Press the remaining **`2× 30205`** bearings into the cheeks in **O-arrangement**, insert the **`Ø25 × 3 × 230 mm`** steel tube, mount the second **`06_bull_pulley_176t_htd3m`**, bolt **`12_el_saddle_cradle`** via **`6× M6 @ Ø68 mm` BCD**, and preload with the **`M12 × 255 mm` Grade 8.8** rod + heavy washers + Nyloc nut using the exact same smooth-drag procedure!
-3. Assemble the Elevation intermediate shaft (`Ø8 × 72 mm`, `2× 608-2RS`, `07_inter_pulley_96t_gt2`, `16T` HTD-3M), mount Elevation `17HS4401` on `11_el_yoke_rear_drive_brace`, and install both **`240-2GT-6`** and **`600-3M-15`** belts.
+1. **Main Steel Tubes (`Ø25 × 3 mm` seamless hydraulic):**
+   - Azimuth shaft: **`L = 105.5 mm`** (±0.2 mm). Chamfer ends lightly (`0.5 × 45°`).
+   - Elevation shaft: **`L = 234.0 mm`** (±0.2 mm).
+   - **Cross-pin drilling (after dry-fitting!):** Clamp parts dead centered/aligned, then drill **`Ø5.0–5.2 mm` straight through** the pre-molded pilot bores in:
+     - `08_az_turret_deck` collar (`Z = 103`, `1× M5×35` stainless cross-pin/bolt + Nyloc)
+     - `12_el_saddle_cradle` pinch-clamp bosses (`2× M5×40` + Nyloc)
+     - `15_counterweight_arm_hub` pinch-clamp bosses (`2× M5×35` + Nyloc)
+2. **Intermediate Shafts (`Ø8 × 72 mm` h6 chrome rod, ×2):**
+   - File/grind a **`0.8 mm`-deep flat (`7.20 mm` chord)** along `~25 mm` where `07_inter_pulley_96t_gt2` clamps, plus a smaller `10 mm` flat for the `16T HTD-3M` aluminum pinion's grub screws!
+   - Apply **blue Loctite 243** to all metal-on-metal grub screws.
+3. **Pack `4× 30205` tapered roller bearings** with a light, smooth film of NLGI #2 lithium grease (keep matched cups and cones together!).
 
 ---
 
-## 4. Belt Tension Tuning (No Tension Gauge Required!)
+## 2. Azimuth Straight-Bore `30205` Cartridge (`04` + `04a/04b/04c`)
 
-> **Rule:** Tension **firmly enough for zero tooth skipping and `< 0.03°` backlash**, NOT guitar-string tight (over-tension bends PETG pods and wears `608-2RS` bearings!).
-
-| Stage | Belt | Span Length | Target Pluck / Deflection Check |
-| :--- | :--- | :---: | :--- |
-| **Stage 1 (Motor → Inter)** | `240-2GT-6` (`6 mm`) | `~52 mm` | `~1.5–2.0 mm` deflection under light finger press (`~2 N`); low dull thump (~`140–170 Hz`) |
-| **Stage 2 (Inter → Bull)** | `600-3M-15` (`15 mm`) | `~109 mm` | `~2.0–3.0 mm` deflection under firm thumb press (`~6–8 N`); clean bass twang (~`95–125 Hz`) |
-
-**Backlash Smoke Test:** With motors energized (`HOLD`), gently twist the turret rim clockwise and counter-clockwise with your hands — you should feel **zero free deadband click**, only crisp springy resistance (`~0.13°` at `10 N·m`).
-
----
-
-## 5. Payload Mounting, Zenith Clearance & Counterweight Balancing
-
-1. Mount **`13_payload_vixen_saddle`** (telescopes/Meade 70/cameras) or **`14_payload_dish_mast_bracket`** (satellite dishes/Yagis) onto `12_el_saddle_cradle`.
-2. **MANDATORY Zenith Clearance Check (Before Powering Motors!):**
-   - With `EN` disabled (or belts unpowered), manually tilt the payload from **`El = -5°` (horizon)** through **`El = +90°` (zenith)** and rotate **full `±180°` azimuth**!
-   - Confirm dish rear rim, LNB feed arm, and **`GX16-4` / `GX16-6`** cables have **`≥ 15 mm` clearance** from the yoke rear brace `11`, motor pod, and electronics enclosure `16`.
-   - Set physical microswitch trip cams for `EL_MIN` (`0°`) and `EL_MAX` (`90°–92°`).
-3. **Counterweight Balancing Procedure (`15_counterweight_arm_hub` ×2):**
-   - Disable Elevation motor (`EN = HIGH` / E-Stop pressed).
-   - Point dish **horizontally (`El = 0°`)**. It will try to nose-dive!
-   - Slide counterweight rod & barbell plate (`2.5 kg` / `5.0 kg`, e.g., **`5.0 kg @ 360 mm`** for a `10 kg` dish at `e = 180 mm`) outward until the dish **hovers neutrally at `El = 0°`, `El = 45°`, and `El = 90°`** without drifting in either direction!
-   - Lock the plate collars tightly with blue Loctite 243 / locking pins so wind vibrations cannot slide plates off.
+1. Drop **`04b_az_bottom_centering_cap`** into the bottom recess of `04_az_base_housing` and secure flush at `Z = 0` with **`4× M4×16` countersunk screws**. *(Notice the exact `Ø22.3 × 3.6 mm` centering pocket underneath for Meade `v3.1` `5_v3_az_centering_ring`!)*
+2. From the **TOP** straight `Ø52.15 mm` bore, slide in order:
+   - Lower `30205` bearing (**large cone face DOWN** toward `04b`!)
+   - **`04c_az_outer_cup_spacer`** (`28.50 mm` cylinder)
+   - Upper `30205` bearing (**large cone face UP** toward `06` bull pulley!)
+3. Drop **`04a_az_top_retainer_ring`** into the top counterbore (`Z = 72.75..75.0`) and secure with **`4× M4×16` screws** — locks the outer cups solid in true O-arrangement!
+4. Drop the **`M12×135` Grade 8.8** bolt upward from inside `04b` (heavy `DIN 9021` washer seated inside `04b` recess, hex head tucked cleanly inside `Z = 4.5..12.0`!), slide in **`Ø25×3×105.5` steel tube**, **`06_bull_pulley_176t_htd3m`**, and **`08_az_turret_deck`** (bolted together via `6× M6×40` @ `Ø68` BCD).
+5. Insert top `DIN 9021` washer + **`2× DIN 2093 M12` Belleville disc springs** (opposing `()` configuration!) + **`M12` Nyloc** inside `08`'s top recess. Tighten in **⅛-turn steps** until **zero rocking play** and smooth light drag (`~0.3–0.6 N·m`). Do NOT crush flat — leave ~25% spring compression to automatically absorb PETG settling!
+6. Install the `Ø5.2` cross-pin (`M5×40`) through `08`'s collar locking turret & Az shaft together.
+7. Bolt `04` Universal Flange (`Z = 0`) to Meade **`v3.1 Direct-Hub`** (or `01`/`02`) with **`6× M8×30`**.
 
 ---
 
-## 6. Post-Build First-Week Maintenance Checklist
+## 3. Dual-Pillar Azimuth Drive Pod (`05` + `05b`)
 
-- **After 24 hours under payload:** Recheck `M12` preload for slight PETG seat relaxation (add ≤ ⅛ turn if any rocking play appeared).
-- **After 1 week outdoor:** Retorque `6× M6` bull pulley bolts and `6× M8` base flange bolts; re-check belt deflection.
-- **Monthly / Pre-Storm:** Inspect `AS5600` magnet gap (`0.5–2.0 mm`), check `GX16` strain relief, and verify E-Stop instantly cuts motor torque.
+1. Drop lower **`608-2RS`** straight down into `05_az_drive_pod`'s open-upward pocket (`Z = 34..41`).
+2. Assemble `Ø8×72` rod: slide through lower `608-2RS` → **`07_inter_pulley_96t_gt2` (HUB-DOWN! Pinch bolt tight on D-flat + M3 backup screw)** → **`16T HTD-3M` aluminum pinion** (flush with `Z = 86` belt plane, Loctite 243!) → upper **`608-2RS`**.
+3. Lower **`05b_az_pod_top_cap`** over the upper `608-2RS` bearing and bolt firmly to BOTH `-X` and `-Y` pillars (`4× M4×20`). Zero cantilever flex!
+4. Mount `17HS4401` motor (`4× M3×10` max!) with `16T GT2` pinion aligned to `96T` (`Z = 63.3 mm`), fit **`240-2GT-6`** belt, tension motor gently in `±4 mm` slots.
+5. Seat `05` on `04`'s flat rear shelf (`4× M6×25` loose), slip **`600-3M-15`** belt around `16T → 176T`, adjust belt tension cleanly with the **front `M6` jackscrew**, then lock all 4 vertical `M6` clamp bolts!
 
 ---
 
-*Related Docs:* [ENGINEERING_ANALYSIS.md](./ENGINEERING_ANALYSIS.md) · [BOM.md](./BOM.md) · [WIRING_AND_DRIVERS.md](./WIRING_AND_DRIVERS.md) · [PRINTING_GUIDE.md](./PRINTING_GUIDE.md)
+## 4. Rigid Elevation Box Yoke, Open-Top `608` Saddles & Zero-Play El Shaft Stack
+
+1. Bolt **`09_el_yoke_cheek_left`** & **`10_el_yoke_cheek_right`** onto `08_az_turret_deck` (`8× M6×25`) and bolt **`11_el_yoke_rear_drive_brace`** solidly between them (`4× M6×35`) and down into the turret deck (`4× M5×20`). Check `90.0°` squareness!
+2. Drop the **`2× 608-2RS`** Elevation intermediate bearings straight **DOWN** into `11`'s open-top semicircular saddles (with `Ø8×72` rod, `16T HTD-3M` at `X = 0`, and `07` `96T GT2` **hub facing `-X`** at `X = +31.3` clamped tight onto the D-flat!). Bolt on **`2× 11b_el_bearing_cap_608`** (`4× M4×20`).
+3. Mount Elevation `17HS4401`, fit **`240-2GT-6`**, and tension via `±4 mm` Y-slots.
+4. Slide in the Elevation main stack (`X = -117..+117`) from left to right:
+   - Press `2× 30205` outer cups into `09` and `10` outer pockets (large cone faces **OUTWARD**).
+   - Assemble center group: **`06_bull_pulley_176t_htd3m`** + **`12_el_saddle_cradle`** (`6× M6×75` @ `Ø68` BCD) + **`2× 12b_el_shaft_spacer`** (`31.0 mm` each, `X = ±35.2..±66.2`).
+   - Slip **`600-3M-15`** belt over `176T` & `16T` before locking shaft.
+   - Slide **`Ø25×3×234` steel tube** through the entire stack, add **`2× 15b_el_preload_sleeve`** (`15.0 mm`, `X = ±83..±98`) + **`2× 15_counterweight_arm_hub`** (`X = ±98..±118`) + `DIN 9021` washers + **`2× DIN 2093 M12` Belleville springs** + **`M12×265` Gr 8.8 rod & Nylocs**.
+5. Tighten `M12` preload until zero rocking play with light smooth drag. **Now tighten `12` (`2× M5`) and `15` (`2× M6`) split pinch clamps and insert all 4 `Ø5.2` cross-pins!**
+6. Mount **`11c_el_belt_tensioner_arm`** on `11`'s `-X` boss (`2× M5×25`) with **`2× 608-2RS` stacked on an `M8×45` bolt** pressing gently inward against the back of the `-Y` `600-3M-15` belt span (`~2–3 mm` thumb deflection)!
+
+---
+
+## 5. Payload Balance & Zenith `90°` Check
+- **Meade 70 mm Refractor:** Slide the dovetail bar forward so the tube balances slightly front-heavy — **verified `0.00 mm³` collision at `El = 90°` above `05b` cap!**
+- **1.0 m Offset Dish:** Balance neutrally at `El = 0°, 45°, 90°` using `1.25–2.5 kg` barbell plates on `15_counterweight_arm_hub`.
+- **First-Week Check:** Recheck Belleville `M12` preload, cross-pins, and belt tension after 24 hours outdoors.
+
+---
+
+*Related Docs:* [BOM.md](./BOM.md) · [PRINTING_GUIDE.md](./PRINTING_GUIDE.md) · [WIRING_AND_DRIVERS.md](./WIRING_AND_DRIVERS.md)

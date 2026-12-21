@@ -493,7 +493,7 @@ def build_drivetrain_blueprint() -> None:
     draw_tapered_bearing(yz(21), yz(38), "lower")
     draw_tapered_bearing(yz(62), yz(79), "upper")
 
-    # Steel Main Tube Ø25x3 mm (v2.0 L=112 mm, Z=15..127 mm, recessed for M12 preload!)
+    # Steel Main Tube Ø25x3 mm (v4.0 L=105.5 mm, Z=15.5..121.0 mm, Belleville + M12 preload!)
     r_od = 26
     r_id = 18
     d.rectangle([cx - r_od, yz(118), cx - r_id, yz(14)], fill=STEEL, outline=TEXT, width=1)
@@ -544,9 +544,9 @@ def build_drivetrain_blueprint() -> None:
     d.text((672, 160), "RED = Axial Preload", fill=RED, font=mono(11, True))
     d.text((672, 179), "Loop (O-Arrangement)", fill=RED, font=mono(11, False))
     d.text((672, 198), "Zero Axial Play!", fill=GREEN, font=mono(11, True))
-    draw_dim_line(d, (cx - 196, yz(118)), (cx - 196, yz(14)), "L=112", TEXT, offset=0, text_offset=-26, bg_fill=PANEL)
-    d.text((666, 566), "Z=0 Datum  |  Center Pocket Ø22.4 x 3.5 mm (for M12 Nut)", fill=PURPLE, font=mono(11, False))
-    d.text((666, 586), "El Axis @ Z_el=298 mm (v3.0 under-axis A-frame): Ø25x3 L=234 mm + M12x260 | CW -135°", fill=MUTED, font=mono(10.5, False))
+    draw_dim_line(d, (cx - 196, yz(118)), (cx - 196, yz(14)), "L=105.5", TEXT, offset=0, text_offset=-30, bg_fill=PANEL)
+    d.text((666, 566), "Z=0 Datum  |  04b Cap Pocket Ø22.3 x 3.6 mm (Meade v3.1 Dowel)", fill=PURPLE, font=mono(11, False))
+    d.text((666, 586), "El Axis @ Z_el=298 mm (v4.0 B-Rep): Ø25x3 L=234 mm + Belleville M12 + Clamps + Pins", fill=MUTED, font=mono(10.5, False))
 
     # Panel C (Bottom-Center): Bearing & Shaft Geometry Cards
     draw_panel(d, 650, 626, 540, 322, "C. UNIVERSAL FLANGE ADAPTERS & SHAFT HARDWARE", PURPLE)
@@ -588,7 +588,7 @@ def build_drivetrain_blueprint() -> None:
         "Intermediate Shafts (x2)",
         [
             "Rod: Ø8 x 72 mm steel",
-            "Brg: 2x 608-2RS / axis",
+            "Brg: 6x 608-2RS total (incl. El idler)",
             "Size: 8 x 22 x 7 mm",
             "Holds 96T + 16T 3M",
         ],
@@ -658,7 +658,7 @@ def build_drivetrain_blueprint() -> None:
 
     draw_footer(
         d,
-        "motorized-azel-heavy-mount v3.0  |  Universal Flange Z=0: Ø162x14 mm, 6x M8 BCD Ø136  |  Under-Axis A-Frame Z_el=298 mm",
+        "motorized-azel-heavy-mount v4.0 (Build123d)  |  Straight-Bore 30205 Cartridge  |  Dual-Pillar Az Pod  |  Open-Top 608 + Idler",
         "Diagram 1/4 — Mechanical Blueprint",
     )
 
